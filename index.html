@@ -610,17 +610,22 @@ async function notifications(v) {
   }, 'primary');
   save.disabled = !ready && !enabled;
   const details = section('Avisos por e-mail',
-    el('p', 'Receba um lembrete no horário de início de cada atividade, mesmo com o SGR fechado.'),
+    el('p', 'Receba um lembrete próximo ao horário de início de cada atividade, mesmo com o SGR fechado.'),
     el('p', 'Destino: ' + (status.email || 'E-mail da sua conta do SGR')),
     el('p', 'Horário de Brasília. Inclui tarefas da rotina e pendências com data e horário. Atividades concluídas, pausadas ou sem horário definido não geram aviso.', 'muted'));
   if (!status.configured) details.append(el('p', 'A conexão com o serviço de e-mail ainda está pendente. Os lembretes ainda não estão sendo enviados.', 'overdue'));
   else if (!status.email_confirmed) details.append(el('p', 'Confirme o e-mail da sua conta para habilitar os lembretes.', 'overdue'));
   else details.append(el('p', enabled ? 'Lembretes ativados.' : 'Lembretes desativados.'));
+  if (status.provider === 'gmail') {
+    details.append(el('p', 'Envio gratuito: até 100 avisos por dia, compartilhados entre todos os usuários.', 'muted'));
+    if (status.remaining_quota === 0) details.append(el('p', 'A cota gratuita de hoje foi atingida. Os envios voltam quando o Google renovar a cota; atividades antigas não serão enviadas em lote.', 'overdue'));
+    else if (!status.worker_online) details.append(el('p', 'A verificação automática está sem atualização recente. O responsável pelo SGR precisa conferir a conexão do remetente.', 'overdue'));
+  }
   details.append(add(el('label', undefined, 'tools'), toggle, el('span', 'Receber lembretes por e-mail')), save);
   const test = btn('Enviar e-mail de teste', async () => {
     await db('rpc/sgr_test_email', '', 'POST', {});
     await load();
-    msg('Teste solicitado. O envio será processado em até um minuto. Consulte o histórico de envios abaixo.');
+    msg('Teste solicitado. O envio será processado nas próximas verificações. Consulte o histórico de envios abaixo.');
   });
   test.disabled = !ready;
   details.append(el('p', 'O envio é verificado a cada minuto; a chegada à caixa de entrada pode levar alguns instantes.', 'muted'),
@@ -632,7 +637,9 @@ async function notifications(v) {
   for (const item of deliveries) {
     const when = new Date(item.scheduled_at).toLocaleString('pt-BR', {timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'});
     const row = add(el('div'), el('strong', item.task_title), el('p', when + ' · ' + (names[item.status] || item.status)));
-    if (item.status === 'failed') row.append(el('p', 'O serviço não confirmou o envio. A configuração de e-mail precisa ser conferida.', 'overdue'));
+    if (['gmail_uncertain','gmail_confirmation_missing'].includes(item.error_code)) row.append(el('p', 'Não foi possível confirmar este envio. Ele não será repetido automaticamente para evitar duplicidade.', 'overdue'));
+    else if (item.error_code === 'gmail_quota_exhausted') row.append(el('p', 'A cota gratuita de envio foi atingida.', 'overdue'));
+    else if (item.status === 'failed') row.append(el('p', 'O serviço não confirmou o envio. A configuração de e-mail precisa ser conferida.', 'overdue'));
     history.append(row);
   }
   v.append(history);

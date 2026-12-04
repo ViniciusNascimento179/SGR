@@ -2,7 +2,30 @@
 
 A aba **Avisos** permite ativar ou desativar lembretes para o endereço confirmado da própria conta. O envio usa o início do horário da atividade, no fuso `America/Sao_Paulo`, e funciona com o site fechado.
 
-## Estado de implantação
+## Gmail gratuito (Google Apps Script)
+
+A integração gratuita usa os e-mails **confirmados do cadastro no SGR** como destinatários. Cada usuário ativa sua preferência em **Avisos**; somente uma conta Google, a do remetente, precisa autorizar o script. O limite do Apps Script para uma conta Gmail pessoal é de 100 destinatários por dia, compartilhado entre todos os lembretes. Cada aviso usa um único destinatário.
+
+Arquivos do Google: `google-apps-script/Code.gs` e `google-apps-script/appsscript.json`. Não publique o script como aplicativo da Web: ele usa um acionador privado a cada minuto. As permissões solicitadas são identificação da conta Google, envio de e-mail, chamadas ao SGR e execução por acionadores. Não há permissão para ler a caixa de entrada.
+
+1. Aplique a migração `sgr_gmail_reminders` e implante `supabase/functions/sgr-gmail-reminders`, com `verify_jwt=false`. Essa função faz sua própria autenticação usando tokens de identidade assinados pelo Google; não aceita chamadas sem autenticação. A migração mantém o Resend ativo até a troca explícita de provedor.
+2. Na conta Google que enviará os avisos, crie um projeto Apps Script e copie os dois arquivos. Ative a exibição do manifesto nas configurações do projeto.
+3. Execute `autorizarSGR` e revise as permissões. A função mostra apenas os identificadores do remetente (`email`, `audience`, `subject`) e a cota; nunca imprime tokens.
+4. Pelo acesso administrativo ao Supabase, grave esses três identificadores em `sgr_private.email_provider_settings`. Não há senha do Gmail, senha de aplicativo ou chave de serviço no script. A função do servidor valida assinatura, emissor e validade do token; o banco confere também o remetente, o client ID e o identificador Google vinculados.
+5. Com o agendador protegido pelo lock `sgr-email-dispatch`, confirme que não há envios Resend em `pending` ou `sending` antes de alterar `provider` para `gmail`. Não reenvie registros antigos. Execute `ativarLembretesSGR` no Google; ele cria somente um acionador e faz a primeira consulta.
+6. No SGR, solicite um teste para a própria conta e confira o histórico e a mensagem. Nenhuma preferência de outro usuário é ativada automaticamente.
+
+O Apps Script consulta a cota real do Google antes de buscar mensagens e antes de cada envio. Os avisos sem cota ficam pendentes enquanto são atuais e depois expiram; não são enviados em lote no dia seguinte. A cota é renovada conforme a janela de uso do Google, não necessariamente à meia-noite.
+
+O Gmail não oferece chave de idempotência no `MailApp`. Por isso, cada aviso é reservado uma única vez, e o script salva localmente o resultado antes de confirmar no SGR. Uma falha na confirmação repete somente a confirmação. Se houver interrupção ou resultado incerto no envio, a mensagem fica marcada como falha/sem confirmação e não é repetida automaticamente. Isso privilegia evitar duplicidade; em uma interrupção, um aviso pode deixar de ser enviado. A chegada à caixa de entrada depende dos servidores destinatários.
+
+Para pausar, execute `pausarLembretesSGR`. Para desconectar, remova a autorização Google do projeto e limpe o vínculo privado do remetente. Para voltar ao Resend, pause primeiro o acionador Gmail e trate os registros pendentes; depois configure `provider='resend'` mantendo as credenciais válidas no Vault.
+
+Testes: `npm test`, `supabase/tests/email_reminders.sql` e `supabase/tests/gmail_reminders.sql`. Os testes SQL desfazem todas as alterações com `ROLLBACK` e não chamam APIs de envio. A confirmação final depende de executar o projeto Google autorizado e conferir um envio real solicitado pelo usuário.
+
+Referências: [cotas do Apps Script](https://developers.google.com/apps-script/guides/services/quotas), [MailApp](https://developers.google.com/apps-script/reference/mail/mail-app), [identidade Google](https://developers.google.com/apps-script/reference/script/script-app#getIdentityToken()), [validação de tokens Google](https://developers.google.com/identity/openid-connect/openid-connect#validatinganidtoken).
+
+## Configuração original com Resend
 
 A migração de e-mail foi aplicada ao projeto Supabase do SGR. O agendador está instalado, mas não envia sem as credenciais do serviço e a ativação individual de cada conta. Nenhuma conta foi ativada automaticamente. Os testes de integração usam transação com `ROLLBACK`; não enviam e-mails.
 

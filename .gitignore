@@ -3,3 +3,4 @@ dist/
 supabase/.temp/
 .env
 .env.*
+node_modules/

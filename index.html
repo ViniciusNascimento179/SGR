@@ -1,5 +1,48 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SGR | Minha rotina</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17334d;font:15px system-ui,sans-serif}header{background:#103b60;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center}header strong{font-size:24px}main{max-width:1080px;margin:24px auto;padding:0 18px}section{background:white;border:1px solid #dce5ed;border-radius:14px;padding:20px;margin:14px 0}h1,h2,h3{margin:0 0 12px}h2{font-size:19px}p{line-height:1.5}small,.muted{color:#62758a}button,input,select,textarea{font:inherit;border:1px solid #b9c9d8;border-radius:8px;padding:10px;max-width:100%}button{background:#176da8;color:white;border:0;cursor:pointer}button.secondary{background:#e8eff5;color:#17466b}button:disabled{opacity:.5;cursor:wait}input,select,textarea{background:white;color:#17334d}textarea{width:100%;min-height:85px}nav,.line,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.line{justify-content:space-between}.tools input[type=text]{flex:1;min-width:160px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats section{margin:0}.big{font-size:30px;font-weight:700}.task{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #edf1f5}.task label{flex:1;cursor:pointer}.task input[type=checkbox]{width:20px;height:20px;accent-color:#177ba8;flex-shrink:0}.task{flex-wrap:wrap}.task label{min-width:140px}.field{display:flex;flex-direction:column;gap:6px;font-size:14px}.time-fields{margin:12px 0;align-items:flex-start}.time-fields input{width:155px}.time-editor{font-size:14px}.time-editor summary{cursor:pointer;color:#175b8a;padding:8px;border-radius:8px;background:#e8f2f9}.time-editor[open]{flex-basis:100%;margin:8px 0}.time-editor form{padding:4px 0 10px}.time-editor .tools{gap:8px}.entry-form{display:grid;gap:12px;margin-top:14px}.entry-form input[type=text]{width:100%}.done{text-decoration:line-through;color:#758698}progress{width:100%;height:12px;accent-color:#176da8}#notice{white-space:pre-wrap;color:#92400e}#auth{max-width:480px;margin:60px auto}#auth input{width:100%;margin:8px 0}.hidden,[hidden]{display:none!important}.tag{font-size:12px;color:#47657e}.overdue{color:#b42318}.spacer{flex:1}a{color:#176da8}@media(max-width:550px){.stats{gap:5px}.stats section{padding:10px}.big{font-size:24px}header{padding:14px}section{padding:14px}main{padding:0 10px}}
+/* Agenda: the same records in weekly and monthly calendar views. */
+body.agenda-open main{max-width:1320px}
+.calendar{padding:0;overflow:hidden;font-size:16px;box-shadow:0 6px 24px #103b6008}
+.cal-toolbar{padding:22px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;background:#f8fbfe;border-bottom:1px solid #dce5ed}
+.cal-toolbar h2{font-size:24px;margin-bottom:4px}.cal-toolbar p{margin:0;font-size:14px;color:#526c83}
+.cal-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.cal-switch{display:flex;padding:4px;background:#e7eef5;border-radius:11px;gap:4px}
+.cal-switch button{background:transparent;color:#36546e;padding:9px 17px;font-size:14px;font-weight:600}.cal-switch button[aria-pressed=true]{background:#fff;color:#103b60;box-shadow:0 2px 6px #103b6018}
+.cal-paging{display:flex;gap:6px}.cal-paging button{font-size:14px;padding:10px 12px;background:white;border:1px solid #ccdae6;color:#17466b}
+.calendar button:focus-visible,.cal-detail button:focus-visible{outline:3px solid #077ca8;outline-offset:2px;z-index:3}
+.cal-meta{padding:14px 22px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:14px}.cal-meta p{margin:0}
+.cal-legend{display:flex;gap:12px;flex-wrap:wrap;color:#526c83}.cal-legend span{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+.cal-legend i,.cal-dot{width:8px;height:8px;border-radius:50%;background:var(--cal-accent);display:inline-block;flex:none}
+[data-status=planned]{--cal-accent:#2178b5;--cal-bg:#eaf4fc;--cal-ink:#15527e}
+[data-status=pending]{--cal-accent:#b47712;--cal-bg:#fff5db;--cal-ink:#7a4d08}
+[data-status=waiting]{--cal-accent:#8553ad;--cal-bg:#f3edfa;--cal-ink:#65388d}
+[data-status=done]{--cal-accent:#28845f;--cal-bg:#eaf7f0;--cal-ink:#246747}
+[data-status=late]{--cal-accent:#ca534d;--cal-bg:#fff0ee;--cal-ink:#9b302b}
+.cal-status{display:inline-flex;background:var(--cal-bg);color:var(--cal-ink);border-radius:20px;padding:4px 9px;font-size:13px;white-space:nowrap}
+.cal-event{display:block;width:100%;text-align:left;background:var(--cal-bg);color:var(--cal-ink);border:1px solid transparent;border-left:3px solid var(--cal-accent);border-radius:6px;padding:6px 7px;line-height:1.25;overflow:hidden;font-size:14px}
+.cal-event:hover{border-color:var(--cal-accent);filter:brightness(.98)}.cal-event strong{font-size:14px;display:block;font-variant-numeric:tabular-nums;margin-bottom:2px}.cal-event span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.cal-week-dates,.cal-week-grid{display:grid;grid-template-columns:58px repeat(7,minmax(0,1fr))}
+.cal-week-dates{border-top:1px solid #dce5ed;border-bottom:1px solid #dce5ed;background:#fbfdff}
+.cal-day-pick{background:transparent;color:#526c83;border-radius:0;min-width:0;border-left:1px solid #e1e9f1;padding:12px 3px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:14px}
+.cal-day-pick strong{font-size:19px;line-height:34px;width:34px;border-radius:50%;color:#17334d}.cal-day-pick.is-today strong{background:#176da8;color:white}.cal-day-pick.is-selected{background:#eaf4fc;box-shadow:inset 0 -3px #176da8}.cal-day-pick small{font-size:12px}
+.cal-time-label{padding:12px 4px;color:#62758a;font-size:12px;text-align:center;align-self:center;overflow-wrap:anywhere}
+.cal-all-day{border-bottom:1px solid #dce5ed}.cal-all-day .cal-day-column{padding:7px 5px;display:flex;flex-direction:column;gap:5px;max-height:160px;overflow:auto}.cal-all-day .cal-event{flex-shrink:0}
+.cal-day-column{min-width:0;border-left:1px solid #e1e9f1;position:relative}.cal-day-column.is-selected{background-color:#f5faff}
+.cal-week-scroll{max-height:590px;overflow:auto;overscroll-behavior:contain;border-bottom:1px solid #dce5ed}
+.cal-time-axis{position:relative;background:#fbfdff}.cal-hour{position:absolute;right:6px;font-size:13px;line-height:16px;font-variant-numeric:tabular-nums;color:#62758a;transform:translateY(-8px)}.cal-hour:first-child{transform:none}
+.cal-timed-column{background-image:repeating-linear-gradient(to bottom,#dfe8f0 0,#dfe8f0 1px,transparent 1px,transparent 36px,#eef3f7 36px,#eef3f7 37px,transparent 37px,transparent 72px)}
+.cal-timed-event{position:absolute;width:auto;min-height:28px;margin:0 3px;box-shadow:0 1px 2px #17334d0a}
+.cal-short-event{display:flex;gap:5px;align-items:center;padding:4px 6px}.cal-short-event strong{flex:none;margin:0}.cal-short-event span{display:block!important;white-space:nowrap;text-overflow:ellipsis;min-width:0}.cal-note{margin:0;padding:12px 22px;color:#62758a;font-size:14px;border-top:1px solid #edf1f5}.cal-empty{padding:18px;color:#62758a;text-align:center;margin:0;font-size:14px}
+.cal-month-head,.cal-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.cal-month-head{background:#f8fbfe;border-top:1px solid #dce5ed;border-bottom:1px solid #dce5ed;text-align:center;font-size:14px;padding:12px 0;color:#526c83}
+.cal-month-cell{min-width:0;min-height:158px;padding:7px;border-right:1px solid #e1e9f1;border-bottom:1px solid #e1e9f1;display:flex;flex-direction:column;gap:5px}.cal-month-cell:nth-child(7n){border-right:0}.cal-month-cell.is-outside{background:#f8fafc}.cal-month-cell.is-selected{background:#f0f7fd;box-shadow:inset 0 0 0 2px #5297c5}
+.cal-month-date{color:#17334d;background:transparent;width:100%;text-align:left;padding:0;display:flex;align-items:center;min-height:36px;border-radius:5px}.cal-month-date strong{width:32px;line-height:32px;text-align:center;border-radius:50%;font-size:14px}.cal-month-date.is-today strong{background:#176da8;color:#fff}.is-outside .cal-month-date{color:#77899a}
+.cal-month-cell .cal-event{font-size:14px;padding:5px 6px}.cal-month-cell .cal-event strong{font-size:14px;display:inline;margin-right:5px}.cal-month-cell .cal-event span{display:inline;overflow-wrap:anywhere}.cal-month-event-label{overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cal-more{background:transparent;color:#175b8a;text-align:left;padding:4px 2px;font-size:13px}.cal-mobile-count,.cal-mobile-dots{display:none}
+.cal-detail{font-size:16px;scroll-margin-top:16px}.cal-detail-heading{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}.cal-detail-heading h2{font-size:21px;margin-bottom:5px}.cal-detail-heading h2::first-letter{text-transform:uppercase}.cal-detail-heading p{margin:0;font-size:14px;color:#62758a}
+.cal-detail-list{margin-top:12px}.cal-detail-row{padding:15px 0;border-top:1px solid #e8eff5;scroll-margin-top:18px}.cal-detail-row:focus{outline:2px solid #5297c5;outline-offset:5px;border-radius:4px}.cal-detail-row>.line{margin-bottom:5px}.cal-detail-row .task{border:0;padding-bottom:4px}.cal-entry-kind{font-size:13px;color:#62758a}.cal-pending-title{font-size:16px;overflow-wrap:anywhere}.cal-pending-controls{margin-top:10px}.cal-detail .entry-form{max-width:620px}.cal-detail .entry-form input{min-height:42px}
+@media(max-width:900px){.cal-toolbar{padding:18px}.cal-meta{padding:12px 18px}.cal-controls{gap:8px}.cal-legend{gap:8px}.cal-month-cell{padding:5px}}
+@media(max-width:760px){.calendar{margin-top:16px}.cal-toolbar{gap:16px;padding:16px;align-items:stretch}.cal-toolbar>div:first-child{width:100%}.cal-toolbar h2{font-size:22px}.cal-controls{width:100%;justify-content:space-between}.cal-paging button{padding:10px 8px}.cal-switch button{padding:9px 12px}.cal-meta{padding:12px 14px;gap:10px}.cal-legend{gap:6px 10px}.cal-legend span{font-size:12px}.cal-week-dates{grid-template-columns:repeat(7,minmax(0,1fr))}.cal-week-dates>.cal-time-label{display:none}.cal-day-pick{font-size:13px;padding:9px 0}.cal-day-pick small{display:none}.cal-week-grid{grid-template-columns:52px minmax(0,1fr)}.cal-week-grid .cal-day-column:not(.is-selected){display:none}.cal-timed-event{font-size:15px}.cal-week-scroll{max-height:440px}.cal-all-day .cal-day-column{max-height:175px}.cal-note{padding:12px 14px;font-size:13px}.cal-month-head{font-size:13px;padding:10px 0}.cal-month-cell{min-height:92px;gap:0;padding:4px 1px}.cal-month-date{flex-direction:column;justify-content:flex-start;flex:1;gap:3px;min-height:78px;padding-bottom:5px}.cal-month-cell .cal-event,.cal-month-cell .cal-more{display:none}.cal-mobile-count{display:block;font-size:11px;color:#526c83;line-height:15px}.cal-mobile-dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:38px}.cal-dot{width:6px;height:6px}.cal-month-date strong{width:30px;line-height:30px}.cal-detail{padding:16px}.cal-detail-heading h2{font-size:19px}.cal-detail .task label{min-width:120px}.cal-pending-controls{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.calendar *,.cal-detail *{scroll-behavior:auto!important}}
+
 </style></head><body><header><div><strong>SGR</strong><br><small style="color:#bdd7ea">Sistema de gerenciamento da rotina</small></div><button id="logout" class="secondary" hidden>Sair</button></header><main><p id="notice" role="status"></p><section id="auth"><h1>Minha central de trabalho</h1><p>Entre para acessar sua rotina privada e sincronizada.</p><form id="login"><label>E-mail<input type="email" id="email" required autocomplete="email"></label><label>Senha<input type="password" id="password" minlength="8" required autocomplete="current-password"></label><div class="tools"><button type="submit">Entrar</button><button type="button" id="signup" class="secondary">Criar conta</button><button type="button" id="forgot" class="secondary">Esqueci minha senha</button></div></form><form id="verifyRecovery" hidden><h2>Confirme o código recebido</h2><p class="muted">Abra o e-mail de recuperação mais recente. Se ele tiver um botão ou link, clique para definir a nova senha. Se tiver um código, digite-o abaixo.</p><label>Código de recuperação<input id="recoveryCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" required maxlength="10"></label><div class="tools"><button type="submit">Validar código</button><button type="button" id="backLogin" class="secondary">Voltar</button></div></form><form id="reset" hidden><h2>Definir nova senha</h2><label>Nova senha<input type="password" id="newpass" minlength="8" required autocomplete="new-password"></label><label>Confirmar nova senha<input type="password" id="newpass2" minlength="8" required autocomplete="new-password"></label><button type="submit">Salvar nova senha</button></form><p class="muted">Use seu e-mail habitual para carregar a rotina cadastrada. Não insira informações de pacientes.</p></section><div id="app" hidden><div class="line"><div><h1>Minha rotina profissional</h1><span id="sync" class="muted">Sincronização em nuvem</span></div><input id="day" type="date" aria-label="Data da rotina"><button id="today" class="secondary">Hoje</button></div><nav id="nav" style="margin-top:20px"></nav><div id="view"></div></div></main><script>
 'use strict';
 const URLBASE='https://bokqoeyfvyuktolwnaur.supabase.co',KEY='sb_publishable_L-_dXhIxxKw9E835AAyZow_ciQShqyM';
@@ -18,10 +61,26 @@ $('forgot').onclick=()=>run(async()=>{let e=$('email');if(!e.reportValidity()||!
 $('backLogin').onclick=()=>{$('verifyRecovery').hidden=true;$('login').hidden=false;$('recoveryCode').value='';msg('')};
 $('verifyRecovery').onsubmit=e=>{e.preventDefault();run(async()=>{let token=$('recoveryCode').value.trim();let s=await req('/auth/v1/verify','POST',{email:recoveryEmail,token,type:'recovery'},false);if(!s?.access_token)throw Error('Não foi possível validar o código. Solicite outro.');session=s;$('recoveryCode').value='';$('verifyRecovery').hidden=true;$('reset').hidden=false;msg('Código validado. Escolha sua nova senha.')},e.submitter)};
 $('reset').onsubmit=e=>{e.preventDefault();run(async()=>{let p=$('newpass').value;if(p!==$('newpass2').value)throw Error('As senhas não coincidem.');if(!session?.access_token)throw Error('Solicite um novo link de recuperação.');await req('/auth/v1/user','PUT',{password:p});try{await req('/auth/v1/logout','POST')}catch(e){}saveSession(null);$('reset').reset();$('reset').hidden=true;$('verifyRecovery').hidden=true;$('login').hidden=false;$('password').value='';msg('Senha alterada. Entre com sua nova senha.')},e.submitter)};
-$('logout').onclick=()=>run(async()=>{try{await req('/auth/v1/logout','POST')}finally{saveSession(null);tasks=[];logs=[];pending=[];note='';$('app').hidden=true;$('auth').hidden=false;$('logout').hidden=true;$('view').replaceChildren()}});
+$('logout').onclick=()=>run(async()=>{try{await req('/auth/v1/logout','POST')}finally{saveSession(null);tasks=[];logs=[];pending=[];note='';calendarLogs=[];calendarScroll=null;document.body.classList.remove('agenda-open');$('app').hidden=true;$('auth').hidden=false;$('logout').hidden=true;$('view').replaceChildren()}});
 async function start(){await req('/auth/v1/user');$('auth').hidden=true;$('app').hidden=false;$('logout').hidden=false;day=today();$('day').value=day;await load()}
 let openOnce = new Set();
-async function load(){let out=await Promise.all([db('sgr_tasks','?order=created_at.asc,id.asc'),db('sgr_daily','?day=eq.'+day),db('sgr_pending','?order=created_at.desc'),db('sgr_notes','?day=eq.'+day),db('sgr_open_once','?select=id')]);[tasks,logs,pending]=out;openOnce=new Set(out[4].map(row=>row.id));note=out[3][0]?.notes||'';$('sync').textContent='Dados atualizados na nuvem';render()}
+async function load() {
+  const inCalendar = tab === 'Agenda';
+  const out = await Promise.all([
+    db('sgr_tasks', '?order=created_at.asc,id.asc'),
+    inCalendar ? loadCalendarLogs(calendarRange(day)) : db('sgr_daily', '?day=eq.' + day),
+    db('sgr_pending', '?order=created_at.desc'),
+    db('sgr_notes', '?day=eq.' + day),
+    db('sgr_open_once', '?select=id')
+  ]);
+  tasks = out[0]; pending = out[2];
+  if (inCalendar) calendarLogs = out[1];
+  logs = out[1].filter(row => row.day === day);
+  openOnce = new Set(out[4].map(row => row.id));
+  note = out[3][0]?.notes || '';
+  $('sync').textContent = 'Dados atualizados na nuvem';
+  render();
+}
 function due(t,d){let x=dateObj(d),w=x.getUTCDay(),s=t.schedule||{};if(!t.active)return false;switch(t.recurrence){case 'weekday':return w>0&&w<6;case 'weekly':return w===Number(s.weekday);case 'monthly_first':return w===Number(s.weekday)&&x.getUTCDate()<=7;case 'quarterly':if(!s.anchor||d<s.anchor)return false;let a=dateObj(s.anchor),m=(x.getUTCFullYear()-a.getUTCFullYear())*12+x.getUTCMonth()-a.getUTCMonth();return m%3===0&&x.getUTCDate()===Math.min(a.getUTCDate(),new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate());case 'once':return d===s.anchor;default:return false}}
 function title(t,d){let s=t.schedule||{},x=dateObj(d);if(s.huddle)return ([1,5].includes(x.getUTCDay())?'Conduzir':'Participar do')+' Safety Huddle';if(s.study){let n=Math.floor((x-dateObj('2026-11-30'))/86400000),w=((n%7)+7)%7,k=Math.floor(n/7)*5+Math.min(w,5);return 'Estudar '+(k%2===0?'JCI':'ONA')}return t.title}
 function rec(t){let s=t.schedule||{},days=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];return ({weekday:'Dias úteis',weekly:'Semanal · '+days[s.weekday],monthly_first:'1ª '+days[s.weekday]+' do mês',quarterly:'Trimestral · '+(s.anchor||'data a definir'),once:s.anchor||'Data a definir',unscheduled:'Frequência a definir'})[t.recurrence]||t.recurrence}
@@ -190,7 +249,295 @@ function trackingSections(v) {
   if (rows.length) v.append(section('Retornos a cobrar', ...rows));
 }
 function routine(v){let a=tasks.filter(t=>due(t,day)),n=a.filter(t=>logs.some(l=>l.task_key===t.id&&l.completed)).length;let stats=el('div',undefined,'stats');for(let [label,num] of [['Previstas',a.length],['Concluídas',n],['Pendentes',a.length-n]])stats.append(add(el('section'),el('small',label),el('div',String(num),'big')));let p=el('progress');p.max=100;p.value=a.length?100*n/a.length:0;v.append(stats,section('Progresso · '+Math.round(p.value)+'%',p),section('Checklist do dia',demandEntry(),...a.map(t=>t.recurrence==='once' && openOnce.has(t.id) ? add(el('div'),taskRow(t),taskTools(t,false)) : taskRow(t))));trackingSections(v);if(!a.length)v.append(section('Sem tarefas programadas',el('p','Use o botão + Adicionar demanda para incluir uma tarefa nesta data.')));let overdue=pending.filter(t=>t.status!=='done'&&!(t.status==='waiting'&&(t.followup_date||t.due_date)<=day)&&t.due_date&&t.due_date<=day);if(overdue.length)v.append(section('Pendências com prazo',...overdue.map(t=>el('p',t.title+' · '+displayDate(t.due_date)+(t.due_time?' · '+t.due_time:''),'overdue'))));let text=el('textarea');text.value=note;v.append(section('Anotações do expediente',text,btn('Salvar anotações',async()=>{await db('sgr_notes','?on_conflict=user_id,day','POST',{user_id:session.user.id,day,notes:text.value},'resolution=merge-duplicates');await load();msg('Anotações salvas.')})));v.append(section('O que posso fazer agora?',el('p','Se a rotina estiver em dia, revise prazos, antecipe entregas, analise indicadores ou estude. Essas sugestões são opcionais.')))}
-function agenda(v){let d=dateObj(day);for(let i=0;i<14;i++){let s=iso(d),a=tasks.filter(t=>due(t,s));if(a.length)v.append(section(s,...a.map(t=>el('p',title(t,s)+(t.schedule?.time?' · '+t.schedule.time:'')))));d.setUTCDate(d.getUTCDate()+1)}}
+let calendarMode = 'week', calendarLogs = [], calendarScroll = null;
+const calendarStatus = {planned:'Programada', pending:'Pendente', waiting:'Aguardando retorno', done:'Concluída', late:'Atrasada'};
+const calendarWeekdays = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+function calendarDate(value, options) {
+  return dateObj(value).toLocaleDateString('pt-BR', {timeZone:'UTC', ...options});
+}
+function calendarAddDays(value, count) {
+  const date = dateObj(value);
+  date.setUTCDate(date.getUTCDate() + count);
+  return iso(date);
+}
+function calendarRange(value, mode = calendarMode) {
+  const date = dateObj(value);
+  if (mode === 'month') date.setUTCDate(1);
+  const offset = (date.getUTCDay() + 6) % 7;
+  const days = mode === 'week' ? 7 : Math.ceil((offset + new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate()) / 7) * 7;
+  date.setUTCDate(date.getUTCDate() - offset);
+  const start = iso(date);
+  const dates = Array.from({length:days}, (_, index) => calendarAddDays(start, index));
+  return {start, end:dates[dates.length - 1], dates};
+}
+async function loadCalendarLogs(range) {
+  // Include the preceding day for an overnight event continuing into this week.
+  const rows = [];
+  for (let offset = 0; ; offset += 1000) {
+    const batch = await db('sgr_daily', '?select=day,task_key,completed&completed=eq.true&day=gte.' + calendarAddDays(range.start, -1) + '&day=lte.' + range.end + '&order=day.asc,task_key.asc&limit=1000&offset=' + offset);
+    rows.push(...batch);
+    if (batch.length < 1000) return rows;
+  }
+}
+function calendarTime(value) {
+  const match = String(value || '').trim().match(/^([01]?\d|2[0-3])[:h]([0-5]\d)(?:\s*[–—-]\s*([01]?\d|2[0-3])[:h]([0-5]\d))?$/);
+  if (!match) return null;
+  const start = Number(match[1]) * 60 + Number(match[2]);
+  const end = match[3] === undefined ? null : Number(match[3]) * 60 + Number(match[4]);
+  return {start, end, overnight:end !== null && end < start, label:match[1].padStart(2, '0') + ':' + match[2]};
+}
+function calendarEvents(value, completed) {
+  const current = today();
+  const events = tasks.filter(task => due(task, value)).map(task => ({
+    id:'task-' + task.id, kind:'task', source:task, date:value,
+    label:title(task, value), time:task.schedule?.time || '',
+    status:completed.has(value + '/' + task.id) ? 'done' : task.recurrence === 'once' && task.schedule?.followup ? 'waiting' : value < current ? 'late' : 'planned'
+  }));
+  for (const item of pending.filter(item => item.due_date === value)) {
+    events.push({id:'pending-' + item.id, kind:'pending', source:item, date:value, label:item.title, time:item.due_time || '',
+      status:item.status === 'done' ? 'done' : item.status === 'waiting' ? 'waiting' : value < current ? 'late' : 'pending'});
+  }
+  return events.sort((a, b) => (calendarTime(a.time)?.start ?? 1440) - (calendarTime(b.time)?.start ?? 1440) || a.label.localeCompare(b.label, 'pt-BR'));
+}
+async function calendarSelect(value, focusDetail = false, eventId) {
+  const previousDay = day;
+  day = value;
+  $('day').value = value;
+  try { await load(); }
+  catch (error) { day = previousDay; $('day').value = previousDay; throw error; }
+  if (focusDetail) {
+    const target = document.getElementById(eventId ? 'cal-detail-' + eventId : 'cal-detail-title');
+    target?.focus({preventScroll:true});
+    target?.scrollIntoView({block:'start', behavior:'auto'});
+  } else document.querySelector('.cal-day-pick.is-selected, .cal-month-cell.is-selected .cal-month-date')?.focus({preventScroll:true});
+}
+async function calendarMove(amount) {
+  let value;
+  if (calendarMode === 'week') value = calendarAddDays(day, amount * 7);
+  else {
+    const current = dateObj(day);
+    const next = new Date(Date.UTC(current.getUTCFullYear(), current.getUTCMonth() + amount, 1, 12));
+    const last = new Date(Date.UTC(next.getUTCFullYear(), next.getUTCMonth() + 1, 0)).getUTCDate();
+    next.setUTCDate(Math.min(current.getUTCDate(), last));
+    value = iso(next);
+  }
+  await calendarSelect(value);
+}
+function calendarBadge(status) {
+  const badge = el('span', calendarStatus[status], 'cal-status');
+  badge.dataset.status = status;
+  return badge;
+}
+function calendarEventButton(event, compact = false, continuation = false) {
+  const button = btn('', () => calendarSelect(event.date, true, event.id), 'cal-event');
+  button.dataset.status = event.status;
+  const timing = calendarTime(event.time);
+  const timeText = continuation ? 'Até ' + event.time.split(/[–—-]/).pop().trim() : compact && timing ? timing.label : event.time || 'Sem horário';
+  const description = [event.kind === 'task' ? 'Atividade' : 'Pendência', event.label, event.time || 'Sem horário', timing?.overnight ? 'Término no dia seguinte' : '', calendarStatus[event.status], displayDate(event.date)].filter(Boolean).join(' · ');
+  button.title = description;
+  button.setAttribute('aria-label', description);
+  button.append(el('strong', timeText), el('span', event.label, compact ? 'cal-month-event-label' : ''));
+  return button;
+}
+function calendarMonth(range, byDate) {
+  const box = el('div');
+  const head = el('div', undefined, 'cal-month-head');
+  calendarWeekdays.forEach(label => head.append(el('span', label)));
+  const grid = el('div', undefined, 'cal-month-grid');
+  grid.setAttribute('aria-label', 'Calendário mensal');
+  for (const value of range.dates) {
+    const events = byDate.get(value);
+    const cell = el('div', undefined, 'cal-month-cell' + (value.slice(0, 7) !== day.slice(0, 7) ? ' is-outside' : '') + (value === day ? ' is-selected' : ''));
+    const pick = btn('', () => calendarSelect(value, true), 'cal-month-date' + (value === today() ? ' is-today' : ''));
+    pick.setAttribute('aria-label', calendarDate(value, {dateStyle:'full'}) + ' · ' + events.length + ' itens');
+    pick.setAttribute('aria-pressed', String(value === day));
+    if (value === today()) pick.setAttribute('aria-current', 'date');
+    const dots = el('span', undefined, 'cal-mobile-dots');
+    dots.setAttribute('aria-hidden', 'true');
+    [...new Set(events.map(event => event.status))].forEach(status => { const dot = el('i', undefined, 'cal-dot'); dot.dataset.status = status; dots.append(dot); });
+    pick.append(el('strong', String(Number(value.slice(-2)))), dots);
+    if (events.length) pick.append(el('span', events.length + (events.length === 1 ? ' item' : ' itens'), 'cal-mobile-count'));
+    cell.append(pick, ...events.slice(0, 3).map(event => calendarEventButton(event, true)));
+    if (events.length > 3) cell.append(btn('+' + (events.length - 3) + ' itens', () => calendarSelect(value, true), 'cal-more'));
+    grid.append(cell);
+  }
+  return add(box, head, grid);
+}
+function calendarLanes(segments) {
+  // Reserve the minimum readable card height when finding overlaps.
+  const sorted = segments.map(item => ({...item, visualStart:Math.min(item.start, 1440 - 32 * 60 / 72), visualEnd:Math.min(1440, Math.max(item.end, item.start + 32 * 60 / 72))})).sort((a, b) => a.visualStart - b.visualStart || b.end - a.end);
+  let group = [], laneEnds = [], groupEnd = -1;
+  const finish = () => { group.forEach(item => { item.lanes = laneEnds.length; }); group = []; laneEnds = []; };
+  for (const item of sorted) {
+    if (item.visualStart >= groupEnd) { finish(); groupEnd = -1; }
+    let lane = laneEnds.findIndex(end => end <= item.visualStart);
+    if (lane === -1) lane = laneEnds.length;
+    laneEnds[lane] = item.visualEnd;
+    item.lane = lane;
+    group.push(item);
+    groupEnd = Math.max(groupEnd, item.visualEnd);
+  }
+  finish();
+  return sorted;
+}
+function calendarWeek(range, byDate, completed) {
+  const box = el('div');
+  const dates = add(el('div', undefined, 'cal-week-dates'), el('span', 'Brasília', 'cal-time-label'));
+  range.dates.forEach((value, index) => {
+    const pick = btn('', () => calendarSelect(value), 'cal-day-pick' + (value === day ? ' is-selected' : '') + (value === today() ? ' is-today' : ''));
+    pick.setAttribute('aria-label', calendarDate(value, {dateStyle:'full'}));
+    pick.setAttribute('aria-pressed', String(value === day));
+    if (value === today()) pick.setAttribute('aria-current', 'date');
+    pick.append(el('span', calendarWeekdays[index]), el('strong', String(Number(value.slice(-2)))), el('small', byDate.get(value).length + ' itens'));
+    dates.append(pick);
+  });
+  box.append(dates);
+  const untimed = add(el('div', undefined, 'cal-week-grid cal-all-day'), el('span', 'Sem horário', 'cal-time-label'));
+  let untimedCount = 0;
+  for (const value of range.dates) {
+    const list = byDate.get(value).filter(event => !calendarTime(event.time));
+    untimedCount += list.length;
+    const col = el('div', undefined, 'cal-day-column' + (value === day ? ' is-selected' : ''));
+    col.append(...list.map(event => calendarEventButton(event)));
+    untimed.append(col);
+  }
+  if (untimedCount) box.append(untimed);
+  const perDay = range.dates.map(value => {
+    const segments = [];
+    for (const event of byDate.get(value)) {
+      const time = calendarTime(event.time);
+      if (time) segments.push({event, start:time.start, end:time.overnight ? 1440 : Math.min(1440, Math.max(time.end ?? time.start + 30, time.start + 15)), continuation:false});
+    }
+    const previous = calendarAddDays(value, -1);
+    for (const event of byDate.get(previous) || calendarEvents(previous, completed)) {
+      const time = calendarTime(event.time);
+      if (time?.overnight && time.end > 0) segments.push({event, start:0, end:time.end, continuation:true});
+    }
+    return calendarLanes(segments);
+  });
+  const all = perDay.flat();
+  if (!all.length) {
+    box.append(el('p', untimedCount ? 'Os itens desta semana ainda não têm horário definido. Ajuste os horários nos detalhes do dia.' : 'Nenhum item programado nesta semana. Selecione um dia para adicionar uma demanda.', 'cal-empty'));
+    return box;
+  }
+  const firstHour = Math.floor(Math.min(7 * 60, ...all.map(item => item.start)) / 60);
+  const lastHour = Math.ceil(Math.max(19 * 60, ...all.map(item => item.visualEnd)) / 60);
+  const height = (lastHour - firstHour) * 72;
+  const scroller = el('div', undefined, 'cal-week-scroll');
+  scroller.dataset.range = range.start;
+  scroller.tabIndex = 0;
+  scroller.setAttribute('role', 'region');
+  scroller.setAttribute('aria-label', 'Horários da semana. Role para ver todos os horários.');
+  const grid = el('div', undefined, 'cal-week-grid');
+  grid.style.height = height + 'px';
+  const axis = el('div', undefined, 'cal-time-axis');
+  for (let hour = firstHour; hour < lastHour; hour++) {
+    const label = el('span', String(hour).padStart(2, '0') + ':00', 'cal-hour');
+    label.style.top = (hour - firstHour) * 72 + 'px';
+    axis.append(label);
+  }
+  grid.append(axis);
+  range.dates.forEach((value, index) => {
+    const col = el('div', undefined, 'cal-day-column cal-timed-column' + (value === day ? ' is-selected' : ''));
+    for (const segment of perDay[index]) {
+      const button = calendarEventButton(segment.event, true, segment.continuation);
+      button.classList.add('cal-timed-event');
+      const cardHeight = Math.min(height, Math.max(32, (segment.end - segment.start) * 72 / 60 - 4));
+      // Keep a late-night card inside the last hour, even when it has no end time.
+      button.style.top = Math.min(height - cardHeight, (segment.start - firstHour * 60) * 72 / 60) + 'px';
+      button.style.height = cardHeight + 'px';
+      if (cardHeight < 50) button.classList.add('cal-short-event');
+      button.style.left = (segment.lane * 100 / segment.lanes) + '%';
+      button.style.width = 'calc(' + (100 / segment.lanes) + '% - 6px)';
+      col.append(button);
+    }
+    grid.append(col);
+  });
+  box.append(add(scroller, grid));
+  // Applied after insertion so that the scroll container has its final dimensions.
+  box.restoreScroll = () => {
+    const gutter = scroller.offsetWidth - scroller.clientWidth;
+    dates.style.paddingRight = untimed.style.paddingRight = gutter + 'px';
+    scroller.scrollTop = calendarScroll?.key === range.start ? calendarScroll.top : Math.max(0, (7 - firstHour) * 72);
+  };
+  return box;
+}
+function calendarDetails(events) {
+  const panel = el('section', undefined, 'cal-detail');
+  const heading = el('h2', calendarDate(day, {weekday:'long', day:'numeric', month:'long'}));
+  heading.id = 'cal-detail-title'; heading.tabIndex = -1;
+  const info = el('p', events.length + (events.length === 1 ? ' item neste dia' : ' itens neste dia') + ' · Horário de Brasília');
+  panel.append(add(el('div', undefined, 'cal-detail-heading'), add(el('div'), heading, info), btn('Abrir rotina do dia', async () => { tab = 'Rotina'; await load(); })), demandEntry());
+  const list = el('div', undefined, 'cal-detail-list');
+  if (!events.length) list.append(el('p', 'Dia livre por aqui. Use “Adicionar demanda” para programar uma atividade.', 'muted'));
+  for (const event of events) {
+    const row = el('div', undefined, 'cal-detail-row');
+    row.id = 'cal-detail-' + event.id; row.tabIndex = -1;
+    row.append(add(el('div', undefined, 'line'), el('span', event.kind === 'task' ? event.source.recurrence === 'once' ? 'Atividade nesta data' : rec(event.source) : 'Prazo de pendência', 'cal-entry-kind'), calendarBadge(event.status)));
+    if (event.kind === 'task') {
+      row.append(taskRow(event.source));
+      if (event.source.recurrence === 'once' && openOnce.has(event.source.id)) row.append(taskTools(event.source, event.date < today()));
+    } else {
+      const item = event.source;
+      const select = el('select');
+      select.setAttribute('aria-label', 'Status de ' + item.title);
+      for (const [value, label] of [['pending', 'Pendente'], ['waiting', 'Aguardando retorno'], ['done', 'Concluída']]) {
+        const option = el('option', label); option.value = value; select.append(option);
+      }
+      select.value = item.status;
+      select.onchange = () => run(async () => {
+        try { await db('sgr_pending', '?id=eq.' + item.id, 'PATCH', {status:select.value}); await load(); }
+        catch (error) { select.value = item.status; throw error; }
+      }, select);
+      row.append(el('strong', item.title, 'cal-pending-title'), add(el('div', undefined, 'tools cal-pending-controls'), select,
+        timeEditor(item.due_time || '', async time => {
+          const updated = await db('sgr_pending', '?id=eq.' + item.id, 'PATCH', {due_time:time || null}, 'return=representation');
+          if (!updated?.length) throw Error('Não foi possível salvar. Atualize a página e tente novamente.');
+        })));
+      if (item.status === 'waiting' && (item.contact || item.followup_date)) row.append(el('p', [item.contact, item.followup_date ? 'Cobrar em ' + displayDate(item.followup_date) : ''].filter(Boolean).join(' · '), 'muted'));
+    }
+    if (calendarTime(event.time)?.overnight) row.append(el('p', 'Término no dia seguinte.', 'muted'));
+    list.append(row);
+  }
+  return add(panel, list);
+}
+function agenda(v) {
+  const range = calendarRange(day);
+  const completed = new Set(calendarLogs.filter(log => log.completed).map(log => log.day + '/' + log.task_key));
+  const byDate = new Map(range.dates.map(value => [value, calendarEvents(value, completed)]));
+  const calendar = el('section', undefined, 'calendar');
+  const period = calendarMode === 'month' ? calendarDate(day, {month:'long', year:'numeric'}) : calendarDate(range.start, {day:'2-digit', month:'short'}) + ' – ' + calendarDate(range.end, {day:'2-digit', month:'short', year:'numeric'});
+  const switcher = el('div', undefined, 'cal-switch');
+  switcher.setAttribute('role', 'group'); switcher.setAttribute('aria-label', 'Visualização da agenda');
+  for (const [mode, label] of [['week', 'Semana'], ['month', 'Mês']]) {
+    const button = btn(label, async () => {
+      const previousMode = calendarMode;
+      calendarMode = mode;
+      try { await load(); } catch (error) { calendarMode = previousMode; throw error; }
+      document.getElementById('cal-mode-' + mode)?.focus({preventScroll:true});
+    }, '');
+    button.id = 'cal-mode-' + mode;
+    button.setAttribute('aria-pressed', String(calendarMode === mode)); switcher.append(button);
+  }
+  const previous = btn('Anterior', () => calendarMove(-1));
+  previous.setAttribute('aria-label', calendarMode === 'month' ? 'Mês anterior' : 'Semana anterior');
+  const next = btn('Próximo', () => calendarMove(1));
+  next.setAttribute('aria-label', calendarMode === 'month' ? 'Próximo mês' : 'Próxima semana');
+  const controls = add(el('div', undefined, 'cal-controls'), switcher, add(el('div', undefined, 'cal-paging'), previous, btn('Hoje', () => calendarSelect(today())), next));
+  calendar.append(add(el('div', undefined, 'cal-toolbar'), add(el('div'), el('h2', 'Minha agenda'), el('p', period)), controls));
+  const legend = el('div', undefined, 'cal-legend');
+  for (const [status, label] of Object.entries(calendarStatus)) {
+    const item = add(el('span'), el('i'), el('span', label)); item.dataset.status = status; legend.append(item);
+  }
+  const visibleEvents = range.dates.filter(value => calendarMode !== 'month' || value.slice(0, 7) === day.slice(0, 7)).flatMap(value => byDate.get(value));
+  const completedCount = visibleEvents.filter(event => event.status === 'done').length;
+  calendar.append(add(el('div', undefined, 'cal-meta'), el('p', visibleEvents.length + (visibleEvents.length === 1 ? ' item · ' : ' itens · ') + completedCount + (completedCount === 1 ? ' concluído' : ' concluídos')), legend));
+  const content = calendarMode === 'month' ? calendarMonth(range, byDate) : calendarWeek(range, byDate, completed);
+  calendar.append(content, el('p', 'Selecione um dia para ver os detalhes e adicionar demandas. As cores indicam a situação de cada item.', 'cal-note'));
+  v.append(calendar, calendarDetails(byDate.get(day) || []));
+  content.restoreScroll?.();
+}
+
 function pendingView(v) {
   const form = el('form', undefined, 'entry-form');
   const input = el('input');
@@ -290,8 +637,8 @@ async function notifications(v) {
   }
   v.append(history);
 }
-function render(){nav();let v=$('view');v.replaceChildren();if(tab==='Rotina')routine(v);else if(tab==='Agenda')agenda(v);else if(tab==='Pendências')pendingView(v);else if(tab==='Atividades')activities(v);else if(tab==='Avisos')notifications(v).catch(e=>msg(e.message));else renderHistory(v).catch(e=>msg(e.message))}
-$('day').onchange=()=>run(async()=>{if(!$('day').value)return;day=$('day').value;await load()});$('today').onclick=()=>run(async()=>{day=today();$('day').value=day;await load()});(async()=>{try{const h=new URLSearchParams(location.hash.slice(1)), q=new URLSearchParams(location.search);
+function render(){const scroller=document.querySelector('.cal-week-scroll');if(scroller)calendarScroll={key:scroller.dataset.range,top:scroller.scrollTop};document.body.classList.toggle('agenda-open',tab==='Agenda');nav();let v=$('view');v.replaceChildren();if(tab==='Rotina')routine(v);else if(tab==='Agenda')agenda(v);else if(tab==='Pendências')pendingView(v);else if(tab==='Atividades')activities(v);else if(tab==='Avisos')notifications(v).catch(e=>msg(e.message));else renderHistory(v).catch(e=>msg(e.message))}
+$('day').onchange=()=>run(async()=>{const value=$('day').value;if(!value){$('day').value=day;return}await calendarSelect(value)});$('today').onclick=()=>run(()=>calendarSelect(today()));(async()=>{try{const h=new URLSearchParams(location.hash.slice(1)), q=new URLSearchParams(location.search);
 const get=key=>h.get(key)||q.get(key);
 const type=get('type'), access=get('access_token'), token_hash=get('token_hash');
 const recovery=type==='recovery'||q.get('fluxo')==='recuperar';
@@ -317,3 +664,4 @@ if(recovery||access||token_hash||get('error')||get('error_code')||get('code')){
 }
 let s=JSON.parse(sessionStorage.getItem('sgr-session')||'null');if(s){saveSession(s);await refresh();await start()}}catch(e){saveSession(null);$('auth').hidden=false;$('app').hidden=true;$('logout').hidden=true;msg('Entre novamente para acessar sua rotina.')}})();
 </script></body></html>
+

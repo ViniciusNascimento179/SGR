@@ -35,7 +35,7 @@ test('Postgres migrations and reminder contracts, with network extensions stubbe
         .replace(/^create extension if not exists pg_(cron|net).*;\n/gm,'');
       await db.exec(sql);
     }
-    for (const file of ['email_reminders.sql','gmail_reminders.sql']) {
+    for (const file of ['email_reminders.sql','gmail_reminders.sql','task_start_date.sql']) {
       const result=await db.exec(fs.readFileSync(new URL('../supabase/tests/'+file,import.meta.url),'utf8'));
       assert.match(result.at(-1).rows[0].result,/passed/i);
     }

@@ -53,7 +53,7 @@ A migração de e-mail foi aplicada ao projeto Supabase do SGR. O agendador est�
 - Até três tentativas são feitas para erros temporários. A chave de idempotência e o corpo fixo evitam duplicações em novas tentativas. A fila é limitada a 25 solicitações por execução.
 - A rotina verifica novamente conclusão, pausa, horário e ativação antes de cada tentativa. Uma requisição que já saiu para o provedor pode chegar mesmo se a tarefa for concluída logo depois.
 - “Aceito pelo serviço de e-mail” não comprova entrega na caixa de entrada. O painel do Resend deve ser consultado para verificar rejeições e entrega.
-- Atividades sem horário continuam disponíveis normalmente no SGR.
+- Novas atividades e pendências exigem uma data escolhida e horário de início. O término é opcional. Nas atividades recorrentes, a programação e os lembretes começam a partir da data selecionada. Cadastros antigos sem horário continuam disponíveis no SGR até serem ajustados.
 
 ## Segurança e operação
 

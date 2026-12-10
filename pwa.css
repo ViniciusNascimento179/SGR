@@ -1,0 +1,28 @@
+/* Installation UI is independent of authentication and the task views. */
+body > header {gap:16px;flex-wrap:wrap;padding-top:max(20px,env(safe-area-inset-top));padding-left:max(5%,env(safe-area-inset-left));padding-right:max(5%,env(safe-area-inset-right))}
+body > main {padding-bottom:max(24px,env(safe-area-inset-bottom));padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.header-actions {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.header-actions button {min-height:44px}
+button.install-button {background:#fff;color:#103b60;font-weight:650;border:1px solid #c0d7e9}
+.install-dialog {width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;border:1px solid #dce5ed;border-radius:18px;padding:24px;background:#fff;color:#17334d;box-shadow:0 16px 60px #103b6033}
+.install-dialog::backdrop {background:#102b47a6}
+.install-dialog .install-heading {display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.install-heading img {width:56px;height:56px;border-radius:13px;flex:none}
+.install-heading h2 {margin:0;font-size:23px}
+.install-dialog h3 {font-size:16px;margin-top:20px;margin-bottom:8px}
+.install-dialog ol {padding-left:23px;line-height:1.6}
+.install-dialog li + li {margin-top:8px}
+.install-dialog .install-note {padding:12px;background:#f1f5f9;border-radius:9px;font-size:14px}
+.install-dialog .tools {justify-content:flex-end;margin-top:20px}
+.install-dialog button {min-height:44px}
+.install-dialog a {overflow-wrap:anywhere}
+.pwa-message {padding:12px 14px;border:1px solid #d6e4f0;border-radius:10px;background:#eaf4fc;line-height:1.5}
+.connection-status {background:#fff5db;border-color:#ead4a6;color:#7a4d08}
+.install-button:focus-visible,.install-dialog :focus-visible {outline:3px solid #2998d8;outline-offset:3px}
+@media(max-width:550px) {
+  body > header {padding:14px;padding-top:max(14px,env(safe-area-inset-top));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));gap:12px}
+  body > main {padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  body input,body select,body textarea {font-size:16px}
+  body button {min-height:44px}
+  .install-dialog {padding:20px}
+}

@@ -42,6 +42,16 @@ body.agenda-open main{max-width:1320px}
 @media(max-width:900px){.cal-toolbar{padding:18px}.cal-meta{padding:12px 18px}.cal-controls{gap:8px}.cal-legend{gap:8px}.cal-month-cell{padding:5px}}
 @media(max-width:760px){.calendar{margin-top:16px}.cal-toolbar{gap:16px;padding:16px;align-items:stretch}.cal-toolbar>div:first-child{width:100%}.cal-toolbar h2{font-size:22px}.cal-controls{width:100%;justify-content:space-between}.cal-paging button{padding:10px 8px}.cal-switch button{padding:9px 12px}.cal-meta{padding:12px 14px;gap:10px}.cal-legend{gap:6px 10px}.cal-legend span{font-size:12px}.cal-week-dates{grid-template-columns:repeat(7,minmax(0,1fr))}.cal-week-dates>.cal-time-label{display:none}.cal-day-pick{font-size:13px;padding:9px 0}.cal-day-pick small{display:none}.cal-week-grid{grid-template-columns:52px minmax(0,1fr)}.cal-week-grid .cal-day-column:not(.is-selected){display:none}.cal-timed-event{font-size:15px}.cal-week-scroll{max-height:440px}.cal-all-day .cal-day-column{max-height:175px}.cal-note{padding:12px 14px;font-size:13px}.cal-month-head{font-size:13px;padding:10px 0}.cal-month-cell{min-height:92px;gap:0;padding:4px 1px}.cal-month-date{flex-direction:column;justify-content:flex-start;flex:1;gap:3px;min-height:78px;padding-bottom:5px}.cal-month-cell .cal-event,.cal-month-cell .cal-more{display:none}.cal-mobile-count{display:block;font-size:11px;color:#526c83;line-height:15px}.cal-mobile-dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:38px}.cal-dot{width:6px;height:6px}.cal-month-date strong{width:30px;line-height:30px}.cal-detail{padding:16px}.cal-detail-heading h2{font-size:19px}.cal-detail .task label{min-width:120px}.cal-pending-controls{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.calendar *,.cal-detail *{scroll-behavior:auto!important}}
+/* Renaming, deleting and grouped lists. */
+.manage{font-size:14px}.manage summary{cursor:pointer;color:#36546e;padding:8px;border-radius:8px;background:#f1f5f9}
+.manage[open]{margin:8px 0}.manage[open] summary{margin-bottom:8px}.manage p{margin:8px 0}
+.manage .field{flex:1;min-width:200px}.manage input[type=text]{width:100%}.manage form{align-items:flex-end}
+button.danger{background:#b42318;color:#fff}
+.item-row{padding:14px 0;border-top:1px solid #edf1f5}.item-row:first-child{border-top:0;padding-top:0}.item-row>p{margin:4px 0}
+details>.item-row:first-of-type{margin-top:10px;border-top:0}
+.list-heading{margin:26px 0 2px;font-size:17px;color:#36546e}
+.item-row+details,p+details{margin-top:12px}details>summary{cursor:pointer}
+.unsaved{display:block;margin:6px 0;color:#92400e;font-size:13px}
 
 </style></head><body><header><div><strong>SGR</strong><br><small style="color:#bdd7ea">Sistema de gerenciamento da rotina</small></div><button id="logout" class="secondary" hidden>Sair</button></header><main><p id="notice" role="status"></p><section id="auth"><h1>Minha central de trabalho</h1><p>Entre para acessar sua rotina privada e sincronizada.</p><form id="login"><label>E-mail<input type="email" id="email" required autocomplete="email"></label><label>Senha<input type="password" id="password" minlength="8" required autocomplete="current-password"></label><div class="tools"><button type="submit">Entrar</button><button type="button" id="signup" class="secondary">Criar conta</button><button type="button" id="forgot" class="secondary">Esqueci minha senha</button></div></form><form id="verifyRecovery" hidden><h2>Confirme o código recebido</h2><p class="muted">Abra o e-mail de recuperação mais recente. Se ele tiver um botão ou link, clique para definir a nova senha. Se tiver um código, digite-o abaixo.</p><label>Código de recuperação<input id="recoveryCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" required maxlength="10"></label><div class="tools"><button type="submit">Validar código</button><button type="button" id="backLogin" class="secondary">Voltar</button></div></form><form id="reset" hidden><h2>Definir nova senha</h2><label>Nova senha<input type="password" id="newpass" minlength="8" required autocomplete="new-password"></label><label>Confirmar nova senha<input type="password" id="newpass2" minlength="8" required autocomplete="new-password"></label><button type="submit">Salvar nova senha</button></form><p class="muted">Use seu e-mail habitual para carregar a rotina cadastrada. Não insira informações de pacientes.</p></section><div id="app" hidden><div class="line"><div><h1>Minha rotina profissional</h1><span id="sync" class="muted">Sincronização em nuvem</span></div><input id="day" type="date" aria-label="Data da rotina"><button id="today" class="secondary">Hoje</button></div><nav id="nav" style="margin-top:20px"></nav><div id="view"></div></div></main><script>
 'use strict';
@@ -55,13 +65,31 @@ async function req(path,method='GET',body,auth=true,prefer){let headers={apikey:
 async function refresh(){if(!session?.refresh_token)throw Error('Entre novamente.');let s=await req('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:session.refresh_token},false);saveSession(s)}
 async function db(table,query='',method='GET',body,prefer){if(session?.expires_at&&session.expires_at<Date.now()/1000+60)await refresh();return req('/rest/v1/'+table+query,method,body,true,prefer)}
 async function run(f,b){if(busy)return;busy=true;if(b)b.disabled=true;msg('');try{await f()}catch(e){msg(e.message)}finally{busy=false;if(b)b.disabled=false}}
+// Every action rebuilds the view. Unsaved text and open panels are kept here, in memory only,
+// so that they survive the rebuild; they are cleared when saved, cancelled or on logout.
+const drafts = new Map(), openPanels = new Set();
+function keep(input, key) {
+  if (drafts.has(key)) input.value = drafts.get(key);
+  const store = () => drafts.set(key, input.value);
+  input.addEventListener('input', store);
+  input.addEventListener('change', store);
+  return input;
+}
+function keepOpen(details, key) {
+  details.open = openPanels.has(key);
+  details.addEventListener('toggle', () => { if (details.open) openPanels.add(key); else openPanels.delete(key); });
+  return details;
+}
+function forget(prefix) {
+  for (const key of [...drafts.keys()]) if (key.startsWith(prefix)) drafts.delete(key);
+}
 async function auth(signup){let email=$('email').value.trim(),password=$('password').value;if(!$('login').reportValidity())return;let s=await req(signup?'/auth/v1/signup?redirect_to='+encodeURIComponent('https://viniciusnascimento179.github.io/SGR/'):'/auth/v1/token?grant_type=password','POST',{email,password},false);if(!s.access_token){msg('Se o cadastro for novo, consulte seu e-mail para confirmá-lo. Se já tiver conta, clique em Entrar ou em Esqueci minha senha.');return}saveSession(s);$('password').value='';await start()}
 $('login').onsubmit=e=>{e.preventDefault();run(()=>auth(false),e.submitter)};$('signup').onclick=()=>run(()=>auth(true),$('signup'));
 $('forgot').onclick=()=>run(async()=>{let e=$('email');if(!e.reportValidity()||!e.value.trim()){msg('Informe seu e-mail.');return}await req('/auth/v1/recover?redirect_to='+encodeURIComponent('https://viniciusnascimento179.github.io/SGR/?fluxo=recuperar'),'POST',{email:e.value.trim()},false);recoveryEmail=e.value.trim();$('login').hidden=true;$('verifyRecovery').hidden=false;$('recoveryCode').value='';msg('Confira seu e-mail e siga as instruções de recuperação.')},$('forgot'));
 $('backLogin').onclick=()=>{$('verifyRecovery').hidden=true;$('login').hidden=false;$('recoveryCode').value='';msg('')};
 $('verifyRecovery').onsubmit=e=>{e.preventDefault();run(async()=>{let token=$('recoveryCode').value.trim();let s=await req('/auth/v1/verify','POST',{email:recoveryEmail,token,type:'recovery'},false);if(!s?.access_token)throw Error('Não foi possível validar o código. Solicite outro.');session=s;$('recoveryCode').value='';$('verifyRecovery').hidden=true;$('reset').hidden=false;msg('Código validado. Escolha sua nova senha.')},e.submitter)};
 $('reset').onsubmit=e=>{e.preventDefault();run(async()=>{let p=$('newpass').value;if(p!==$('newpass2').value)throw Error('As senhas não coincidem.');if(!session?.access_token)throw Error('Solicite um novo link de recuperação.');await req('/auth/v1/user','PUT',{password:p});try{await req('/auth/v1/logout','POST')}catch(e){}saveSession(null);$('reset').reset();$('reset').hidden=true;$('verifyRecovery').hidden=true;$('login').hidden=false;$('password').value='';msg('Senha alterada. Entre com sua nova senha.')},e.submitter)};
-$('logout').onclick=()=>run(async()=>{try{await req('/auth/v1/logout','POST')}finally{saveSession(null);tasks=[];logs=[];pending=[];note='';calendarLogs=[];calendarScroll=null;document.body.classList.remove('agenda-open');$('app').hidden=true;$('auth').hidden=false;$('logout').hidden=true;$('view').replaceChildren()}});
+$('logout').onclick=()=>run(async()=>{try{await req('/auth/v1/logout','POST')}finally{saveSession(null);tasks=[];logs=[];pending=[];note='';calendarLogs=[];calendarScroll=null;drafts.clear();openPanels.clear();document.body.classList.remove('agenda-open');$('app').hidden=true;$('auth').hidden=false;$('logout').hidden=true;$('view').replaceChildren()}});
 async function start(){await req('/auth/v1/user');$('auth').hidden=true;$('app').hidden=false;$('logout').hidden=false;day=today();$('day').value=day;await load()}
 let openOnce = new Set();
 async function load() {
@@ -86,7 +114,7 @@ function title(t,d){let s=t.schedule||{},x=dateObj(d);if(s.huddle)return ([1,5].
 function rec(t){let s=t.schedule||{},days=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];return ({weekday:'Dias úteis',weekly:'Semanal · '+days[s.weekday],monthly_first:'1ª '+days[s.weekday]+' do mês',quarterly:'Trimestral · '+(s.anchor||'data a definir'),once:s.anchor||'Data a definir',unscheduled:'Frequência a definir'})[t.recurrence]||t.recurrence}
 const section=(h,...items)=>add(el('section'),el('h2',h),...items);
 const timeHint = 'Horário de início obrigatório. Término opcional. Horários de Brasília.';
-function timeFields(value = '') {
+function timeFields(value = '', key) {
   // Keep older free-text indications until the user explicitly replaces them.
   const original = String(value || '');
   const match = original.trim().match(/^([01]?\d|2[0-3])[:h]([0-5]\d)(?:\s*[–—-]\s*([01]?\d|2[0-3])[:h]([0-5]\d))?$/);
@@ -99,36 +127,43 @@ function timeFields(value = '') {
     if (match[3]) end.value = match[3].padStart(2, '0') + ':' + match[4];
   }
   const initialStart = start.value, initialEnd = end.value;
+  if (key) { keep(start, key + '/start'); keep(end, key + '/end'); }
   const fields = add(el('div', undefined, 'tools time-fields'),
     add(el('label', 'Horário de início (obrigatório)', 'field'), start),
     add(el('label', 'Término (opcional)', 'field'), end));
   if (original && !match) fields.append(el('small', 'Indicação atual: ' + original + '. Escolha um horário para substituí-la.'));
-  return {element: fields, reset() { start.value = initialStart; end.value = initialEnd; }, read() {
+  return {element: fields, reset() { start.value = initialStart; end.value = initialEnd; if (key) forget(key + '/'); }, read() {
     if (!start.value) { start.reportValidity(); throw Error('Informe o horário de início.'); }
     if (!start.reportValidity() || !end.reportValidity()) throw Error('Informe um horário válido.');
     return start.value + (end.value ? '–' + end.value : '');
   }};
 }
-function timeEditor(value, save, recurring = false) {
+function timeEditor(value, save, recurring = false, key) {
   const details = el('details', undefined, 'time-editor');
+  if (key) keepOpen(details, key);
   const summary = el('summary', value ? 'Horário: ' + value + ' · editar' : 'Definir horário');
-  const fields = timeFields(value);
+  const fields = timeFields(value, key);
   const form = el('form');
   const submit = el('button', 'Salvar horário');
   submit.type = 'submit';
-  const persist = async time => { await save(time); await load(); msg('Horário salvo.'); };
+  const persist = async time => {
+    await save(time);
+    if (key) { openPanels.delete(key); forget(key + '/'); }
+    await load();
+    msg('Horário salvo.');
+  };
   form.onsubmit = event => { event.preventDefault(); run(() => persist(fields.read()), submit); };
   const actions = add(el('div', undefined, 'tools'), submit,
     btn('Cancelar', () => { fields.reset(); details.open = false; summary.focus(); }));
   form.append(el('p', recurring ? 'Este horário vale para todas as ocorrências desta atividade.' : timeHint, 'muted'), fields.element, actions);
   return add(details, summary, form);
 }
-function taskTimeEditor(t) {
+function taskTimeEditor(t, where = '') {
   return timeEditor(t.schedule?.time || '', async time => {
     const updated = await db('sgr_tasks', '?id=eq.' + t.id, 'PATCH',
       {schedule: {...t.schedule, time}}, 'return=representation');
     if (!updated?.length) throw Error('Não foi possível salvar. Atualize a página e tente novamente.');
-  }, !['once', 'unscheduled'].includes(t.recurrence));
+  }, !['once', 'unscheduled'].includes(t.recurrence), 'time/task/' + t.id + where);
 }
 function nav(){let n=$('nav');n.replaceChildren();for(let t of ['Rotina','Agenda','Pendências','Atividades','Histórico','Avisos'])n.append(btn(t,async()=>{tab=t;await load()},t===tab?'':'secondary'))}
 function taskRow(t){let row=el('div',undefined,'task'),label=el('label',title(t,day)),check=el('input');check.type='checkbox';check.checked=!!logs.find(l=>l.task_key===t.id&&l.completed);if(check.checked)label.className='done';let id='t-'+t.id;check.id=id;label.htmlFor=id;check.onchange=()=>run(async()=>{try{await db('sgr_daily','?on_conflict=user_id,day,task_key','POST',{user_id:session.user.id,day,task_key:t.id,title:title(t,day),completed:check.checked,updated_at:new Date().toISOString()},'resolution=merge-duplicates');await load()}catch(e){check.checked=!check.checked;throw e}},check);return add(row,check,label,taskTimeEditor(t))}
@@ -139,25 +174,34 @@ function demandEntry() {
   const date = el('input');
   date.type = 'date';
   date.required = true;
-  const timing = timeFields();
+  keep(input, 'demand/title');
+  keep(date, 'demand/date');
+  const timing = timeFields('', 'demand/time');
   input.required = true;
   input.id = 'demand-title';
   const label = el('label', 'Descrição da demanda');
   label.htmlFor = input.id;
   const save = el('button', 'Salvar demanda');
   save.type = 'submit';
+  const close = () => {
+    forget('demand/');
+    openPanels.delete('demand');
+    form.hidden = true;
+    open.hidden = false;
+  };
   const open = btn('+ Adicionar demanda', () => {
+    openPanels.add('demand');
     form.hidden = false;
     open.hidden = true;
     input.focus();
   }, 'primary');
   const cancel = btn('Cancelar', () => {
     form.reset();
-    form.hidden = true;
-    open.hidden = false;
+    close();
     open.focus();
   });
-  form.hidden = true;
+  form.hidden = !openPanels.has('demand');
+  open.hidden = !form.hidden;
   form.append(label, input, add(el('label', 'Data da demanda (obrigatória)', 'field'), date),
     el('small', timeHint), timing.element, add(el('div', undefined, 'tools'), save, cancel));
   form.onsubmit = event => {
@@ -170,8 +214,7 @@ function demandEntry() {
       await db('sgr_tasks', '', 'POST', {title, recurrence: 'once', schedule: {anchor: scheduledDay, time: timing.read()}});
       day = scheduledDay;
       $('day').value = day;
-      form.hidden = true;
-      open.hidden = false;
+      close();
       await load();
       msg('Demanda programada para ' + displayDate(day) + '.');
     }, save);
@@ -181,29 +224,32 @@ function demandEntry() {
 function displayDate(value) {
   return value ? value.split('-').reverse().join('/') : '';
 }
-function followupEditor(contact, date, save) {
+function followupEditor(contact, date, save, key) {
   const person = el('input');
   person.value = contact || '';
   const when = el('input');
   when.type = 'date';
   when.value = date || day;
+  if (key) { keep(person, key + '/contact'); keep(when, key + '/date'); }
   return add(el('div', undefined, 'tools'),
     add(el('label', 'De quem aguardo retorno?'), person),
     add(el('label', 'Quando cobrar?'), when),
     btn('Salvar acompanhamento', async () => {
       if (!person.value.trim() || !when.value) throw Error('Informe o responsável e a data de cobrança.');
       await save(person.value.trim(), when.value);
+      if (key) forget(key + '/');
       await load();
     }));
 }
-function taskTools(t, late) {
-  const box = el('details');
+function taskTools(t, late, where = '') {
+  const key = 'track/' + t.id + where;
+  const box = keepOpen(el('details'), key);
   box.append(el('summary', 'Acompanhar demanda'));
   const schedule = t.schedule;
   const update = async changes => {
     await db('sgr_tasks', '?id=eq.' + t.id, 'PATCH', {schedule: {...schedule, ...changes}});
   };
-  box.append(followupEditor(schedule.contact, schedule.followup, (contact, followup) => update({contact, followup})));
+  box.append(followupEditor(schedule.contact, schedule.followup, (contact, followup) => update({contact, followup}), key + '/followup'));
   if (late || schedule.followup) {
     const date = el('input');
     date.type = 'date';
@@ -219,14 +265,14 @@ function taskTools(t, late) {
 }
 function pastRow(t) {
   const row = el('div');
-  row.append(el('strong', t.title), el('p', 'Data original · ' + displayDate(t.schedule.original || t.schedule.anchor)), taskTimeEditor(t),
+  row.append(el('strong', t.title), el('p', 'Data original · ' + displayDate(t.schedule.original || t.schedule.anchor)), taskTimeEditor(t, '/past'),
     btn('Concluir', async () => {
       await db('sgr_daily', '?on_conflict=user_id,day,task_key', 'POST', {
         user_id: session.user.id, day: t.schedule.anchor, task_key: t.id, title: t.title,
         completed: true, updated_at: new Date().toISOString()
       }, 'resolution=merge-duplicates');
       await load();
-    }), taskTools(t, true));
+    }), taskTools(t, true, '/past'));
   return row;
 }
 function trackingSections(v) {
@@ -253,7 +299,42 @@ function trackingSections(v) {
   }
   if (rows.length) v.append(section('Retornos a cobrar', ...rows));
 }
-function routine(v){let a=tasks.filter(t=>due(t,day)),n=a.filter(t=>logs.some(l=>l.task_key===t.id&&l.completed)).length;let stats=el('div',undefined,'stats');for(let [label,num] of [['Previstas',a.length],['Concluídas',n],['Pendentes',a.length-n]])stats.append(add(el('section'),el('small',label),el('div',String(num),'big')));let p=el('progress');p.max=100;p.value=a.length?100*n/a.length:0;v.append(stats,section('Progresso · '+Math.round(p.value)+'%',p),section('Checklist do dia',demandEntry(),...a.map(t=>t.recurrence==='once' && openOnce.has(t.id) ? add(el('div'),taskRow(t),taskTools(t,false)) : taskRow(t))));trackingSections(v);if(!a.length)v.append(section('Sem tarefas programadas',el('p','Use o botão + Adicionar demanda para incluir uma tarefa nesta data.')));let overdue=pending.filter(t=>t.status!=='done'&&!(t.status==='waiting'&&(t.followup_date||t.due_date)<=day)&&t.due_date&&t.due_date<=day);if(overdue.length)v.append(section('Pendências com prazo',...overdue.map(t=>el('p',t.title+' · '+displayDate(t.due_date)+(t.due_time?' · '+t.due_time:''),'overdue'))));let text=el('textarea');text.value=note;v.append(section('Anotações do expediente',text,btn('Salvar anotações',async()=>{await db('sgr_notes','?on_conflict=user_id,day','POST',{user_id:session.user.id,day,notes:text.value},'resolution=merge-duplicates');await load();msg('Anotações salvas.')})));v.append(section('O que posso fazer agora?',el('p','Se a rotina estiver em dia, revise prazos, antecipe entregas, analise indicadores ou estude. Essas sugestões são opcionais.')))}
+function routine(v) {
+  const a = tasks.filter(t => due(t, day));
+  const n = a.filter(t => logs.some(l => l.task_key === t.id && l.completed)).length;
+  const stats = el('div', undefined, 'stats');
+  for (const [label, num] of [['Previstas', a.length], ['Concluídas', n], ['Pendentes', a.length - n]])
+    stats.append(add(el('section'), el('small', label), el('div', String(num), 'big')));
+  const p = el('progress');
+  p.max = 100;
+  p.value = a.length ? 100 * n / a.length : 0;
+  // One-off demands can be renamed or deleted right here; recurring ones in Atividades.
+  const checklist = a.map(t => t.recurrence !== 'once' ? taskRow(t) : add(el('div'), taskRow(t),
+    ...(openOnce.has(t.id) ? [taskTools(t, false, '/rotina')] : []), manageItem('task', t, '/rotina')));
+  v.append(stats, section('Progresso · ' + Math.round(p.value) + '%', p), section('Checklist do dia', demandEntry(), ...checklist));
+  trackingSections(v);
+  if (!a.length) v.append(section('Sem tarefas programadas', el('p', 'Use o botão + Adicionar demanda para incluir uma tarefa nesta data.')));
+  const overdue = pending.filter(t => t.status !== 'done' && !(t.status === 'waiting' && (t.followup_date || t.due_date) <= day) && t.due_date && t.due_date <= day);
+  if (overdue.length) v.append(section('Pendências com prazo', ...overdue.map(t => el('p', t.title + ' · ' + displayDate(t.due_date) + (t.due_time ? ' · ' + t.due_time : ''), 'overdue'))));
+  const noteKey = 'notes/' + day;
+  const text = el('textarea');
+  text.id = 'notes-text';
+  text.setAttribute('aria-label', 'Anotações do expediente');
+  text.value = note;
+  keep(text, noteKey);
+  const unsaved = el('small', '', 'unsaved');
+  unsaved.setAttribute('aria-live', 'polite');
+  const showUnsaved = () => { unsaved.textContent = drafts.has(noteKey) ? 'Alterações não salvas.' : ''; };
+  text.addEventListener('input', () => { if (text.value === note) drafts.delete(noteKey); showUnsaved(); });
+  showUnsaved();
+  v.append(section('Anotações do expediente', text, unsaved, btn('Salvar anotações', async () => {
+    await db('sgr_notes', '?on_conflict=user_id,day', 'POST', {user_id: session.user.id, day, notes: text.value}, 'resolution=merge-duplicates');
+    drafts.delete(noteKey);
+    await load();
+    msg('Anotações salvas.');
+  })));
+  v.append(section('O que posso fazer agora?', el('p', 'Se a rotina estiver em dia, revise prazos, antecipe entregas, analise indicadores ou estude. Essas sugestões são opcionais.')));
+}
 let calendarMode = 'week', calendarLogs = [], calendarScroll = null;
 const calendarStatus = {planned:'Programada', pending:'Pendente', waiting:'Aguardando retorno', done:'Concluída', late:'Atrasada'};
 const calendarWeekdays = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
@@ -481,7 +562,7 @@ function calendarDetails(events) {
     row.append(add(el('div', undefined, 'line'), el('span', event.kind === 'task' ? event.source.recurrence === 'once' ? 'Atividade nesta data' : rec(event.source) : 'Prazo de pendência', 'cal-entry-kind'), calendarBadge(event.status)));
     if (event.kind === 'task') {
       row.append(taskRow(event.source));
-      if (event.source.recurrence === 'once' && openOnce.has(event.source.id)) row.append(taskTools(event.source, event.date < today()));
+      if (event.source.recurrence === 'once' && openOnce.has(event.source.id)) row.append(taskTools(event.source, event.date < today(), '/agenda'));
     } else {
       const item = event.source;
       const select = el('select');
@@ -498,10 +579,11 @@ function calendarDetails(events) {
         timeEditor(item.due_time || '', async time => {
           const updated = await db('sgr_pending', '?id=eq.' + item.id, 'PATCH', {due_time:time || null}, 'return=representation');
           if (!updated?.length) throw Error('Não foi possível salvar. Atualize a página e tente novamente.');
-        })));
+        }, false, 'time/pending/' + item.id + '/agenda')));
       if (item.status === 'waiting' && (item.contact || item.followup_date)) row.append(el('p', [item.contact, item.followup_date ? 'Cobrar em ' + displayDate(item.followup_date) : ''].filter(Boolean).join(' · '), 'muted'));
     }
     if (calendarTime(event.time)?.overnight) row.append(el('p', 'Término no dia seguinte.', 'muted'));
+    row.append(manageItem(event.kind, event.source, '/agenda'));
     list.append(row);
   }
   return add(panel, list);
@@ -543,6 +625,103 @@ function agenda(v) {
   content.restoreScroll?.();
 }
 
+// Rename or delete one activity, demand or pending item. Deleting needs a second, explicit click.
+function manageItem(kind, item, where = '') {
+  const table = kind === 'task' ? 'sgr_tasks' : 'sgr_pending';
+  const key = 'manage/' + kind + '/' + item.id + where;
+  const box = keepOpen(el('details', undefined, 'manage'), key);
+  box.append(el('summary', 'Editar ou excluir'));
+  if (kind === 'task' && (item.schedule?.huddle || item.schedule?.study)) {
+    box.append(el('p', 'O nome desta atividade é definido automaticamente.', 'muted'));
+  } else {
+    const name = el('input');
+    name.type = 'text';
+    name.required = true;
+    name.value = item.title;
+    keep(name, key + '/title');
+    const rename = el('button', 'Salvar nome');
+    rename.type = 'submit';
+    const form = add(el('form', undefined, 'tools'), add(el('label', 'Nome', 'field'), name), rename);
+    form.onsubmit = event => {
+      event.preventDefault();
+      run(async () => {
+        const title = name.value.trim();
+        if (!title) throw Error('Informe o novo nome.');
+        if (title !== item.title) {
+          const rows = await db(table, '?id=eq.' + item.id, 'PATCH', {title}, 'return=representation');
+          if (!rows?.length) throw Error('Não foi possível salvar. Atualize a página e tente novamente.');
+        }
+        forget(key + '/');
+        openPanels.delete(key);
+        await load();
+        msg('Nome atualizado.');
+      }, rename);
+    };
+    box.append(form);
+  }
+  const warning = kind === 'pending' ? 'A pendência será excluída definitivamente.'
+    : item.recurrence === 'once' ? 'A demanda será excluída definitivamente. As conclusões já registradas continuam no Histórico.'
+    : 'A atividade e todas as próximas ocorrências serão excluídas. As conclusões já registradas continuam no Histórico. Para interromper só por um tempo, use Pausar na aba Atividades.';
+  const notice = el('p', warning, 'muted');
+  const remove = btn('Excluir', () => {
+    notice.hidden = confirmDelete.hidden = keepItem.hidden = false;
+    remove.hidden = true;
+    confirmDelete.focus();
+  });
+  const confirmDelete = btn('Confirmar exclusão', async () => {
+    let rows;
+    try {
+      rows = await db(table, '?id=eq.' + item.id, 'DELETE', undefined, 'return=representation');
+    } catch (error) {
+      if (/permission denied/i.test(error.message)) throw Error('A exclusão ainda não está liberada no banco de dados do SGR (Supabase).');
+      throw error;
+    }
+    if (!rows?.length) throw Error('Não foi possível excluir. Atualize a página e tente novamente. Se continuar, a exclusão precisa ser liberada no banco de dados do SGR (Supabase).');
+    forget(key + '/');
+    openPanels.delete(key);
+    await load();
+    msg('Excluído: ' + item.title);
+  }, 'danger');
+  const keepItem = btn('Cancelar', () => {
+    notice.hidden = confirmDelete.hidden = keepItem.hidden = true;
+    remove.hidden = false;
+    remove.focus();
+  });
+  notice.hidden = confirmDelete.hidden = keepItem.hidden = true;
+  box.append(notice, add(el('div', undefined, 'tools'), remove, confirmDelete, keepItem));
+  return box;
+}
+
+function byDeadline(a, b) {
+  return (a.due_date || '9999-12-31').localeCompare(b.due_date || '9999-12-31')
+    || (calendarTime(a.due_time)?.start ?? 1440) - (calendarTime(b.due_time)?.start ?? 1440)
+    || a.title.localeCompare(b.title, 'pt-BR');
+}
+function pendingControls(t, archived = false) {
+  const select = el('select');
+  select.setAttribute('aria-label', 'Status de ' + t.title);
+  for (const [val, label] of [['pending', 'Pendente'], ['waiting', 'Aguardando retorno'], ['done', 'Concluída']]) {
+    const option = el('option', label);
+    option.value = val;
+    select.append(option);
+  }
+  select.value = t.status;
+  select.onchange = () => run(async () => {
+    try { await db('sgr_pending', '?id=eq.' + t.id, 'PATCH', {status: select.value}); await load(); }
+    catch (error) { select.value = t.status; throw error; }
+  }, select);
+  const controls = [add(el('div', undefined, 'line'), el('span', displayDate(t.due_date) || 'Sem prazo'), select)];
+  if (!archived) {
+    controls.push(timeEditor(t.due_time || '', async time => {
+      const updated = await db('sgr_pending', '?id=eq.' + t.id, 'PATCH', {due_time: time || null}, 'return=representation');
+      if (!updated?.length) throw Error('Não foi possível salvar. Atualize a página e tente novamente.');
+    }, false, 'time/pending/' + t.id));
+    if (t.status === 'waiting') controls.push(followupEditor(t.contact, t.followup_date || t.due_date,
+      (contact, followup_date) => db('sgr_pending', '?id=eq.' + t.id, 'PATCH', {contact, followup_date}), 'follow/pending/' + t.id));
+  }
+  controls.push(manageItem('pending', t, '/list'));
+  return controls;
+}
 function pendingView(v) {
   const form = el('form', undefined, 'entry-form');
   const input = el('input');
@@ -551,7 +730,9 @@ function pendingView(v) {
   const date = el('input');
   date.type = 'date';
   date.required = true;
-  const timing = timeFields();
+  keep(input, 'pending/new/title');
+  keep(date, 'pending/new/date');
+  const timing = timeFields('', 'pending/new/time');
   const save = el('button', 'Adicionar');
   save.type = 'submit';
   form.append(add(el('label', 'Descrição da pendência', 'field'), input),
@@ -563,32 +744,57 @@ function pendingView(v) {
       if (!input.value.trim()) throw Error('Informe a demanda.');
       if (!form.reportValidity()) return;
       await db('sgr_pending', '', 'POST', {title: input.value.trim(), due_date: date.value, due_time: timing.read()});
+      forget('pending/new/');
       await load();
     }, save);
   };
   v.append(section('Nova demanda', form));
-  for (const t of pending) {
-    const select = el('select');
-    select.setAttribute('aria-label', 'Status de ' + t.title);
-    for (const [val, label] of [['pending', 'Pendente'], ['waiting', 'Aguardando retorno'], ['done', 'Concluída']]) {
-      const option = el('option', label);
-      option.value = val;
-      select.append(option);
-    }
-    select.value = t.status;
-    select.onchange = () => run(async () => {
-      await db('sgr_pending', '?id=eq.' + t.id, 'PATCH', {status: select.value});
-      await load();
-    });
-    v.append(section(t.title,
-      add(el('div', undefined, 'line'), el('span', displayDate(t.due_date) || 'Sem prazo'), select),
-      timeEditor(t.due_time || '', async time => {
-        const updated = await db('sgr_pending', '?id=eq.' + t.id, 'PATCH', {due_time: time || null}, 'return=representation');
-        if (!updated?.length) throw Error('Não foi possível salvar. Atualize a página e tente novamente.');
-      }),
-      ...(t.status === 'waiting' ? [followupEditor(t.contact, t.followup_date || t.due_date,
-        (contact, followup_date) => db('sgr_pending', '?id=eq.' + t.id, 'PATCH', {contact, followup_date}))] : [])));
+  // Open items first, by deadline; completed ones stay available but collapsed.
+  const open = pending.filter(t => t.status !== 'done').sort(byDeadline);
+  const done = pending.filter(t => t.status === 'done').sort((a, b) => byDeadline(b, a));
+  if (!open.length) v.append(section('Nenhuma pendência em aberto', el('p', 'Tudo em dia por aqui.', 'muted')));
+  for (const t of open) v.append(section(t.title, ...pendingControls(t)));
+  if (done.length) {
+    const box = keepOpen(el('details'), 'list/pending-done');
+    box.append(el('summary', 'Pendências concluídas (' + done.length + ')'),
+      ...done.map(t => add(el('div', undefined, 'item-row'), el('strong', t.title), ...pendingControls(t, true))));
+    v.append(add(el('section'), box));
   }
+}
+
+function byAnchor(a, b) {
+  return (a.schedule?.anchor || '').localeCompare(b.schedule?.anchor || '')
+    || (calendarTime(a.schedule?.time)?.start ?? 1440) - (calendarTime(b.schedule?.time)?.start ?? 1440)
+    || a.title.localeCompare(b.title, 'pt-BR');
+}
+function taskControls(t) {
+  const info = t.recurrence === 'once' ? 'Data · ' + (displayDate(t.schedule?.anchor) || 'a definir')
+    : rec(t) + (t.schedule?.starts_on ? ' · A partir de ' + displayDate(t.schedule.starts_on) : '');
+  const controls = [add(el('div', undefined, 'line'), el('span', info + (t.active ? '' : ' · Pausada')),
+    btn(t.active ? 'Pausar' : 'Reativar', async () => {
+      await db('sgr_tasks', '?id=eq.' + t.id, 'PATCH', {active: !t.active});
+      await load();
+    })), taskTimeEditor(t, '/list')];
+  if (['quarterly', 'unscheduled'].includes(t.recurrence)) {
+    const d = el('input');
+    d.type = 'date';
+    d.value = t.schedule?.anchor || '';
+    const r = el('select');
+    for (const [val, label] of [['quarterly', 'Trimestral'], ['weekly', 'Semanal'], ['monthly_first', 'Mensal'], ['once', 'Uma vez'], ['weekday', 'Dias úteis']]) {
+      const o = el('option', label);
+      o.value = val;
+      r.append(o);
+    }
+    r.value = t.recurrence === 'unscheduled' ? 'weekly' : t.recurrence;
+    controls.push(add(el('div', undefined, 'tools'), d, r, btn('Definir frequência', async () => {
+      if (!d.value) throw Error('Informe a data de início.');
+      await db('sgr_tasks', '?id=eq.' + t.id, 'PATCH', {recurrence: r.value,
+        schedule: {...t.schedule, starts_on: r.value === 'once' ? null : d.value, anchor: d.value, weekday: dateObj(d.value).getUTCDay()}});
+      await load();
+    })));
+  }
+  controls.push(manageItem('task', t, '/list'));
+  return controls;
 }
 function activities(v) {
   const form = el('form', undefined, 'entry-form');
@@ -603,9 +809,14 @@ function activities(v) {
   const anchor = el('input');
   anchor.type = 'date';
   anchor.required = true;
-  const timing = timeFields();
-  const dateLabel = el('span', 'Data da atividade (obrigatória)');
-  type.onchange = () => { dateLabel.textContent = type.value === 'once' ? 'Data da atividade (obrigatória)' : 'Data de início (obrigatória)'; };
+  keep(input, 'activity/new/title');
+  keep(type, 'activity/new/type');
+  keep(anchor, 'activity/new/date');
+  const timing = timeFields('', 'activity/new/time');
+  const dateLabel = el('span');
+  const syncLabel = () => { dateLabel.textContent = type.value === 'once' ? 'Data da atividade (obrigatória)' : 'Data de início (obrigatória)'; };
+  type.onchange = syncLabel;
+  syncLabel();
   const save = el('button', 'Cadastrar');
   save.type = 'submit';
   form.append(add(el('label', 'Nome da atividade', 'field'), input),
@@ -622,12 +833,33 @@ function activities(v) {
         weekday: dateObj(anchor.value).getUTCDay(), time: timing.read()};
       if (type.value !== 'once') schedule.starts_on = anchor.value;
       await db('sgr_tasks', '', 'POST', {title: input.value.trim(), recurrence: type.value, schedule});
+      forget('activity/new/');
       await load();
       msg('Atividade cadastrada para ' + displayDate(anchor.value) + '.');
     }, save);
   };
   v.append(section('Cadastrar atividade', form));
-  for(let t of tasks){let row=add(el('div',undefined,'line'),el('span',rec(t)+(t.schedule?.starts_on&&t.recurrence!=='once'?' · A partir de '+displayDate(t.schedule.starts_on):'')),btn(t.active?'Pausar':'Reativar',async()=>{await db('sgr_tasks','?id=eq.'+t.id,'PATCH',{active:!t.active});await load()}));let controls=[row,taskTimeEditor(t)];if(['quarterly','unscheduled'].includes(t.recurrence)){let d=el('input');d.type='date';d.value=t.schedule?.anchor||'';let r=el('select');for(let [val,label] of [['quarterly','Trimestral'],['weekly','Semanal'],['monthly_first','Mensal'],['once','Uma vez'],['weekday','Dias úteis']]){let o=el('option',label);o.value=val;r.append(o)}r.value=t.recurrence==='unscheduled'?'weekly':t.recurrence;controls.push(add(el('div',undefined,'tools'),d,r,btn('Definir frequência',async()=>{if(!d.value)throw Error('Informe a data de início.');await db('sgr_tasks','?id=eq.'+t.id,'PATCH',{recurrence:r.value,schedule:{...t.schedule,starts_on:r.value==='once'?null:d.value,anchor:d.value,weekday:dateObj(d.value).getUTCDay()}});await load()})))}v.append(section(t.title,...controls))}}
+  // Recurring activities first; one-off demands apart, with the completed ones collapsed.
+  const recurring = tasks.filter(t => t.recurrence !== 'once');
+  const oneOff = tasks.filter(t => t.recurrence === 'once');
+  const current = oneOff.filter(t => openOnce.has(t.id) || !t.active).sort(byAnchor);
+  const finished = oneOff.filter(t => !openOnce.has(t.id) && t.active).sort((a, b) => byAnchor(b, a));
+  v.append(el('h2', 'Atividades recorrentes (' + recurring.length + ')', 'list-heading'));
+  if (!recurring.length) v.append(section('Nenhuma atividade recorrente', el('p', 'Cadastre acima uma atividade com repetição.', 'muted')));
+  for (const t of recurring) v.append(section(t.title, ...taskControls(t)));
+  v.append(el('h2', 'Demandas avulsas (' + current.length + ' em aberto)', 'list-heading'));
+  const list = el('section');
+  if (!current.length) list.append(el('p', 'Nenhuma demanda avulsa em aberto.', 'muted'));
+  for (const t of current) list.append(add(el('div', undefined, 'item-row'), el('strong', t.title), ...taskControls(t)));
+  if (finished.length) {
+    const box = keepOpen(el('details'), 'list/demands-done');
+    box.append(el('summary', 'Demandas concluídas (' + finished.length + ')'),
+      ...finished.map(t => add(el('div', undefined, 'item-row'), el('strong', t.title),
+        el('p', 'Data · ' + (displayDate(t.schedule?.anchor) || 'a definir'), 'muted'), manageItem('task', t, '/list'))));
+    list.append(box);
+  }
+  v.append(list);
+}
 
 async function renderHistory(v){let start=iso(new Date(dateObj(day).getTime()-29*86400000));let rows=await db('sgr_daily','?day=gte.'+start+'&day=lte.'+day+'&completed=eq.true&order=day.desc');if(tab!=='Histórico')return;v.append(section('Histórico · últimos 30 dias',el('p',rows.length+' conclusões registradas'),...rows.map(r=>el('p',r.day+' · '+r.title))))}
 async function notifications(v) {
@@ -689,7 +921,34 @@ async function notifications(v) {
   }
   v.append(history);
 }
-function render(){const scroller=document.querySelector('.cal-week-scroll');if(scroller)calendarScroll={key:scroller.dataset.range,top:scroller.scrollTop};document.body.classList.toggle('agenda-open',tab==='Agenda');nav();let v=$('view');v.replaceChildren();if(tab==='Rotina')routine(v);else if(tab==='Agenda')agenda(v);else if(tab==='Pendências')pendingView(v);else if(tab==='Atividades')activities(v);else if(tab==='Avisos')notifications(v).catch(e=>msg(e.message));else renderHistory(v).catch(e=>msg(e.message))}
+function render() {
+  const scroller = document.querySelector('.cal-week-scroll');
+  if (scroller) calendarScroll = {key: scroller.dataset.range, top: scroller.scrollTop};
+  // Return the focus, and the text cursor, to the same field once the view is rebuilt.
+  const active = document.activeElement;
+  const focusId = active && active.id && $('view').contains(active) ? active.id : '';
+  let caret = null;
+  try { if (focusId && typeof active.selectionStart === 'number') caret = [active.selectionStart, active.selectionEnd]; } catch (e) {}
+  document.body.classList.toggle('agenda-open', tab === 'Agenda');
+  nav();
+  const v = $('view');
+  v.replaceChildren();
+  if (tab === 'Rotina') routine(v);
+  else if (tab === 'Agenda') agenda(v);
+  else if (tab === 'Pendências') pendingView(v);
+  else if (tab === 'Atividades') activities(v);
+  else if (tab === 'Avisos') notifications(v).catch(e => msg(e.message));
+  else renderHistory(v).catch(e => msg(e.message));
+  const target = focusId && document.getElementById(focusId);
+  if (target) {
+    target.focus({preventScroll: true});
+    try { if (caret) target.setSelectionRange(...caret); } catch (e) {}
+  }
+}
+// Unsaved notes are the one draft worth a warning before the page closes.
+window.addEventListener('beforeunload', event => {
+  if (session && [...drafts.keys()].some(key => key.startsWith('notes/'))) { event.preventDefault(); event.returnValue = ''; }
+});
 $('day').onchange=()=>run(async()=>{const value=$('day').value;if(!value){$('day').value=day;return}await calendarSelect(value)});$('today').onclick=()=>run(()=>calendarSelect(today()));(async()=>{try{const h=new URLSearchParams(location.hash.slice(1)), q=new URLSearchParams(location.search);
 const get=key=>h.get(key)||q.get(key);
 const type=get('type'), access=get('access_token'), token_hash=get('token_hash');

@@ -1,0 +1,110 @@
+/* Visual do SGR: chama, missões, cofrinho e conquistas. Carregado depois do estilo base. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1536);--card:light-dark(#fff,#142050);--tint:light-dark(#edf1ff,#1c2a63);--ink:light-dark(#14204a,#eef2ff);--soft:light-dark(#53608a,#b3bfe6);--line:light-dark(#d5ddf5,#2f3f7c);--blue:light-dark(#1b4be0,#1a3cae);--act:light-dark(#1b4be0,#9cb4ff);--onact:light-dark(#fff,#0c1536);--late:light-dark(#b42318,#ffa198);--warn:light-dark(#92400e,#ffcf8a);--sun:#ffd03d;--fire:#ff6b1a}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num,.count,header strong{font-family:"Baloo 2",Figtree,sans-serif;font-weight:800;line-height:1.1}
+h1{font-size:28px;margin-bottom:4px}h2{font-size:24px}h3{font-size:19px}
+main{max-width:1120px}
+section{border-color:var(--line);border-radius:20px}
+button{font-weight:700;border-radius:12px;min-height:44px;padding:10px 16px}
+button.secondary{background:var(--tint);color:var(--ink)}
+button.plain{background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:8px 4px}
+button.danger{background:#b42318;color:#fff}
+input,select,textarea{background:var(--card);color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+#notice:empty{display:none}#notice{background:light-dark(#fff3d0,#3d2f0c);color:light-dark(#6b4300,#ffdf8f);border-radius:12px;padding:12px 16px;font-weight:600;position:sticky;top:8px;z-index:9}
+/* Cabeçalho e abas */
+body>header{background:var(--blue);color:#fff;padding-block:max(14px,env(safe-area-inset-top)) 12px;padding-left:max(18px,calc((100% - 1084px)/2));padding-right:max(18px,calc((100% - 1084px)/2))}
+header strong{font-size:27px}.brand-sub{color:#dbe4ff}#level{font-weight:600}
+header button.secondary{background:#ffffff24;color:#fff}
+#nav{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:4px;scrollbar-width:none}
+#nav button{flex:none;background:none;color:#fff}#nav button[aria-current]{background:#fff;color:#14204a}
+/* Chama */
+#hero{background:var(--blue);color:#fff;overflow:hidden;padding:0 18px}
+.stage{max-width:1084px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:end}
+.say{padding:28px 0 36px;align-self:center}.say h2{font-size:clamp(34px,5vw,52px);margin:0}.say p{font-size:17px;margin:10px 0 22px}
+#week{display:flex;gap:clamp(4px,1.2vw,12px);list-style:none;margin:0;padding:0}
+#week li{flex:0 1 46px;text-align:center;font-size:14px;font-weight:600}
+#week i{font-style:normal;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#ffffff2b;margin-bottom:5px}
+#week .on i{background:#fff}#week .now i{box-shadow:0 0 0 3px var(--sun)}#week svg{width:56%}
+#fire{width:100%;max-width:340px;justify-self:center;display:block;overflow:visible}
+#flame{transform-origin:200px 335px;transition:transform .7s cubic-bezier(.3,1.7,.5,1)}
+.lick{transform-origin:200px 335px;animation:lick 1.5s ease-in-out infinite alternate}@keyframes lick{to{transform:scale(.97,1.035) skewX(1.6deg)}}
+.spark{opacity:0;animation:up 2.2s linear infinite}.spark:nth-child(2){animation-delay:.7s}.spark:nth-child(3){animation-delay:1.3s}.spark:nth-child(4){animation-delay:1.8s}@keyframes up{20%{opacity:1}to{transform:translateY(-120px);opacity:0}}
+/* Missões */
+.play{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 28px;align-items:start}
+.missions{border:0;padding:0;background:none}.missions h2,.safe h2{font-size:30px;margin:0}.count{font-size:22px}
+progress{appearance:none;border:0;height:14px;border-radius:9px;overflow:hidden;background:var(--line);margin:10px 0}
+progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--fire);border-radius:9px}progress::-moz-progress-bar{background:var(--fire)}
+.task{flex-wrap:wrap;border-color:var(--line)}
+.task>input[type=checkbox]{appearance:none;width:32px;height:32px;padding:0;margin:0;border:3px solid light-dark(#b6c3ec,#5367ad);border-radius:10px;display:grid;place-items:center;cursor:pointer}
+.task>input:checked{background:var(--fire);border-color:var(--fire)}
+.task>input:checked::after{content:"";width:8px;height:15px;border:solid #fff;border-width:0 4px 4px 0;transform:translateY(-2px) rotate(45deg)}
+.task>label{font-weight:600;min-width:120px;overflow-wrap:anywhere}.task>label small{display:block;font-weight:400;font-size:14px}
+.done{text-decoration:none}.done>span{text-decoration:line-through;color:var(--soft)}
+.gain{font-weight:700;color:var(--soft);font-size:15px}.done+.gain{color:light-dark(#c24400,#ff9a5c)}
+.more>summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;font-size:24px;font-weight:700;border-radius:12px;color:var(--soft)}.more>summary::-webkit-details-marker{display:none}.more>summary:hover{background:var(--tint)}
+.more[open]{flex-basis:100%}.more[open]>summary{margin-left:auto}
+.opts{display:grid;gap:8px;padding:4px 0 8px}
+.time-editor summary,.manage summary{background:var(--tint);color:var(--ink);font-weight:600;padding:10px 12px;border-radius:12px}
+.time-editor,.manage{margin-top:8px;font-size:15px}.opts>*{margin:0}
+.cheer{background:light-dark(#fff3d0,#3d2f0c);border-radius:12px;padding:12px 16px;font-weight:500}
+.missions>div:not(.task):not(.line){margin-top:16px}.free-note{margin-top:12px}
+/* Cofrinho */
+.safe{background:var(--sun);color:#14204a;border:0;border-radius:26px;padding:24px;--ink:#14204a;--soft:#14204a;--card:#fff;--line:#14204a;--act:#14204a;--onact:#fff;--tint:#fff;color-scheme:light}
+.safe p{margin:6px 0}.num{display:block;font-size:clamp(30px,4vw,40px)}
+.jar{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;margin:14px 0}.jar svg{display:block;width:100%}
+.quick{display:flex;gap:8px}.chip{flex:1;background:#fff;color:#14204a}
+.deposit{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end;margin:12px 0 4px}.deposit input,.safe .entry-form input{width:100%}
+.safe details>summary{padding:8px 4px;font-weight:600}.total{border-top:2px solid #14204a33;margin-top:12px;padding-top:12px}.total strong{font:800 22px "Baloo 2",sans-serif}
+/* Conquistas e histórico */
+.badges{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 12px}
+.badges li{display:grid;justify-items:center;text-align:center;font-size:15px;color:var(--soft)}.badges strong{color:var(--ink);font:700 18px "Baloo 2",sans-serif}
+.badges i{font:800 24px/1 "Baloo 2",sans-serif;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:light-dark(#dfe5f7,#33417a);border:9px solid light-dark(#bcc7e6,#4a5a9c);color:light-dark(#53608a,#c3cdf0);margin-bottom:8px}
+.badges .got i{background:var(--sun);border-color:var(--fire);color:#14204a}
+.rate{margin-top:14px}.rate progress{margin:4px 0}.rate span{overflow-wrap:anywhere}
+.late-tag{display:inline-block;background:light-dark(#fff0ee,#4a1f1c);color:var(--late);border-radius:8px;padding:1px 8px;font-size:14px;font-weight:600;margin-left:6px}
+.keep{display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px}#auth .keep input{width:22px;height:22px;margin:2px 0;accent-color:var(--act)}.keep small{display:block}
+#retry{max-width:480px;margin:60px auto}
+/* Agenda no modo escuro */
+.cal-switch button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.cal-day-pick.is-today strong,.cal-month-date.is-today strong{background:var(--act);color:var(--onact)}
+[data-status=planned]{--cal-bg:light-dark(#e8eeff,#22357d);--cal-ink:light-dark(#1b3fae,#d5dfff);--cal-accent:light-dark(#1b4be0,#8fabff)}
+[data-status=pending]{--cal-bg:light-dark(#fff3d0,#43340f);--cal-ink:light-dark(#7a4d08,#ffdf8f)}
+[data-status=waiting]{--cal-bg:light-dark(#f3edfa,#3a2656);--cal-ink:light-dark(#65388d,#e2c9fa)}
+[data-status=done]{--cal-bg:light-dark(#eaf7f0,#143c2e);--cal-ink:light-dark(#246747,#a9e6c8)}
+[data-status=late]{--cal-bg:light-dark(#fff0ee,#4a1f1c);--cal-ink:light-dark(#9b302b,#ffc1bb)}
+@media(max-width:820px){.play{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.stage{grid-template-columns:minmax(0,1fr);gap:0}.say{padding:16px 0 0}.say p{margin:6px 0 14px}#fire{max-width:210px}.brand-sub{display:none}header br{display:none}.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Bloco de anotações */
+.notepad{background:light-dark(#e3eaff,#1c2a63);border:0}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.page span{display:block;font-weight:600;margin-bottom:6px}
+.page textarea{display:block;min-height:176px;border:0;border-radius:14px;padding:0 14px;line-height:32px;resize:vertical;background:repeating-linear-gradient(var(--card) 0 31px,var(--line) 31px 32px) local}
+.notepad>button{margin-top:14px}
+/* Calendário */
+.calendar{border:0;border-radius:26px;box-shadow:none;background:light-dark(#edf1ff,#142050)}
+.cal-toolbar{background:var(--blue);color:#fff;border:0}.cal-toolbar h2{font-size:30px}.cal-toolbar p{color:#fff;font-size:16px;font-weight:600}
+.cal-switch{background:#ffffff24}.cal-switch button{color:#fff;min-height:40px}.cal-switch button[aria-pressed=true]{background:var(--sun);color:#14204a;box-shadow:none}
+.cal-paging button{background:#ffffff24;color:#fff;border:0}
+.cal-legend{color:var(--ink)}.cal-legend i,.cal-dot{width:11px;height:11px;background:var(--cal-bg);box-shadow:inset 0 0 0 2px var(--cal-accent)}
+.cal-week-dates,.cal-month-head,.cal-time-axis{background:var(--card)}.cal-week-grid,.cal-month-grid{background:var(--card)}
+.cal-day-pick{border-radius:0;color:var(--soft)}.cal-day-pick strong{font:800 24px/40px "Baloo 2",sans-serif;width:40px;color:var(--ink)}
+.cal-day-pick.is-today strong,.cal-month-date.is-today strong{background:var(--sun);color:#14204a}
+.cal-day-pick.is-selected{background:light-dark(#dbe4ff,#26387d);box-shadow:inset 0 -4px var(--fire)}
+.cal-day-column.is-selected{background-color:light-dark(#f4f7ff,#1a2960)}
+.cal-timed-column{background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 72px)}
+.cal-flame svg{display:block;width:20px;height:26px}.cal-off{font-size:12px;font-weight:700;background:var(--tint);color:var(--ink);border-radius:8px;padding:2px 7px}
+.cal-day-pick .cal-flame,.cal-day-pick .cal-off{min-height:22px}
+.cal-event{border:0;border-radius:10px;padding:6px 9px;font-weight:600}.cal-event:hover{filter:brightness(1.07)}
+[data-status=planned]{--cal-bg:light-dark(#1b4be0,#3d68f0);--cal-ink:#fff;--cal-accent:light-dark(#1b4be0,#8fabff)}
+[data-status=pending]{--cal-bg:#ffd03d;--cal-ink:#14204a;--cal-accent:#d99a00}
+[data-status=waiting]{--cal-bg:light-dark(#7a3fb0,#8a52bf);--cal-ink:#fff;--cal-accent:light-dark(#7a3fb0,#c79bf0)}
+[data-status=done]{--cal-bg:light-dark(#cdeedd,#1d5540);--cal-ink:light-dark(#14523a,#d2f7e4);--cal-accent:#28845f}
+[data-status=late]{--cal-bg:light-dark(#c93a12,#cf4a22);--cal-ink:#fff;--cal-accent:light-dark(#c93a12,#ff8f66)}
+.cal-event[data-status=done]>span{text-decoration:line-through}
+.cal-month-cell.is-outside{background:light-dark(#f3f5fc,#101a42)}.cal-month-cell.is-selected{background:light-dark(#dbe4ff,#26387d);box-shadow:inset 0 0 0 3px var(--fire)}
+.cal-month-date{gap:6px}.cal-month-date strong{font:800 17px/32px "Baloo 2",sans-serif;color:var(--ink)}.is-outside .cal-month-date strong{color:var(--soft)}
+.cal-detail{border-radius:26px}
+@media(max-width:760px){.cal-month-cell{min-height:104px}.cal-month-date .cal-off{font-size:0;padding:0;width:14px;height:5px;background:var(--sun)}.cal-flame svg{width:16px;height:21px}.cal-day-pick strong{font-size:20px;width:36px;line-height:36px}.cal-day-pick .cal-off{font-size:10px;padding:1px 3px}}
+@media(max-width:560px){body>header{gap:10px}.header-actions{flex-wrap:nowrap}.header-actions button{padding:8px 12px}#level{font-size:15px;white-space:nowrap}#level span{display:none}}

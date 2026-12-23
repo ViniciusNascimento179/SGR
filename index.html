@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SGR | Minha rotina</title>
-<meta name="theme-color" content="#103b60">
+<meta name="theme-color" content="#1b4be0">
 <meta name="application-name" content="SGR">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SGR">
@@ -8,21 +8,20 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icons/sgr.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-<link rel="stylesheet" href="./pwa.css">
 <script src="./pwa.js" defer></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17334d;font:15px system-ui,sans-serif}header{background:#103b60;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center}header strong{font-size:24px}main{max-width:1080px;margin:24px auto;padding:0 18px}section{background:white;border:1px solid #dce5ed;border-radius:14px;padding:20px;margin:14px 0}h1,h2,h3{margin:0 0 12px}h2{font-size:19px}p{line-height:1.5}small,.muted{color:#62758a}button,input,select,textarea{font:inherit;border:1px solid #b9c9d8;border-radius:8px;padding:10px;max-width:100%}button{background:#176da8;color:white;border:0;cursor:pointer}button.secondary{background:#e8eff5;color:#17466b}button:disabled{opacity:.5;cursor:wait}input,select,textarea{background:white;color:#17334d}textarea{width:100%;min-height:85px}nav,.line,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.line{justify-content:space-between}.tools input[type=text]{flex:1;min-width:160px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats section{margin:0}.big{font-size:30px;font-weight:700}.task{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #edf1f5}.task label{flex:1;cursor:pointer}.task input[type=checkbox]{width:20px;height:20px;accent-color:#177ba8;flex-shrink:0}.task{flex-wrap:wrap}.task label{min-width:140px}.field{display:flex;flex-direction:column;gap:6px;font-size:14px}.time-fields{margin:12px 0;align-items:flex-start}.time-fields input{width:155px}.time-editor{font-size:14px}.time-editor summary{cursor:pointer;color:#175b8a;padding:8px;border-radius:8px;background:#e8f2f9}.time-editor[open]{flex-basis:100%;margin:8px 0}.time-editor form{padding:4px 0 10px}.time-editor .tools{gap:8px}.entry-form{display:grid;gap:12px;margin-top:14px}.entry-form input[type=text]{width:100%}.done{text-decoration:line-through;color:#758698}progress{width:100%;height:12px;accent-color:#176da8}#notice{white-space:pre-wrap;color:#92400e}#auth{max-width:480px;margin:60px auto}#auth input{width:100%;margin:8px 0}.hidden,[hidden]{display:none!important}.tag{font-size:12px;color:#47657e}.overdue{color:#b42318}.spacer{flex:1}a{color:#176da8}@media(max-width:550px){.stats{gap:5px}.stats section{padding:10px}.big{font-size:24px}header{padding:14px}section{padding:14px}main{padding:0 10px}}
+*{box-sizing:border-box}body{margin:0;background:var(--tint);color:var(--ink);font:15px system-ui,sans-serif}header{background:#103b60;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center}header strong{font-size:24px}main{max-width:1080px;margin:24px auto;padding:0 18px}section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}h1,h2,h3{margin:0 0 12px}h2{font-size:19px}p{line-height:1.5}small,.muted{color:var(--soft)}button,input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;max-width:100%}button{background:var(--act);color:var(--onact);border:0;cursor:pointer}button.secondary{background:var(--tint);color:var(--ink)}button:disabled{opacity:.5;cursor:wait}input,select,textarea{background:var(--card);color:var(--ink)}textarea{width:100%;min-height:85px}nav,.line,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.line{justify-content:space-between}.tools input[type=text]{flex:1;min-width:160px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats section{margin:0}.big{font-size:30px;font-weight:700}.task{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.task label{flex:1;cursor:pointer}.task input[type=checkbox]{width:20px;height:20px;accent-color:var(--fire);flex-shrink:0}.task{flex-wrap:wrap}.task label{min-width:140px}.field{display:flex;flex-direction:column;gap:6px;font-size:14px}.time-fields{margin:12px 0;align-items:flex-start}.time-fields input{width:155px}.time-editor{font-size:14px}.time-editor summary{cursor:pointer;color:var(--act);padding:8px;border-radius:8px;background:var(--tint)}.time-editor[open]{flex-basis:100%;margin:8px 0}.time-editor form{padding:4px 0 10px}.time-editor .tools{gap:8px}.entry-form{display:grid;gap:12px;margin-top:14px}.entry-form input[type=text]{width:100%}.done{text-decoration:line-through;color:var(--soft)}progress{width:100%;height:12px;accent-color:var(--fire)}#notice{white-space:pre-wrap;color:var(--warn)}#auth{max-width:480px;margin:60px auto}#auth input{width:100%;margin:8px 0}.hidden,[hidden]{display:none!important}.tag{font-size:12px;color:var(--soft)}.overdue{color:var(--late)}.spacer{flex:1}a{color:var(--act)}@media(max-width:550px){.stats{gap:5px}.stats section{padding:10px}.big{font-size:24px}header{padding:14px}section{padding:14px}main{padding:0 10px}}
 /* Agenda: the same records in weekly and monthly calendar views. */
 body.agenda-open main{max-width:1320px}
 .calendar{padding:0;overflow:hidden;font-size:16px;box-shadow:0 6px 24px #103b6008}
-.cal-toolbar{padding:22px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;background:#f8fbfe;border-bottom:1px solid #dce5ed}
-.cal-toolbar h2{font-size:24px;margin-bottom:4px}.cal-toolbar p{margin:0;font-size:14px;color:#526c83}
-.cal-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.cal-switch{display:flex;padding:4px;background:#e7eef5;border-radius:11px;gap:4px}
-.cal-switch button{background:transparent;color:#36546e;padding:9px 17px;font-size:14px;font-weight:600}.cal-switch button[aria-pressed=true]{background:#fff;color:#103b60;box-shadow:0 2px 6px #103b6018}
-.cal-paging{display:flex;gap:6px}.cal-paging button{font-size:14px;padding:10px 12px;background:white;border:1px solid #ccdae6;color:#17466b}
+.cal-toolbar{padding:22px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;background:var(--tint);border-bottom:1px solid var(--line)}
+.cal-toolbar h2{font-size:24px;margin-bottom:4px}.cal-toolbar p{margin:0;font-size:14px;color:var(--soft)}
+.cal-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.cal-switch{display:flex;padding:4px;background:var(--tint);border-radius:11px;gap:4px}
+.cal-switch button{background:transparent;color:var(--soft);padding:9px 17px;font-size:14px;font-weight:600}.cal-switch button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px #103b6018}
+.cal-paging{display:flex;gap:6px}.cal-paging button{font-size:14px;padding:10px 12px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .calendar button:focus-visible,.cal-detail button:focus-visible{outline:3px solid #077ca8;outline-offset:2px;z-index:3}
 .cal-meta{padding:14px 22px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:14px}.cal-meta p{margin:0}
-.cal-legend{display:flex;gap:12px;flex-wrap:wrap;color:#526c83}.cal-legend span{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+.cal-legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--soft)}.cal-legend span{display:inline-flex;gap:6px;align-items:center;font-size:13px}
 .cal-legend i,.cal-dot{width:8px;height:8px;border-radius:50%;background:var(--cal-accent);display:inline-block;flex:none}
 [data-status=planned]{--cal-accent:#2178b5;--cal-bg:#eaf4fc;--cal-ink:#15527e}
 [data-status=pending]{--cal-accent:#b47712;--cal-bg:#fff5db;--cal-ink:#7a4d08}
@@ -33,39 +32,47 @@ body.agenda-open main{max-width:1320px}
 .cal-event{display:block;width:100%;text-align:left;background:var(--cal-bg);color:var(--cal-ink);border:1px solid transparent;border-left:3px solid var(--cal-accent);border-radius:6px;padding:6px 7px;line-height:1.25;overflow:hidden;font-size:14px}
 .cal-event:hover{border-color:var(--cal-accent);filter:brightness(.98)}.cal-event strong{font-size:14px;display:block;font-variant-numeric:tabular-nums;margin-bottom:2px}.cal-event span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .cal-week-dates,.cal-week-grid{display:grid;grid-template-columns:58px repeat(7,minmax(0,1fr))}
-.cal-week-dates{border-top:1px solid #dce5ed;border-bottom:1px solid #dce5ed;background:#fbfdff}
-.cal-day-pick{background:transparent;color:#526c83;border-radius:0;min-width:0;border-left:1px solid #e1e9f1;padding:12px 3px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:14px}
-.cal-day-pick strong{font-size:19px;line-height:34px;width:34px;border-radius:50%;color:#17334d}.cal-day-pick.is-today strong{background:#176da8;color:white}.cal-day-pick.is-selected{background:#eaf4fc;box-shadow:inset 0 -3px #176da8}.cal-day-pick small{font-size:12px}
-.cal-time-label{padding:12px 4px;color:#62758a;font-size:12px;text-align:center;align-self:center;overflow-wrap:anywhere}
-.cal-all-day{border-bottom:1px solid #dce5ed}.cal-all-day .cal-day-column{padding:7px 5px;display:flex;flex-direction:column;gap:5px;max-height:160px;overflow:auto}.cal-all-day .cal-event{flex-shrink:0}
-.cal-day-column{min-width:0;border-left:1px solid #e1e9f1;position:relative}.cal-day-column.is-selected{background-color:#f5faff}
-.cal-week-scroll{max-height:590px;overflow:auto;overscroll-behavior:contain;border-bottom:1px solid #dce5ed}
-.cal-time-axis{position:relative;background:#fbfdff}.cal-hour{position:absolute;right:6px;font-size:13px;line-height:16px;font-variant-numeric:tabular-nums;color:#62758a;transform:translateY(-8px)}.cal-hour:first-child{transform:none}
-.cal-timed-column{background-image:repeating-linear-gradient(to bottom,#dfe8f0 0,#dfe8f0 1px,transparent 1px,transparent 36px,#eef3f7 36px,#eef3f7 37px,transparent 37px,transparent 72px)}
+.cal-week-dates{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--tint)}
+.cal-day-pick{background:transparent;color:var(--soft);border-radius:0;min-width:0;border-left:1px solid var(--line);padding:12px 3px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:14px}
+.cal-day-pick strong{font-size:19px;line-height:34px;width:34px;border-radius:50%;color:var(--ink)}.cal-day-pick.is-today strong{background:var(--act);color:var(--onact)}.cal-day-pick.is-selected{background:var(--tint);box-shadow:inset 0 -3px #176da8}.cal-day-pick small{font-size:12px}
+.cal-time-label{padding:12px 4px;color:var(--soft);font-size:12px;text-align:center;align-self:center;overflow-wrap:anywhere}
+.cal-all-day{border-bottom:1px solid var(--line)}.cal-all-day .cal-day-column{padding:7px 5px;display:flex;flex-direction:column;gap:5px;max-height:160px;overflow:auto}.cal-all-day .cal-event{flex-shrink:0}
+.cal-day-column{min-width:0;border-left:1px solid var(--line);position:relative}.cal-day-column.is-selected{background-color:var(--tint)}
+.cal-week-scroll{max-height:590px;overflow:auto;overscroll-behavior:contain;border-bottom:1px solid var(--line)}
+.cal-time-axis{position:relative;background:var(--tint)}.cal-hour{position:absolute;right:6px;font-size:13px;line-height:16px;font-variant-numeric:tabular-nums;color:var(--soft);transform:translateY(-8px)}.cal-hour:first-child{transform:none}
+.cal-timed-column{background-image:repeating-linear-gradient(to bottom,var(--line) 0,var(--line) 1px,transparent 1px,transparent 36px,var(--line) 36px,var(--line) 37px,transparent 37px,transparent 72px)}
 .cal-timed-event{position:absolute;width:auto;min-height:28px;margin:0 3px;box-shadow:0 1px 2px #17334d0a}
-.cal-short-event{display:flex;gap:5px;align-items:center;padding:4px 6px}.cal-short-event strong{flex:none;margin:0}.cal-short-event span{display:block!important;white-space:nowrap;text-overflow:ellipsis;min-width:0}.cal-note{margin:0;padding:12px 22px;color:#62758a;font-size:14px;border-top:1px solid #edf1f5}.cal-empty{padding:18px;color:#62758a;text-align:center;margin:0;font-size:14px}
-.cal-month-head,.cal-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.cal-month-head{background:#f8fbfe;border-top:1px solid #dce5ed;border-bottom:1px solid #dce5ed;text-align:center;font-size:14px;padding:12px 0;color:#526c83}
-.cal-month-cell{min-width:0;min-height:158px;padding:7px;border-right:1px solid #e1e9f1;border-bottom:1px solid #e1e9f1;display:flex;flex-direction:column;gap:5px}.cal-month-cell:nth-child(7n){border-right:0}.cal-month-cell.is-outside{background:#f8fafc}.cal-month-cell.is-selected{background:#f0f7fd;box-shadow:inset 0 0 0 2px #5297c5}
-.cal-month-date{color:#17334d;background:transparent;width:100%;text-align:left;padding:0;display:flex;align-items:center;min-height:36px;border-radius:5px}.cal-month-date strong{width:32px;line-height:32px;text-align:center;border-radius:50%;font-size:14px}.cal-month-date.is-today strong{background:#176da8;color:#fff}.is-outside .cal-month-date{color:#77899a}
+.cal-short-event{display:flex;gap:5px;align-items:center;padding:4px 6px}.cal-short-event strong{flex:none;margin:0}.cal-short-event span{display:block!important;white-space:nowrap;text-overflow:ellipsis;min-width:0}.cal-note{margin:0;padding:12px 22px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}.cal-empty{padding:18px;color:var(--soft);text-align:center;margin:0;font-size:14px}
+.cal-month-head,.cal-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.cal-month-head{background:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;font-size:14px;padding:12px 0;color:var(--soft)}
+.cal-month-cell{min-width:0;min-height:158px;padding:7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:5px}.cal-month-cell:nth-child(7n){border-right:0}.cal-month-cell.is-outside{background:var(--tint)}.cal-month-cell.is-selected{background:var(--tint);box-shadow:inset 0 0 0 2px #5297c5}
+.cal-month-date{color:var(--ink);background:transparent;width:100%;text-align:left;padding:0;display:flex;align-items:center;min-height:36px;border-radius:5px}.cal-month-date strong{width:32px;line-height:32px;text-align:center;border-radius:50%;font-size:14px}.cal-month-date.is-today strong{background:var(--act);color:var(--onact)}.is-outside .cal-month-date{color:var(--soft)}
 .cal-month-cell .cal-event{font-size:14px;padding:5px 6px}.cal-month-cell .cal-event strong{font-size:14px;display:inline;margin-right:5px}.cal-month-cell .cal-event span{display:inline;overflow-wrap:anywhere}.cal-month-event-label{overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.cal-more{background:transparent;color:#175b8a;text-align:left;padding:4px 2px;font-size:13px}.cal-mobile-count,.cal-mobile-dots{display:none}
-.cal-detail{font-size:16px;scroll-margin-top:16px}.cal-detail-heading{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}.cal-detail-heading h2{font-size:21px;margin-bottom:5px}.cal-detail-heading h2::first-letter{text-transform:uppercase}.cal-detail-heading p{margin:0;font-size:14px;color:#62758a}
-.cal-detail-list{margin-top:12px}.cal-detail-row{padding:15px 0;border-top:1px solid #e8eff5;scroll-margin-top:18px}.cal-detail-row:focus{outline:2px solid #5297c5;outline-offset:5px;border-radius:4px}.cal-detail-row>.line{margin-bottom:5px}.cal-detail-row .task{border:0;padding-bottom:4px}.cal-entry-kind{font-size:13px;color:#62758a}.cal-pending-title{font-size:16px;overflow-wrap:anywhere}.cal-pending-controls{margin-top:10px}.cal-detail .entry-form{max-width:620px}.cal-detail .entry-form input{min-height:42px}
+.cal-more{background:transparent;color:var(--act);text-align:left;padding:4px 2px;font-size:13px}.cal-mobile-count,.cal-mobile-dots{display:none}
+.cal-detail{font-size:16px;scroll-margin-top:16px}.cal-detail-heading{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}.cal-detail-heading h2{font-size:21px;margin-bottom:5px}.cal-detail-heading h2::first-letter{text-transform:uppercase}.cal-detail-heading p{margin:0;font-size:14px;color:var(--soft)}
+.cal-detail-list{margin-top:12px}.cal-detail-row{padding:15px 0;border-top:1px solid var(--line);scroll-margin-top:18px}.cal-detail-row:focus{outline:2px solid #5297c5;outline-offset:5px;border-radius:4px}.cal-detail-row>.line{margin-bottom:5px}.cal-detail-row .task{border:0;padding-bottom:4px}.cal-entry-kind{font-size:13px;color:var(--soft)}.cal-pending-title{font-size:16px;overflow-wrap:anywhere}.cal-pending-controls{margin-top:10px}.cal-detail .entry-form{max-width:620px}.cal-detail .entry-form input{min-height:42px}
 @media(max-width:900px){.cal-toolbar{padding:18px}.cal-meta{padding:12px 18px}.cal-controls{gap:8px}.cal-legend{gap:8px}.cal-month-cell{padding:5px}}
-@media(max-width:760px){.calendar{margin-top:16px}.cal-toolbar{gap:16px;padding:16px;align-items:stretch}.cal-toolbar>div:first-child{width:100%}.cal-toolbar h2{font-size:22px}.cal-controls{width:100%;justify-content:space-between}.cal-paging button{padding:10px 8px}.cal-switch button{padding:9px 12px}.cal-meta{padding:12px 14px;gap:10px}.cal-legend{gap:6px 10px}.cal-legend span{font-size:12px}.cal-week-dates{grid-template-columns:repeat(7,minmax(0,1fr))}.cal-week-dates>.cal-time-label{display:none}.cal-day-pick{font-size:13px;padding:9px 0}.cal-day-pick small{display:none}.cal-week-grid{grid-template-columns:52px minmax(0,1fr)}.cal-week-grid .cal-day-column:not(.is-selected){display:none}.cal-timed-event{font-size:15px}.cal-week-scroll{max-height:440px}.cal-all-day .cal-day-column{max-height:175px}.cal-note{padding:12px 14px;font-size:13px}.cal-month-head{font-size:13px;padding:10px 0}.cal-month-cell{min-height:92px;gap:0;padding:4px 1px}.cal-month-date{flex-direction:column;justify-content:flex-start;flex:1;gap:3px;min-height:78px;padding-bottom:5px}.cal-month-cell .cal-event,.cal-month-cell .cal-more{display:none}.cal-mobile-count{display:block;font-size:11px;color:#526c83;line-height:15px}.cal-mobile-dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:38px}.cal-dot{width:6px;height:6px}.cal-month-date strong{width:30px;line-height:30px}.cal-detail{padding:16px}.cal-detail-heading h2{font-size:19px}.cal-detail .task label{min-width:120px}.cal-pending-controls{align-items:flex-start}}
+@media(max-width:760px){.calendar{margin-top:16px}.cal-toolbar{gap:16px;padding:16px;align-items:stretch}.cal-toolbar>div:first-child{width:100%}.cal-toolbar h2{font-size:22px}.cal-controls{width:100%;justify-content:space-between}.cal-paging button{padding:10px 8px}.cal-switch button{padding:9px 12px}.cal-meta{padding:12px 14px;gap:10px}.cal-legend{gap:6px 10px}.cal-legend span{font-size:12px}.cal-week-dates{grid-template-columns:repeat(7,minmax(0,1fr))}.cal-week-dates>.cal-time-label{display:none}.cal-day-pick{font-size:13px;padding:9px 0}.cal-day-pick small{display:none}.cal-week-grid{grid-template-columns:52px minmax(0,1fr)}.cal-week-grid .cal-day-column:not(.is-selected){display:none}.cal-timed-event{font-size:15px}.cal-week-scroll{max-height:440px}.cal-all-day .cal-day-column{max-height:175px}.cal-note{padding:12px 14px;font-size:13px}.cal-month-head{font-size:13px;padding:10px 0}.cal-month-cell{min-height:92px;gap:0;padding:4px 1px}.cal-month-date{flex-direction:column;justify-content:flex-start;flex:1;gap:3px;min-height:78px;padding-bottom:5px}.cal-month-cell .cal-event,.cal-month-cell .cal-more{display:none}.cal-mobile-count{display:block;font-size:11px;color:var(--soft);line-height:15px}.cal-mobile-dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:38px}.cal-dot{width:6px;height:6px}.cal-month-date strong{width:30px;line-height:30px}.cal-detail{padding:16px}.cal-detail-heading h2{font-size:19px}.cal-detail .task label{min-width:120px}.cal-pending-controls{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.calendar *,.cal-detail *{scroll-behavior:auto!important}}
 /* Renaming, deleting and grouped lists. */
-.manage{font-size:14px}.manage summary{cursor:pointer;color:#36546e;padding:8px;border-radius:8px;background:#f1f5f9}
+.manage{font-size:14px}.manage summary{cursor:pointer;color:var(--soft);padding:8px;border-radius:8px;background:var(--tint)}
 .manage[open]{margin:8px 0}.manage[open] summary{margin-bottom:8px}.manage p{margin:8px 0}
 .manage .field{flex:1;min-width:200px}.manage input[type=text]{width:100%}.manage form{align-items:flex-end}
 button.danger{background:#b42318;color:#fff}
-.item-row{padding:14px 0;border-top:1px solid #edf1f5}.item-row:first-child{border-top:0;padding-top:0}.item-row>p{margin:4px 0}
+.item-row{padding:14px 0;border-top:1px solid var(--line)}.item-row:first-child{border-top:0;padding-top:0}.item-row>p{margin:4px 0}
 details>.item-row:first-of-type{margin-top:10px;border-top:0}
-.list-heading{margin:26px 0 2px;font-size:17px;color:#36546e}
+.list-heading{margin:26px 0 2px;font-size:17px;color:var(--soft)}
 .item-row+details,p+details{margin-top:12px}details>summary{cursor:pointer}
-.unsaved{display:block;margin:6px 0;color:#92400e;font-size:13px}
+.unsaved{display:block;margin:6px 0;color:var(--warn);font-size:13px}
 
-</style></head><body><header><div><strong>SGR</strong><br><small style="color:#bdd7ea">Sistema de gerenciamento da rotina</small></div><div class="header-actions"><button id="installApp" class="install-button" type="button" aria-haspopup="dialog" aria-controls="installDialog" hidden>Instalar SGR</button><button id="logout" class="secondary" hidden>Sair</button></div></header><main><p id="notice" role="status"></p><p id="installFeedback" class="pwa-message" role="status" hidden></p><p id="connectionStatus" class="pwa-message connection-status" role="status" hidden>Você está sem conexão. Reconecte-se para carregar ou salvar alterações.</p><section id="auth"><h1>Minha central de trabalho</h1><p>Entre para acessar sua rotina privada e sincronizada.</p><form id="login"><label>E-mail<input type="email" id="email" required autocomplete="email"></label><label>Senha<input type="password" id="password" minlength="8" required autocomplete="current-password"></label><div class="tools"><button type="submit">Entrar</button><button type="button" id="signup" class="secondary">Criar conta</button><button type="button" id="forgot" class="secondary">Esqueci minha senha</button></div></form><form id="verifyRecovery" hidden><h2>Confirme o código recebido</h2><p class="muted">Abra o e-mail de recuperação mais recente. Se ele tiver um botão ou link, clique para definir a nova senha. Se tiver um código, digite-o abaixo.</p><label>Código de recuperação<input id="recoveryCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" required maxlength="10"></label><div class="tools"><button type="submit">Validar código</button><button type="button" id="backLogin" class="secondary">Voltar</button></div></form><form id="reset" hidden><h2>Definir nova senha</h2><label>Nova senha<input type="password" id="newpass" minlength="8" required autocomplete="new-password"></label><label>Confirmar nova senha<input type="password" id="newpass2" minlength="8" required autocomplete="new-password"></label><button type="submit">Salvar nova senha</button></form><p class="muted">Use seu e-mail habitual para carregar a rotina cadastrada. Não insira informações de pacientes.</p></section><div id="app" hidden><div class="line"><div><h1>Minha rotina profissional</h1><span id="sync" class="muted">Sincronização em nuvem</span></div><input id="day" type="date" aria-label="Data da rotina"><button id="today" class="secondary">Hoje</button></div><nav id="nav" style="margin-top:20px"></nav><div id="view"></div></div></main>
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./pwa.css?v=2">
+<link rel="stylesheet" href="./jogo.css?v=1"></head><body><header><div><strong>SGR</strong><br><small class="brand-sub">Sistema de gerenciamento da rotina</small></div><div class="header-actions"><span id="level" hidden></span><button id="installApp" class="install-button" type="button" aria-haspopup="dialog" aria-controls="installDialog" hidden>Instalar SGR</button><button id="logout" class="secondary" hidden>Sair</button></div><nav id="nav" aria-label="Seções do SGR" hidden></nav></header>
+<div id="hero" hidden><div class="stage">
+ <div class="say"><h2 id="streak"></h2><p id="streakHint"></p><ul id="week" aria-label="Sua semana"></ul></div>
+ <svg id="fire" viewBox="0 0 400 370" aria-hidden="true"><circle cx="200" cy="370" r="190" fill="#ffffff14"/><circle cx="200" cy="370" r="130" fill="#ffffff14"/><g id="sparks" fill="#ffd03d"><circle class="spark" cx="120" cy="190" r="6"/><circle class="spark" cx="285" cy="170" r="6"/><circle class="spark" cx="150" cy="110" r="6"/><circle class="spark" cx="262" cy="100" r="6"/></g><g id="flame"><g class="lick"><path fill="#ff6b1a" d="M200 336c-66 0-108-42-108-101 0-46 27-73 45-103 10 13 14 26 14 41 26-29 41-77 31-133 58 27 87 73 91 121 10-9 15-20 16-33 21 27 29 63 24 98-8 70-52 110-113 110z"/><path fill="#e64f0a" opacity=".55" d="M200 336c61 0 105-40 113-110 5-35-3-71-24-98-1 13-6 24-16 33-4-48-33-94-91-121 48 50 78 110 74 172-4 60-32 104-56 124z"/><path fill="#ffa21f" d="M200 336c-46 0-76-29-76-72 0-33 20-52 34-76 8 10 11 19 11 29 19-18 32-46 31-81 42 32 76 78 76 127 0 45-31 73-76 73z"/><path fill="#ffd03d" d="M200 336c-32 0-54-20-54-50 0-36 34-46 50-84 28 26 58 50 58 86 0 30-22 48-54 48z"/><g fill="none" stroke="#14204a" stroke-width="7" stroke-linecap="round"><path data-face="low" d="M166 272h17M217 272h17M191 296h18"/><path data-face="lit" d="M175 266v9M225 266v9M181 293q19 17 38 0"/><path data-face="full" d="M166 270q9-13 18 0M216 270q9-13 18 0"/><path data-face="full" fill="#14204a" d="M178 289h44q-4 25-22 25t-22-25z"/></g></g></g><rect x="92" y="322" width="216" height="32" rx="16" fill="#8a4a26" transform="rotate(7 200 338)"/><rect x="92" y="322" width="216" height="32" rx="16" fill="#b0642f" transform="rotate(-7 200 338)"/><circle cx="107" cy="350" r="10" fill="#e9b27a"/><circle cx="293" cy="351" r="10" fill="#cf9460"/></svg>
+</div></div>
+<main><p id="notice" role="status"></p><p id="installFeedback" class="pwa-message" role="status" hidden></p><p id="connectionStatus" class="pwa-message connection-status" role="status" hidden>Você está sem conexão. Reconecte-se para carregar ou salvar alterações.</p><section id="retry" hidden><h1>Sem conexão com o SGR</h1><p>Você continua conectado à sua conta. Confira a internet e tente de novo.</p><button type="button" id="retryNow">Tentar de novo</button></section><section id="auth"><h1>Minha central de trabalho</h1><p>Entre para acessar sua rotina privada e sincronizada.</p><form id="login"><label>E-mail<input type="email" id="email" required autocomplete="email"></label><label>Senha<input type="password" id="password" minlength="8" required autocomplete="current-password"></label><label class="keep"><input type="checkbox" id="keep"><span>Manter conectado<small>Não use em computador compartilhado.</small></span></label><div class="tools"><button type="submit">Entrar</button><button type="button" id="signup" class="secondary">Criar conta</button><button type="button" id="forgot" class="secondary">Esqueci minha senha</button></div></form><form id="verifyRecovery" hidden><h2>Confirme o código recebido</h2><p class="muted">Abra o e-mail de recuperação mais recente. Se ele tiver um botão ou link, clique para definir a nova senha. Se tiver um código, digite-o abaixo.</p><label>Código de recuperação<input id="recoveryCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" required maxlength="10"></label><div class="tools"><button type="submit">Validar código</button><button type="button" id="backLogin" class="secondary">Voltar</button></div></form><form id="reset" hidden><h2>Definir nova senha</h2><label>Nova senha<input type="password" id="newpass" minlength="8" required autocomplete="new-password"></label><label>Confirmar nova senha<input type="password" id="newpass2" minlength="8" required autocomplete="new-password"></label><button type="submit">Salvar nova senha</button></form><p class="muted">Use seu e-mail habitual para carregar a rotina cadastrada. Não insira informações de pacientes.</p></section><div id="app" hidden><div class="line"><div><h1>Minha rotina profissional</h1><span id="sync" class="muted">Sincronização em nuvem</span></div><input id="day" type="date" aria-label="Data da rotina"><button id="today" class="secondary">Hoje</button></div><div id="view"></div></div></main>
 <dialog id="installDialog" class="install-dialog" aria-labelledby="installTitle" aria-describedby="installDescription">
   <div class="install-heading"><img src="./icons/icon-192.png" width="56" height="56" alt=""><h2 id="installTitle">SGR no seu celular</h2></div>
   <p id="installDescription">Adicione o SGR à tela inicial para abrir sua rotina pelo ícone do aplicativo.</p>
@@ -83,18 +90,56 @@ details>.item-row:first-of-type{margin-top:10px;border-top:0}
   <p class="muted">Se abriu pelo WhatsApp ou por outro aplicativo, use a opção de abrir no navegador do celular.</p>
   <div class="tools"><button id="installNow" type="button" hidden>Instalar agora</button><button id="closeInstall" type="button" class="secondary" autofocus>Fechar</button></div>
 </dialog>
+<template id="fireIcon"><svg viewBox="85 35 235 305" aria-hidden="true"><path fill="#ff6b1a" d="M200 336c-66 0-108-42-108-101 0-46 27-73 45-103 10 13 14 26 14 41 26-29 41-77 31-133 58 27 87 73 91 121 10-9 15-20 16-33 21 27 29 63 24 98-8 70-52 110-113 110z"/><path fill="#ffd03d" d="M200 336c-32 0-54-20-54-50 0-36 34-46 50-84 28 26 58 50 58 86 0 30-22 48-54 48z"/></svg></template>
+<template id="jarIcon"><svg viewBox="0 0 130 160" aria-hidden="true"><defs><clipPath id="jarClip"><path d="M24 36h82c12 10 16 20 16 34v66c0 11-8 18-18 18H26c-10 0-18-7-18-18V70c0-14 4-24 16-34z"/></clipPath></defs><path d="M24 36h82c12 10 16 20 16 34v66c0 11-8 18-18 18H26c-10 0-18-7-18-18V70c0-14 4-24 16-34z" fill="#fff"/><g clip-path="url(#jarClip)"><g class="jar-level"><rect y="42" width="130" height="130" fill="#ff8a1f"/><g fill="#ffb347" stroke="#d95f00" stroke-width="3"><circle cx="22" cy="52" r="13"/><circle cx="52" cy="46" r="13"/><circle cx="82" cy="52" r="13"/><circle cx="110" cy="47" r="13"/><circle cx="36" cy="78" r="13"/><circle cx="68" cy="74" r="13"/><circle cx="98" cy="79" r="13"/><circle cx="20" cy="104" r="13"/><circle cx="52" cy="102" r="13"/><circle cx="84" cy="105" r="13"/><circle cx="112" cy="102" r="13"/><circle cx="36" cy="130" r="13"/><circle cx="70" cy="130" r="13"/><circle cx="100" cy="131" r="13"/></g></g></g><path d="M24 36h82c12 10 16 20 16 34v66c0 11-8 18-18 18H26c-10 0-18-7-18-18V70c0-14 4-24 16-34z" fill="none" stroke="#14204a" stroke-width="5"/><rect x="18" y="12" width="94" height="24" rx="8" fill="#1b4be0" stroke="#14204a" stroke-width="5"/><path d="M50 24h30" stroke="#14204a" stroke-width="6" stroke-linecap="round"/></svg></template>
 <script>
 'use strict';
 const URLBASE='https://bokqoeyfvyuktolwnaur.supabase.co',KEY='sb_publishable_L-_dXhIxxKw9E835AAyZow_ciQShqyM';
 const $=id=>document.getElementById(id), el=(tag,txt,cls)=>{let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}, add=(p,...c)=>{p.append(...c);return p}, btn=(t,f,cls='secondary')=>{let b=el('button',t,cls);b.type='button';b.onclick=()=>run(f,b);return b};
-let recoveryEmail='';let session=null,tasks=[],logs=[],pending=[],note='',tab='Rotina',day='',busy=false;
+let recoveryEmail='';let session=null,tasks=[],pending=[],note='',tab='Rotina',day='';
 const localDate=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 const dateObj=s=>new Date(s+'T12:00:00Z'), iso=d=>d.toISOString().slice(0,10), today=()=>localDate(new Date());
-function msg(t){$('notice').textContent=t}function saveSession(s){session=s; if(s)sessionStorage.setItem('sgr-session',JSON.stringify(s));else sessionStorage.removeItem('sgr-session')}
-async function req(path,method='GET',body,auth=true,prefer){let headers={apikey:KEY,'Content-Type':'application/json'};if(auth&&session)headers.Authorization='Bearer '+session.access_token;if(prefer)headers.Prefer=prefer;let r=await fetch(URLBASE+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body)});let raw=await r.text(),data=raw?JSON.parse(raw):null;if(!r.ok){let m=data?.msg||data?.message||data?.error_description||'Erro '+r.status;throw Error(m==='Invalid login credentials'?'E-mail ou senha incorretos. Use Esqueci minha senha para redefinir.':m)}return data}
-async function refresh(){if(!session?.refresh_token)throw Error('Entre novamente.');let s=await req('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:session.refresh_token},false);saveSession(s)}
-async function db(table,query='',method='GET',body,prefer){if(session?.expires_at&&session.expires_at<Date.now()/1000+60)await refresh();return req('/rest/v1/'+table+query,method,body,true,prefer)}
-async function run(f,b){if(busy)return;busy=true;if(b)b.disabled=true;msg('');try{await f()}catch(e){msg(e.message)}finally{busy=false;if(b)b.disabled=false}}
+function msg(t){$('notice').textContent=t}
+// "Manter conectado" stores the session on the device; otherwise it ends with the tab.
+let keepSession=false;
+function saveSession(s){
+  session=s;
+  try{
+    sessionStorage.removeItem('sgr-session');localStorage.removeItem('sgr-session');
+    if(s)(keepSession?localStorage:sessionStorage).setItem('sgr-session',JSON.stringify(s));
+  }catch(e){}
+}
+function storedSession(){
+  try{
+    const temporary=sessionStorage.getItem('sgr-session'), kept=localStorage.getItem('sgr-session');
+    keepSession=!temporary&&!!kept;
+    return JSON.parse(temporary||kept||'null');
+  }catch(e){return null}
+}
+const refused=e=>[400,401,403].includes(e?.status);
+function show(screen){
+  for(const id of ['auth','app','retry'])$(id).hidden=id!==screen;
+  $('nav').hidden=$('logout').hidden=screen!=='app';
+  if(screen!=='app')$('hero').hidden=$('level').hidden=true;
+}
+async function req(path,method='GET',body,auth=true,prefer){let headers={apikey:KEY,'Content-Type':'application/json'};if(auth&&session)headers.Authorization='Bearer '+session.access_token;if(prefer)headers.Prefer=prefer;let r,raw;try{r=await fetch(URLBASE+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout?.(20000)});raw=await r.text()}catch(e){throw Error('Sem conexão com o SGR. Confira a internet e tente de novo.')}let data=null;try{data=raw?JSON.parse(raw):null}catch(e){if(r.ok)throw Error('Resposta inesperada do servidor. Tente de novo.')}if(!r.ok){let m=data?.msg||data?.message||data?.error_description||'Erro '+r.status;throw Object.assign(Error(m==='Invalid login credentials'?'E-mail ou senha incorretos. Use Esqueci minha senha para redefinir.':m),{status:r.status})}return data}
+async function refresh(){
+  // Another tab may already have renewed the shared session.
+  if(keepSession){try{const other=JSON.parse(localStorage.getItem('sgr-session')||'null');if(other?.refresh_token)session=other}catch(e){}}
+  if(!session?.refresh_token)throw Object.assign(Error('Entre novamente.'),{status:401});
+  try{saveSession(await req('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:session.refresh_token},false))}
+  catch(e){
+    if(!refused(e))throw e;
+    leave();
+    throw Object.assign(Error('Sua sessão terminou. Entre novamente.'),{status:401});
+  }
+}
+async function fresh(){if(session?.expires_at&&session.expires_at<Date.now()/1000+60)await refresh()}
+async function db(table,query='',method='GET',body,prefer){await fresh();return req('/rest/v1/'+table+query,method,body,true,prefer)}
+// Actions run one at a time, in order. A quick second click waits instead of being lost.
+let queue=Promise.resolve(),queued=0;
+async function perform(f,b){msg('');try{await f()}catch(e){msg(e.message)}finally{queued--;if(b)b.disabled=false}}
+function run(f,b){if(b)b.disabled=true;const idle=!queued++;return queue=idle?perform(f,b):queue.then(()=>perform(f,b))}
 // Every action rebuilds the view. Unsaved text and open panels are kept here, in memory only,
 // so that they survive the rebuild; they are cleared when saved, cancelled or on logout.
 const drafts = new Map(), openPanels = new Set();
@@ -113,32 +158,343 @@ function keepOpen(details, key) {
 function forget(prefix) {
   for (const key of [...drafts.keys()]) if (key.startsWith(prefix)) drafts.delete(key);
 }
-async function auth(signup){let email=$('email').value.trim(),password=$('password').value;if(!$('login').reportValidity())return;let s=await req(signup?'/auth/v1/signup?redirect_to='+encodeURIComponent('https://viniciusnascimento179.github.io/SGR/'):'/auth/v1/token?grant_type=password','POST',{email,password},false);if(!s.access_token){msg('Se o cadastro for novo, consulte seu e-mail para confirmá-lo. Se já tiver conta, clique em Entrar ou em Esqueci minha senha.');return}saveSession(s);$('password').value='';await start()}
+async function auth(signup){let email=$('email').value.trim(),password=$('password').value;if(!$('login').reportValidity())return;let s=await req(signup?'/auth/v1/signup?redirect_to='+encodeURIComponent('https://viniciusnascimento179.github.io/SGR/'):'/auth/v1/token?grant_type=password','POST',{email,password},false);if(!s.access_token){msg('Se o cadastro for novo, consulte seu e-mail para confirmá-lo. Se já tiver conta, clique em Entrar ou em Esqueci minha senha.');return}keepSession=$('keep').checked;saveSession(s);$('password').value='';await start()}
 $('login').onsubmit=e=>{e.preventDefault();run(()=>auth(false),e.submitter)};$('signup').onclick=()=>run(()=>auth(true),$('signup'));
 $('forgot').onclick=()=>run(async()=>{let e=$('email');if(!e.reportValidity()||!e.value.trim()){msg('Informe seu e-mail.');return}await req('/auth/v1/recover?redirect_to='+encodeURIComponent('https://viniciusnascimento179.github.io/SGR/?fluxo=recuperar'),'POST',{email:e.value.trim()},false);recoveryEmail=e.value.trim();$('login').hidden=true;$('verifyRecovery').hidden=false;$('recoveryCode').value='';msg('Confira seu e-mail e siga as instruções de recuperação.')},$('forgot'));
 $('backLogin').onclick=()=>{$('verifyRecovery').hidden=true;$('login').hidden=false;$('recoveryCode').value='';msg('')};
 $('verifyRecovery').onsubmit=e=>{e.preventDefault();run(async()=>{let token=$('recoveryCode').value.trim();let s=await req('/auth/v1/verify','POST',{email:recoveryEmail,token,type:'recovery'},false);if(!s?.access_token)throw Error('Não foi possível validar o código. Solicite outro.');session=s;$('recoveryCode').value='';$('verifyRecovery').hidden=true;$('reset').hidden=false;msg('Código validado. Escolha sua nova senha.')},e.submitter)};
 $('reset').onsubmit=e=>{e.preventDefault();run(async()=>{let p=$('newpass').value;if(p!==$('newpass2').value)throw Error('As senhas não coincidem.');if(!session?.access_token)throw Error('Solicite um novo link de recuperação.');await req('/auth/v1/user','PUT',{password:p});try{await req('/auth/v1/logout','POST')}catch(e){}saveSession(null);$('reset').reset();$('reset').hidden=true;$('verifyRecovery').hidden=true;$('login').hidden=false;$('password').value='';msg('Senha alterada. Entre com sua nova senha.')},e.submitter)};
-$('logout').onclick=()=>run(async()=>{try{await req('/auth/v1/logout','POST')}finally{saveSession(null);tasks=[];logs=[];pending=[];note='';calendarLogs=[];calendarScroll=null;drafts.clear();openPanels.clear();document.body.classList.remove('agenda-open');$('app').hidden=true;$('auth').hidden=false;$('logout').hidden=true;$('view').replaceChildren()}});
-async function start(){await req('/auth/v1/user');$('auth').hidden=true;$('app').hidden=false;$('logout').hidden=false;day=today();$('day').value=day;await load()}
+// Clear everything that belongs to the account and go back to the login form.
+function leave(){
+  saveSession(null);keepSession=false;
+  tasks=[];pending=[];note=fixedNote='';meta={};showMoney=false;doneLogs.clear();doneLoaded=false;marking.clear();calendarScroll=null;
+  drafts.clear();openPanels.clear();document.body.classList.remove('agenda-open');$('view').replaceChildren();show('auth');
+}
+// Only this device is disconnected; other devices keep their own session.
+$('logout').onclick=()=>run(async()=>{try{await req('/auth/v1/logout?scope=local','POST')}catch(e){}finally{leave()}});
+async function start(){meta=readMeta(await req('/auth/v1/user'));show('app');day=today();$('day').value=day;await load()}
+// A failed connection keeps the session; only a refused one asks for the password.
+async function resume(){
+  try{await refresh();await start()}
+  catch(e){if(!session)msg(e.message);else if(refused(e)){leave();msg('Entre novamente para acessar sua rotina.')}else show('retry')}
+}
+$('retryNow').onclick=()=>run(resume,$('retryNow'));
+window.addEventListener('online',()=>{if(!$('retry').hidden)run(resume)});
 let openOnce = new Set();
+// The permanent notepad uses the same private table, under a date that is never a working day.
+const FIXED_NOTE = '2000-01-01';
+let fixedNote = '', loadCount = 0;
 async function load() {
-  const inCalendar = tab === 'Agenda';
+  const turn = ++loadCount, wanted = day;
   const out = await Promise.all([
     db('sgr_tasks', '?order=created_at.asc,id.asc'),
-    inCalendar ? loadCalendarLogs(calendarRange(day)) : db('sgr_daily', '?day=eq.' + day),
+    loadDone(),
     db('sgr_pending', '?order=created_at.desc'),
-    db('sgr_notes', '?day=eq.' + day),
+    db('sgr_notes', '?day=in.(' + wanted + ',' + FIXED_NOTE + ')'),
     db('sgr_open_once', '?select=id')
   ]);
+  if (turn !== loadCount) return;
   tasks = out[0]; pending = out[2];
-  if (inCalendar) calendarLogs = out[1];
-  logs = out[1].filter(row => row.day === day);
   openOnce = new Set(out[4].map(row => row.id));
-  note = out[3][0]?.notes || '';
+  note = out[3].find(row => row.day === wanted)?.notes || '';
+  fixedNote = out[3].find(row => row.day === FIXED_NOTE)?.notes || '';
   $('sync').textContent = 'Dados atualizados na nuvem';
   render();
 }
+// ---- Completion records -------------------------------------------------------
+// day/task -> {title, at}. `at` is when it was marked, so late work stays visible as late.
+const doneLogs = new Map(), marking = new Map();
+let doneLoaded = false;
+async function loadDone() {
+  const since = doneLoaded ? calendarAddDays(today(), -35) : '';
+  const rows = [];
+  for (let offset = 0; ; offset += 1000) {
+    const batch = await db('sgr_daily', '?select=day,task_key,title,updated_at&completed=eq.true' + (since && '&day=gte.' + since) +
+      '&order=day.asc,task_key.asc&limit=1000&offset=' + offset);
+    rows.push(...batch);
+    if (batch.length < 1000) break;
+  }
+  for (const key of [...doneLogs.keys()]) if (key.slice(0, 10) >= since) doneLogs.delete(key);
+  for (const row of rows) doneLogs.set(row.day + '/' + row.task_key, {title: row.title, at: row.updated_at});
+  doneLoaded = true;
+}
+function isDone(id, d) {
+  const key = d + '/' + id;
+  return marking.has(key) ? marking.get(key).value : doneLogs.has(key);
+}
+async function saveLog(t, d, completed) {
+  const at = new Date().toISOString(), name = title(t, d);
+  await db('sgr_daily', '?on_conflict=user_id,day,task_key', 'POST',
+    {user_id: session.user.id, day: d, task_key: t.id, title: name, completed, updated_at: at}, 'resolution=merge-duplicates');
+  if (completed) doneLogs.set(d + '/' + t.id, {title: name, at}); else doneLogs.delete(d + '/' + t.id);
+}
+const doneOn = (row, d) => row?.at ? localDate(new Date(row.at)) : d;
+// A date before the activity was created, or before its weekday changed, was never missed.
+const existed = (t, d) => (t.schedule?.changed_on || '') <= d && (!t.created_at || localDate(new Date(t.created_at)) <= d);
+
+// ---- Private preferences ------------------------------------------------------
+// Savings and days off live in the account's own profile (Supabase Auth), not in a shared table.
+let meta = {}, showMoney = false;
+const readMeta = user => user?.user_metadata?.sgr || {};
+async function saveMeta(change) {
+  await fresh();
+  // Read again first, so that a change made on another device is not overwritten.
+  const next = structuredClone(readMeta(await req('/auth/v1/user')));
+  change(next);
+  meta = readMeta(await req('/auth/v1/user', 'PUT', {data: {sgr: next}}));
+  render();
+}
+
+// ---- Streak, points and achievements ------------------------------------------
+const DAILY_GOAL = 3;
+function holiday(d) {
+  if (['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25'].includes(d.slice(5))) return true;
+  const y = Number(d.slice(0, 4)), a = y % 19, b = Math.floor(y / 100), c = y % 100, e = b % 4,
+    h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30,
+    l = (32 + 2 * e + 2 * Math.floor(c / 4) - h - c % 4) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+  const easter = y + '-' + String(Math.floor(n / 31)).padStart(2, '0') + '-' + String(n % 31 + 1).padStart(2, '0');
+  return d === calendarAddDays(easter, -2);
+}
+const dayOff = d => [0, 6].includes(dateObj(d).getUTCDay()) || holiday(d) || (meta.off || []).includes(d);
+function gameStats() {
+  const now = today(), count = new Map(), timely = new Set();
+  const keys = new Set(doneLogs.keys());
+  for (const [key, mark] of marking) if (mark.value) keys.add(key); else keys.delete(key);
+  let first = now;
+  for (const key of keys) {
+    const d = key.slice(0, 10), made = marking.has(key) ? now : doneOn(doneLogs.get(key), d);
+    // Up to the next day it still belongs to its date; later than that, to the day it was done.
+    const credited = made > calendarAddDays(d, 1) ? made : d;
+    if (credited === d) timely.add(key);
+    count.set(credited, (count.get(credited) || 0) + 1);
+    if (credited < first) first = credited;
+  }
+  const once = new Map(), repeating = [];
+  for (const t of tasks) {
+    if (t.recurrence !== 'once') repeating.push(t);
+    else if (t.active && t.schedule?.anchor) once.set(t.schedule.anchor, [...(once.get(t.schedule.anchor) || []), t]);
+  }
+  let streak = 0, best = 0, perfect = 0;
+  const state = d => {
+    const list = [...(once.get(d) || []), ...repeating.filter(t => due(t, d) && existed(t, d))];
+    const n = count.get(d) || 0, need = Math.min(DAILY_GOAL, list.length);
+    const full = list.length > 0 && list.every(t => timely.has(d + '/' + t.id));
+    const lit = full || n >= DAILY_GOAL;
+    return {lit, full, done: list.filter(t => isDone(t.id, d)).length, total: list.length, left: Math.max(0, need - n),
+      free: !lit && (dayOff(d) || !list.length)};
+  };
+  for (let d = first; d <= now; d = calendarAddDays(d, 1)) {
+    const s = state(d);
+    if (s.full) perfect++;
+    if (s.lit) best = Math.max(best, ++streak);
+    else if (!s.free && d < now) streak = 0;
+  }
+  return {streak, best, perfect, points: keys.size * 10 + perfect * 30, state, today: state(now)};
+}
+function drawHero() {
+  const onRoutine = tab === 'Rotina' && !!session && !$('app').hidden;
+  $('hero').hidden = !onRoutine;
+  if (!session || $('app').hidden) return;
+  const g = gameStats(), t = g.today;
+  $('level').hidden = false;
+  $('level').replaceChildren('Nível ' + (1 + Math.floor(g.points / 200)), el('span', ' · ' + g.points.toLocaleString('pt-BR') + ' pontos'));
+  if (!onRoutine) return;
+  $('streak').textContent = !g.streak ? 'Comece sua sequência hoje' : g.streak + (g.streak === 1 ? ' dia seguido' : ' dias seguidos');
+  $('streakHint').textContent = t.full ? 'Dia perfeito! Você completou todas as missões de hoje.'
+    : t.lit ? 'Sequência garantida. Complete o resto para fechar um dia perfeito.'
+    : t.free ? 'Hoje é dia livre: sua sequência está protegida.'
+    : t.left === 1 ? 'Falta 1 missão para acender o dia de hoje.' : 'Faltam ' + t.left + ' missões para acender o dia de hoje.';
+  $('flame').style.transform = 'scale(' + (t.total ? .5 + .5 * Math.min(1, t.done / t.total) : t.lit ? .85 : .5) + ')';
+  const face = t.full ? 'full' : t.lit ? 'lit' : 'low';
+  for (const part of document.querySelectorAll('[data-face]')) part.style.display = part.dataset.face === face ? '' : 'none';
+  $('sparks').style.display = t.full ? '' : 'none';
+  $('week').replaceChildren(...calendarRange(today(), 'week').dates.map((d, i) => {
+    const s = g.state(d), ball = el('i', s.lit ? '' : String(Number(d.slice(-2)))), item = el('li');
+    if (s.lit) { item.classList.add('on'); ball.append($('fireIcon').content.cloneNode(true)); }
+    if (d === today()) item.classList.add('now');
+    const off = dayOff(d) && i < 5;
+    item.append(ball, el('span', d === today() ? 'hoje' : off ? 'folga' : calendarWeekdays[i].toLowerCase()));
+    item.setAttribute('aria-label', calendarDate(d, {weekday: 'long', day: 'numeric'}) + (s.lit ? ': completo' : off ? ': folga' : ''));
+    return item;
+  }));
+}
+function dayOffButton() {
+  const d = day, marked = (meta.off || []).includes(d);
+  if (!marked && dayOff(d)) return el('p', holiday(d) ? 'Feriado nacional: não quebra a sequência.' : 'Fim de semana: não quebra a sequência.', 'muted free-note');
+  return btn(marked ? 'Desfazer folga neste dia' : 'Marcar folga neste dia', async () => {
+    await saveMeta(m => { m.off = [...new Set([...(m.off || []).filter(x => x !== d), ...(marked ? [] : [d])])].sort().slice(-60); });
+    msg(marked ? 'Folga desfeita.' : 'Folga marcada. Este dia não quebra a sequência.');
+  }, 'plain');
+}
+function badges() {
+  const g = gameStats(), box = section('Conquistas'), list = el('ul', undefined, 'badges');
+  for (const [mark, name, got, text] of [
+    ['5', 'Primeira semana', g.best >= 5, Math.min(g.best, 5) + ' de 5 dias seguidos'],
+    ['10', 'Pegando fogo', g.best >= 10, Math.min(g.best, 10) + ' de 10 dias seguidos'],
+    ['30', 'Imparável', g.best >= 30, Math.min(g.best, 30) + ' de 30 dias seguidos'],
+    ['100%', 'Dia perfeito', g.perfect > 0, g.perfect === 1 ? '1 dia perfeito' : g.perfect + ' dias perfeitos'],
+    ['R$', 'Meta batida', !!meta.won?.length, !meta.won?.length ? 'Bata a meta do cofrinho' : meta.won.length === 1 ? '1 mês com meta batida' : meta.won.length + ' meses com meta batida']
+  ]) list.append(add(el('li', undefined, got ? 'got' : ''), el('i', mark), el('strong', name), el('span', text)));
+  return add(box, list);
+}
+
+// ---- Savings jar (values in cents) --------------------------------------------
+function cents(text) {
+  let x = String(text).trim().replace(/^R\$\s*/, '');
+  if (x.includes(',') || /^\d{1,3}(\.\d{3})+$/.test(x)) x = x.replace(/\./g, '').replace(',', '.');
+  return /^\d{1,9}(\.\d{1,2})?$/.test(x) ? Math.round(Number(x) * 100) : NaN;
+}
+const money = c => (c / 100).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+function changeMoney(m, amount) {
+  const month = today().slice(0, 7);
+  m.total = (m.total || 0) + amount;
+  m.months = {...m.months, [month]: (m.months?.[month] || 0) + amount};
+  for (const old of Object.keys(m.months).sort().slice(0, -12)) delete m.months[old];
+  settleGoal(m);
+}
+function settleGoal(m) {
+  const month = today().slice(0, 7), won = (m.won || []).filter(x => x !== month);
+  if (m.goal > 0 && (m.months?.[month] || 0) >= m.goal) won.push(month);
+  m.won = won;
+}
+function moneyBox() {
+  const box = el('section', undefined, 'safe'), month = today().slice(0, 7), saved = meta.months?.[month] || 0;
+  const field = (id, label, hint, value = '') => {
+    const input = el('input');
+    input.type = 'text'; input.inputMode = 'decimal'; input.id = id; input.placeholder = hint; input.value = value; input.autocomplete = 'off';
+    return [add(el('label', label, 'field'), keep(input, 'money/' + id)), input];
+  };
+  const setup = () => {
+    const plainValue = c => c === undefined ? '' : (c / 100).toFixed(2).replace('.', ',');
+    const [a, goal] = field('money-goal', 'Meta para guardar por mês', 'Ex.: 800', plainValue(meta.goal));
+    const [b, total] = field('money-total', 'Quanto você já tem guardado', 'Ex.: 4.350', plainValue(meta.total));
+    const save = el('button', 'Salvar cofrinho');
+    save.type = 'submit';
+    const form = add(el('form', undefined, 'entry-form'), a, b, save);
+    form.onsubmit = event => {
+      event.preventDefault();
+      run(async () => {
+        const g = cents(goal.value), t = total.value.trim() ? cents(total.value) : 0;
+        if (!(g > 0)) throw Error('Informe uma meta maior que zero, como 800.');
+        if (!(t >= 0)) throw Error('Informe o total guardado, como 4.350,00.');
+        await saveMeta(m => {
+          m.goal = g;
+          if (m.total !== t) m.last = [];
+          m.total = t;
+          settleGoal(m);
+          forget('money/'); openPanels.delete('money-edit');
+        });
+        msg('Cofrinho salvo.');
+      }, save);
+    };
+    return form;
+  };
+  box.append(add(el('div', undefined, 'line'), el('h2', 'Cofrinho')));
+  if (!meta.goal) {
+    box.append(el('p', 'Defina uma meta e acompanhe quanto falta no mês. Só você vê estes valores.'), setup());
+    return box;
+  }
+  const eye = btn(showMoney ? 'Ocultar valores' : 'Mostrar valores', () => { showMoney = !showMoney; render(); }, 'plain');
+  eye.id = 'money-eye';
+  box.firstChild.append(eye);
+  const share = Math.max(0, saved / meta.goal), left = Math.max(0, meta.goal - saved);
+  const jar = $('jarIcon').content.cloneNode(true);
+  jar.querySelector('.jar-level').style.transform = 'translateY(' + (1 - Math.min(1, share)) * 112 + 'px)';
+  const [y, mo] = month.split('-').map(Number), days = new Date(Date.UTC(y, mo, 0)).getUTCDate() - Number(today().slice(-2)) + 1;
+  const name = calendarDate(today(), {month: 'long'}), text = el('div');
+  text.append(el('strong', showMoney ? money(saved) : Math.round(share * 100) + '%', 'num'),
+    el('p', showMoney ? 'de ' + money(meta.goal) + ' em ' + name : 'da meta de ' + name),
+    el('p', !left ? 'Meta do mês batida!' : showMoney ? 'Guardando ' + money(Math.ceil(left / days)) + ' por dia, você chega lá até o dia ' + new Date(Date.UTC(y, mo, 0)).getUTCDate() + '.' : 'Valores ocultos neste aparelho.'));
+  box.append(add(el('div', undefined, 'jar'), jar, text));
+  const put = async amount => {
+    const before = meta.won?.includes(month);
+    await saveMeta(m => {
+      if ((m.total || 0) + amount < 0) throw Error('O valor é maior que o total guardado.');
+      changeMoney(m, amount);
+      m.last = [...(m.last || []), [month, amount]].slice(-5);
+      forget('money/');
+    });
+    msg(!before && meta.won?.includes(month) ? 'Você bateu a meta do mês!' : amount > 0 ? 'Valor guardado no cofrinho.' : 'Valor retirado do cofrinho.');
+  };
+  const quick = add(el('div', undefined, 'quick'), ...[20, 50, 100].map(v => btn('+ ' + v, () => put(v * 100), 'chip')));
+  const [label, value] = field('money-value', 'Outro valor', 'Ex.: 35,50');
+  const amount = () => { const c = cents(value.value); if (!(c > 0)) throw Error('Digite um valor maior que zero, como 35,50.'); return c; };
+  const save = el('button', 'Guardar');
+  save.type = 'submit';
+  const form = add(el('form', undefined, 'deposit'), label, save, btn('Retirar', () => put(-amount())));
+  form.onsubmit = event => { event.preventDefault(); run(() => put(amount()), save); };
+  const undo = btn('Desfazer último', async () => {
+    await saveMeta(m => {
+      const last = (m.last || []).pop();
+      if (!last) throw Error('Não há lançamento para desfazer.');
+      m.total -= last[1];
+      m.months[last[0]] = (m.months[last[0]] || 0) - last[1];
+      settleGoal(m);
+    });
+    msg('Último lançamento desfeito.');
+  }, 'plain');
+  undo.disabled = !meta.last?.length;
+  const edit = keepOpen(el('details'), 'money-edit');
+  edit.append(el('summary', 'Mudar meta ou total'), showMoney ? setup() : el('p', 'Toque em Mostrar valores para editar.'));
+  box.append(quick, form, undo, edit, add(el('div', undefined, 'line total'), el('span', 'Total guardado'), el('strong', showMoney ? money(meta.total || 0) : 'R$ ••••')));
+  return box;
+}
+
+// ---- Recurring activities that were missed ------------------------------------
+// Daily ones start over each day; the others stay until done or until the next occurrence.
+function missedTasks() {
+  if (day > today()) return [];
+  const reach = {weekly: 6, monthly_first: 27, quarterly: 60}, found = [];
+  for (const t of tasks) for (let i = 1; i <= (reach[t.recurrence] || 0); i++) {
+    const d = calendarAddDays(day, -i);
+    if (!existed(t, d)) break;
+    if (!due(t, d)) continue;
+    if (!isDone(t.id, d) && !dayOff(d)) found.push([t, d]);
+    break;
+  }
+  return found;
+}
+function missedSection(v) {
+  const list = missedTasks();
+  if (!list.length) return;
+  v.append(section('Recorrentes não feitas', ...list.map(([t, d]) => add(el('div', undefined, 'item-row line'),
+    add(el('div'), el('strong', title(t, d)), el('p', 'Era para ' + calendarDate(d, {weekday: 'long', day: '2-digit', month: '2-digit'}), 'overdue')),
+    btn('Concluir', async () => { await saveLog(t, d, true); await load(); })))));
+}
+
+// ---- History ------------------------------------------------------------------
+function historyView(v) {
+  const end = day < today() ? day : today(), start = calendarAddDays(end, -29), total = {due: 0, done: 0, onDay: 0}, byTask = new Map(), byWeek = new Map();
+  for (let d = start; d <= end; d = calendarAddDays(d, 1)) for (const t of tasks) {
+    if (!due(t, d) || (t.recurrence !== 'once' && !existed(t, d))) continue;
+    const done = isDone(t.id, d);
+    // Days off and today's open tasks are not failures.
+    if (!done && (dayOff(d) || d === today())) continue;
+    const week = calendarRange(d, 'week').start, onDay = done && doneOn(doneLogs.get(d + '/' + t.id), d) <= d;
+    if (!byTask.has(t.id)) byTask.set(t.id, {name: t.recurrence === 'once' ? '' : t.title, due: 0, done: 0, onDay: 0});
+    if (!byWeek.has(week)) byWeek.set(week, {name: 'Semana de ' + displayDate(week).slice(0, 5), due: 0, done: 0, onDay: 0});
+    for (const x of [total, byTask.get(t.id), byWeek.get(week)]) { x.due++; if (done) x.done++; if (onDay) x.onDay++; }
+  }
+  const percent = x => x.due ? Math.round(100 * x.done / x.due) : 0;
+  const bars = list => list.map(x => {
+    const bar = el('progress');
+    bar.max = 100; bar.value = percent(x); bar.setAttribute('aria-label', x.name);
+    return add(el('div', undefined, 'rate'), add(el('div', undefined, 'line'), el('span', x.name), el('strong', percent(x) + '% · ' + x.done + ' de ' + x.due)), bar);
+  });
+  const period = displayDate(start).slice(0, 5) + ' a ' + displayDate(end);
+  if (total.due) {
+    v.append(section('Cumprimento de ' + period, el('strong', percent(total) + '%', 'num'),
+      el('p', total.done + ' de ' + total.due + ' tarefas feitas, ' + total.onDay + ' delas no próprio dia. Folgas, feriados e fins de semana sem registro não contam como falha. Atividades pausadas ou excluídas ficam fora do cálculo.', 'muted'), ...bars([...byWeek.values()])));
+    const repeating = [...byTask.values()].filter(x => x.name).sort((a, b) => percent(a) - percent(b) || a.name.localeCompare(b.name, 'pt-BR'));
+    if (repeating.length) v.append(section('Por atividade recorrente', ...bars(repeating)));
+  }
+  const rows = [...doneLogs].filter(([key]) => key.slice(0, 10) >= start && key.slice(0, 10) <= end).sort((a, b) => b[0].localeCompare(a[0]));
+  v.append(section('Conclusões registradas (' + rows.length + ')', ...rows.map(([key, row]) => {
+    const d = key.slice(0, 10), made = doneOn(row, d), late = Math.round((dateObj(made) - dateObj(d)) / 86400000);
+    return add(el('p', displayDate(d) + ' · ' + row.title), ...(late > 0 ? [el('span', ' Feita em ' + displayDate(made) + ', ' + late + (late === 1 ? ' dia depois' : ' dias depois'), 'late-tag')] : []));
+  }), ...(rows.length ? [] : [el('p', 'Nenhuma conclusão neste período.', 'muted')])));
+}
+
 function due(t,d){let x=dateObj(d),w=x.getUTCDay(),s=t.schedule||{};if(!t.active||(s.starts_on&&d<s.starts_on))return false;switch(t.recurrence){case 'weekday':return w>0&&w<6;case 'weekly':return w===Number(s.weekday);case 'monthly_first':return w===Number(s.weekday)&&x.getUTCDate()<=7;case 'quarterly':if(!s.anchor||d<s.anchor)return false;let a=dateObj(s.anchor),m=(x.getUTCFullYear()-a.getUTCFullYear())*12+x.getUTCMonth()-a.getUTCMonth();return m%3===0&&x.getUTCDate()===Math.min(a.getUTCDate(),new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate());case 'once':return d===s.anchor;default:return false}}
 function title(t,d){let s=t.schedule||{},x=dateObj(d);if(s.huddle)return ([1,5].includes(x.getUTCDay())?'Conduzir':'Participar do')+' Safety Huddle';if(s.study){let n=Math.floor((x-dateObj('2026-11-30'))/86400000),w=((n%7)+7)%7,k=Math.floor(n/7)*5+Math.min(w,5);return 'Estudar '+(k%2===0?'JCI':'ONA')}return t.title}
 function rec(t){let s=t.schedule||{},days=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];return ({weekday:'Dias úteis',weekly:'Semanal · '+days[s.weekday],monthly_first:'1ª '+days[s.weekday]+' do mês',quarterly:'Trimestral · '+(s.anchor||'data a definir'),once:s.anchor||'Data a definir',unscheduled:'Frequência a definir'})[t.recurrence]||t.recurrence}
@@ -195,8 +551,32 @@ function taskTimeEditor(t, where = '') {
     if (!updated?.length) throw Error('Não foi possível salvar. Atualize a página e tente novamente.');
   }, !['once', 'unscheduled'].includes(t.recurrence), 'time/task/' + t.id + where);
 }
-function nav(){let n=$('nav');n.replaceChildren();for(let t of ['Rotina','Agenda','Pendências','Atividades','Histórico','Avisos'])n.append(btn(t,async()=>{tab=t;await load()},t===tab?'':'secondary'))}
-function taskRow(t){let row=el('div',undefined,'task'),label=el('label',title(t,day)),check=el('input');check.type='checkbox';check.checked=!!logs.find(l=>l.task_key===t.id&&l.completed);if(check.checked)label.className='done';let id='t-'+t.id;check.id=id;label.htmlFor=id;check.onchange=()=>run(async()=>{try{await db('sgr_daily','?on_conflict=user_id,day,task_key','POST',{user_id:session.user.id,day,task_key:t.id,title:title(t,day),completed:check.checked,updated_at:new Date().toISOString()},'resolution=merge-duplicates');await load()}catch(e){check.checked=!check.checked;throw e}},check);return add(row,check,label,taskTimeEditor(t))}
+function nav(){let n=$('nav');n.replaceChildren();for(let t of ['Rotina','Agenda','Pendências','Atividades','Histórico','Avisos']){const b=btn(t,async()=>{const before=tab;tab=t;try{await load()}catch(e){tab=before;throw e}},'');if(t===tab)b.setAttribute('aria-current','page');n.append(b)}}
+function taskRow(t, where = '/rotina', ...extras) {
+  const d = day, name = title(t, d), done = isDone(t.id, d);
+  const check = el('input'), label = el('label', undefined, done ? 'done' : '');
+  check.type = 'checkbox';
+  check.checked = done;
+  check.id = label.htmlFor = 't-' + t.id;
+  label.append(el('span', name), el('small', t.schedule?.time || 'Sem horário'));
+  check.onchange = () => {
+    // Show the choice at once; the queue saves every one of them.
+    const key = d + '/' + t.id, mark = {value: check.checked};
+    marking.set(key, mark);
+    render();
+    run(async () => {
+      try { await saveLog(t, d, mark.value); }
+      catch (error) { if (marking.get(key) === mark) marking.delete(key); render(); throw error; }
+      if (marking.get(key) === mark) marking.delete(key);
+      if (!marking.size) await load();
+    });
+  };
+  const more = keepOpen(el('details', undefined, 'more'), 'more/' + t.id + where);
+  const dots = el('summary', '⋯');
+  dots.setAttribute('aria-label', 'Opções de ' + name);
+  more.append(dots, add(el('div', undefined, 'opts'), taskTimeEditor(t, where), ...extras, manageItem('task', t, where)));
+  return add(el('div', undefined, 'task'), check, label, el('span', '+10', 'gain'), more);
+}
 function demandEntry() {
   const form = el('form', undefined, 'entry-form');
   const input = el('input');
@@ -294,13 +674,10 @@ function taskTools(t, late, where = '') {
   return box;
 }
 function pastRow(t) {
-  const row = el('div');
+  const row = el('div', undefined, 'item-row');
   row.append(el('strong', t.title), el('p', 'Data original · ' + displayDate(t.schedule.original || t.schedule.anchor)), taskTimeEditor(t, '/past'),
     btn('Concluir', async () => {
-      await db('sgr_daily', '?on_conflict=user_id,day,task_key', 'POST', {
-        user_id: session.user.id, day: t.schedule.anchor, task_key: t.id, title: t.title,
-        completed: true, updated_at: new Date().toISOString()
-      }, 'resolution=merge-duplicates');
+      await saveLog(t, t.schedule.anchor, true);
       await load();
     }), taskTools(t, true, '/past'));
   return row;
@@ -330,42 +707,61 @@ function trackingSections(v) {
   if (rows.length) v.append(section('Retornos a cobrar', ...rows));
 }
 function routine(v) {
-  const a = tasks.filter(t => due(t, day));
-  const n = a.filter(t => logs.some(l => l.task_key === t.id && l.completed)).length;
-  const stats = el('div', undefined, 'stats');
-  for (const [label, num] of [['Previstas', a.length], ['Concluídas', n], ['Pendentes', a.length - n]])
-    stats.append(add(el('section'), el('small', label), el('div', String(num), 'big')));
+  const a = tasks.filter(t => due(t, day)).sort((x, y) =>
+    (calendarTime(x.schedule?.time)?.start ?? 1440) - (calendarTime(y.schedule?.time)?.start ?? 1440));
+  const n = a.filter(t => isDone(t.id, day)).length;
+  const left = el('div'), right = el('div');
+  v.append(add(el('div', undefined, 'play'), left, right));
   const p = el('progress');
   p.max = 100;
   p.value = a.length ? 100 * n / a.length : 0;
-  // One-off demands can be renamed or deleted right here; recurring ones in Atividades.
-  const checklist = a.map(t => t.recurrence !== 'once' ? taskRow(t) : add(el('div'), taskRow(t),
-    ...(openOnce.has(t.id) ? [taskTools(t, false, '/rotina')] : []), manageItem('task', t, '/rotina')));
-  v.append(stats, section('Progresso · ' + Math.round(p.value) + '%', p), section('Checklist do dia', demandEntry(), ...checklist));
-  trackingSections(v);
-  if (!a.length) v.append(section('Sem tarefas programadas', el('p', 'Use o botão + Adicionar demanda para incluir uma tarefa nesta data.')));
+  p.setAttribute('aria-label', 'Progresso do dia');
+  const checklist = a.map(t => taskRow(t, '/rotina',
+    ...(t.recurrence === 'once' && openOnce.has(t.id) ? [taskTools(t, false, '/rotina')] : [])));
+  const box = el('section', undefined, 'missions');
+  box.append(add(el('div', undefined, 'line'), el('h2', day === today() ? 'Missões de hoje' : 'Missões de ' + displayDate(day)),
+    el('strong', n + ' de ' + a.length, 'count')), p, ...checklist);
+  if (!a.length) box.append(el('p', 'Nenhuma tarefa nesta data. Use + Adicionar demanda para incluir uma.', 'muted'));
+  else if (n === a.length) box.append(el('p', 'Rotina em dia! Se sobrar tempo, revise prazos, antecipe entregas, analise indicadores ou estude.', 'cheer'));
+  box.append(demandEntry(), dayOffButton());
+  left.append(box);
+  missedSection(left);
+  trackingSections(left);
+  right.append(moneyBox());
   const overdue = pending.filter(t => t.status !== 'done' && !(t.status === 'waiting' && (t.followup_date || t.due_date) <= day) && t.due_date && t.due_date <= day);
-  if (overdue.length) v.append(section('Pendências com prazo', ...overdue.map(t => el('p', t.title + ' · ' + displayDate(t.due_date) + (t.due_time ? ' · ' + t.due_time : ''), 'overdue'))));
-  const noteKey = 'notes/' + day;
-  const text = el('textarea');
-  text.id = 'notes-text';
-  text.setAttribute('aria-label', 'Anotações do expediente');
-  text.value = note;
-  keep(text, noteKey);
+  if (overdue.length) right.append(section('Pendências com prazo', ...overdue.map(t => el('p', t.title + ' · ' + (t.due_date === day ? 'vence ' + (day === today() ? 'hoje' : 'nesta data') : 'venceu em ' + displayDate(t.due_date)) + (t.due_time ? ' · ' + t.due_time : ''), t.due_date < day ? 'overdue' : ''))));
+  left.insertBefore(notepad(), box.nextSibling);
+  v.append(badges());
+}
+// One notepad: a permanent page and the page of the selected day.
+function notepad() {
+  const dayKey = 'notes/' + day, fixedKey = 'notes/fixed';
   const unsaved = el('small', '', 'unsaved');
   unsaved.setAttribute('aria-live', 'polite');
-  const showUnsaved = () => { unsaved.textContent = drafts.has(noteKey) ? 'Alterações não salvas.' : ''; };
-  text.addEventListener('input', () => { if (text.value === note) drafts.delete(noteKey); showUnsaved(); });
+  const showUnsaved = () => { unsaved.textContent = drafts.has(dayKey) || drafts.has(fixedKey) ? 'Alterações não salvas.' : ''; };
+  const page = (id, name, hint, saved, key) => {
+    const text = el('textarea');
+    text.id = id; text.value = saved; text.placeholder = hint;
+    keep(text, key);
+    text.addEventListener('input', () => { if (text.value === saved) drafts.delete(key); showUnsaved(); });
+    return [add(el('label', undefined, 'page'), el('span', name), text), text];
+  };
+  const [first, fixedText] = page('notes-fixed', 'Sempre à vista', 'Lembretes, ramais, ideias…', fixedNote, fixedKey);
+  const [second, dayText] = page('notes-text', day === today() ? 'Só de hoje' : 'Só de ' + displayDate(day), 'O que aconteceu no expediente…', note, dayKey);
   showUnsaved();
-  v.append(section('Anotações do expediente', text, unsaved, btn('Salvar anotações', async () => {
-    await db('sgr_notes', '?on_conflict=user_id,day', 'POST', {user_id: session.user.id, day, notes: text.value}, 'resolution=merge-duplicates');
-    drafts.delete(noteKey);
+  const box = section('Bloco de anotações', add(el('div', undefined, 'pages'), first, second), unsaved, btn('Salvar anotações', async () => {
+    for (const [key, date, text] of [[fixedKey, FIXED_NOTE, fixedText.value], [dayKey, dayKey.slice(6), dayText.value]]) {
+      if (!drafts.has(key)) continue;
+      await db('sgr_notes', '?on_conflict=user_id,day', 'POST', {user_id: session.user.id, day: date, notes: text}, 'resolution=merge-duplicates');
+      if (drafts.get(key) === text) drafts.delete(key);
+    }
     await load();
     msg('Anotações salvas.');
-  })));
-  v.append(section('O que posso fazer agora?', el('p', 'Se a rotina estiver em dia, revise prazos, antecipe entregas, analise indicadores ou estude. Essas sugestões são opcionais.')));
+  }, 'primary'));
+  box.classList.add('notepad');
+  return box;
 }
-let calendarMode = 'week', calendarLogs = [], calendarScroll = null;
+let calendarGame = null, calendarMode = 'week', calendarScroll = null;
 const calendarStatus = {planned:'Programada', pending:'Pendente', waiting:'Aguardando retorno', done:'Concluída', late:'Atrasada'};
 const calendarWeekdays = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
 function calendarDate(value, options) {
@@ -386,15 +782,6 @@ function calendarRange(value, mode = calendarMode) {
   const dates = Array.from({length:days}, (_, index) => calendarAddDays(start, index));
   return {start, end:dates[dates.length - 1], dates};
 }
-async function loadCalendarLogs(range) {
-  // Include the preceding day for an overnight event continuing into this week.
-  const rows = [];
-  for (let offset = 0; ; offset += 1000) {
-    const batch = await db('sgr_daily', '?select=day,task_key,completed&completed=eq.true&day=gte.' + calendarAddDays(range.start, -1) + '&day=lte.' + range.end + '&order=day.asc,task_key.asc&limit=1000&offset=' + offset);
-    rows.push(...batch);
-    if (batch.length < 1000) return rows;
-  }
-}
 function calendarTime(value) {
   const match = String(value || '').trim().match(/^([01]?\d|2[0-3])[:h]([0-5]\d)(?:\s*[–—-]\s*([01]?\d|2[0-3])[:h]([0-5]\d))?$/);
   if (!match) return null;
@@ -402,12 +789,12 @@ function calendarTime(value) {
   const end = match[3] === undefined ? null : Number(match[3]) * 60 + Number(match[4]);
   return {start, end, overnight:end !== null && end < start, label:match[1].padStart(2, '0') + ':' + match[2]};
 }
-function calendarEvents(value, completed) {
+function calendarEvents(value) {
   const current = today();
-  const events = tasks.filter(task => due(task, value)).map(task => ({
+  const events = tasks.filter(task => due(task, value) && (task.recurrence === 'once' || value >= current || existed(task, value) || isDone(task.id, value))).map(task => ({
     id:'task-' + task.id, kind:'task', source:task, date:value,
     label:title(task, value), time:task.schedule?.time || '',
-    status:completed.has(value + '/' + task.id) ? 'done' : task.recurrence === 'once' && task.schedule?.followup ? 'waiting' : value < current ? 'late' : 'planned'
+    status:isDone(task.id, value) ? 'done' : task.recurrence === 'once' && task.schedule?.followup ? 'waiting' : value < current ? 'late' : 'planned'
   }));
   for (const item of pending.filter(item => item.due_date === value)) {
     events.push({id:'pending-' + item.id, kind:'pending', source:item, date:value, label:item.title, time:item.due_time || '',
@@ -438,6 +825,16 @@ async function calendarMove(amount) {
     value = iso(next);
   }
   await calendarSelect(value);
+}
+// A lit day shows the same flame as the streak; days off are named.
+function calendarFlame(value) {
+  if (value <= today() && calendarGame?.state(value).lit) {
+    const icon = el('span', undefined, 'cal-flame');
+    icon.append($('fireIcon').content.cloneNode(true));
+    return [icon];
+  }
+  if (holiday(value)) return [el('span', 'Feriado', 'cal-off')];
+  return (meta.off || []).includes(value) ? [el('span', 'Folga', 'cal-off')] : [];
 }
 function calendarBadge(status) {
   const badge = el('span', calendarStatus[status], 'cal-status');
@@ -471,7 +868,7 @@ function calendarMonth(range, byDate) {
     const dots = el('span', undefined, 'cal-mobile-dots');
     dots.setAttribute('aria-hidden', 'true');
     [...new Set(events.map(event => event.status))].forEach(status => { const dot = el('i', undefined, 'cal-dot'); dot.dataset.status = status; dots.append(dot); });
-    pick.append(el('strong', String(Number(value.slice(-2)))), dots);
+    pick.append(el('strong', String(Number(value.slice(-2)))), ...calendarFlame(value), dots);
     if (events.length) pick.append(el('span', events.length + (events.length === 1 ? ' item' : ' itens'), 'cal-mobile-count'));
     cell.append(pick, ...events.slice(0, 3).map(event => calendarEventButton(event, true)));
     if (events.length > 3) cell.append(btn('+' + (events.length - 3) + ' itens', () => calendarSelect(value, true), 'cal-more'));
@@ -496,7 +893,7 @@ function calendarLanes(segments) {
   finish();
   return sorted;
 }
-function calendarWeek(range, byDate, completed) {
+function calendarWeek(range, byDate) {
   const box = el('div');
   const dates = add(el('div', undefined, 'cal-week-dates'), el('span', 'Brasília', 'cal-time-label'));
   range.dates.forEach((value, index) => {
@@ -504,7 +901,7 @@ function calendarWeek(range, byDate, completed) {
     pick.setAttribute('aria-label', calendarDate(value, {dateStyle:'full'}));
     pick.setAttribute('aria-pressed', String(value === day));
     if (value === today()) pick.setAttribute('aria-current', 'date');
-    pick.append(el('span', calendarWeekdays[index]), el('strong', String(Number(value.slice(-2)))), el('small', byDate.get(value).length + ' itens'));
+    pick.append(el('span', calendarWeekdays[index]), el('strong', String(Number(value.slice(-2)))), el('small', byDate.get(value).length + (byDate.get(value).length === 1 ? ' item' : ' itens')), ...calendarFlame(value));
     dates.append(pick);
   });
   box.append(dates);
@@ -525,7 +922,7 @@ function calendarWeek(range, byDate, completed) {
       if (time) segments.push({event, start:time.start, end:time.overnight ? 1440 : Math.min(1440, Math.max(time.end ?? time.start + 30, time.start + 15)), continuation:false});
     }
     const previous = calendarAddDays(value, -1);
-    for (const event of byDate.get(previous) || calendarEvents(previous, completed)) {
+    for (const event of byDate.get(previous) || calendarEvents(previous)) {
       const time = calendarTime(event.time);
       if (time?.overnight && time.end > 0) segments.push({event, start:0, end:time.end, continuation:true});
     }
@@ -591,8 +988,8 @@ function calendarDetails(events) {
     row.id = 'cal-detail-' + event.id; row.tabIndex = -1;
     row.append(add(el('div', undefined, 'line'), el('span', event.kind === 'task' ? event.source.recurrence === 'once' ? 'Atividade nesta data' : rec(event.source) : 'Prazo de pendência', 'cal-entry-kind'), calendarBadge(event.status)));
     if (event.kind === 'task') {
-      row.append(taskRow(event.source));
-      if (event.source.recurrence === 'once' && openOnce.has(event.source.id)) row.append(taskTools(event.source, event.date < today(), '/agenda'));
+      row.append(taskRow(event.source, '/agenda',
+        ...(event.source.recurrence === 'once' && openOnce.has(event.source.id) ? [taskTools(event.source, event.date < today(), '/agenda')] : [])));
     } else {
       const item = event.source;
       const select = el('select');
@@ -613,15 +1010,15 @@ function calendarDetails(events) {
       if (item.status === 'waiting' && (item.contact || item.followup_date)) row.append(el('p', [item.contact, item.followup_date ? 'Cobrar em ' + displayDate(item.followup_date) : ''].filter(Boolean).join(' · '), 'muted'));
     }
     if (calendarTime(event.time)?.overnight) row.append(el('p', 'Término no dia seguinte.', 'muted'));
-    row.append(manageItem(event.kind, event.source, '/agenda'));
+    if (event.kind === 'pending') row.append(manageItem('pending', event.source, '/agenda'));
     list.append(row);
   }
   return add(panel, list);
 }
 function agenda(v) {
   const range = calendarRange(day);
-  const completed = new Set(calendarLogs.filter(log => log.completed).map(log => log.day + '/' + log.task_key));
-  const byDate = new Map(range.dates.map(value => [value, calendarEvents(value, completed)]));
+  calendarGame = gameStats();
+  const byDate = new Map(range.dates.map(value => [value, calendarEvents(value)]));
   const calendar = el('section', undefined, 'calendar');
   const period = calendarMode === 'month' ? calendarDate(day, {month:'long', year:'numeric'}) : calendarDate(range.start, {day:'2-digit', month:'short'}) + ' – ' + calendarDate(range.end, {day:'2-digit', month:'short', year:'numeric'});
   const switcher = el('div', undefined, 'cal-switch');
@@ -649,7 +1046,7 @@ function agenda(v) {
   const visibleEvents = range.dates.filter(value => calendarMode !== 'month' || value.slice(0, 7) === day.slice(0, 7)).flatMap(value => byDate.get(value));
   const completedCount = visibleEvents.filter(event => event.status === 'done').length;
   calendar.append(add(el('div', undefined, 'cal-meta'), el('p', visibleEvents.length + (visibleEvents.length === 1 ? ' item · ' : ' itens · ') + completedCount + (completedCount === 1 ? ' concluído' : ' concluídos')), legend));
-  const content = calendarMode === 'month' ? calendarMonth(range, byDate) : calendarWeek(range, byDate, completed);
+  const content = calendarMode === 'month' ? calendarMonth(range, byDate) : calendarWeek(range, byDate);
   calendar.append(content, el('p', 'Selecione um dia para ver os detalhes e adicionar demandas. As cores indicam a situação de cada item.', 'cal-note'));
   v.append(calendar, calendarDetails(byDate.get(day) || []));
   content.restoreScroll?.();
@@ -689,6 +1086,8 @@ function manageItem(kind, item, where = '') {
     };
     box.append(form);
   }
+  const dateForm = moveForm(kind, item, key);
+  if (dateForm) box.append(dateForm);
   const warning = kind === 'pending' ? 'A pendência será excluída definitivamente.'
     : item.recurrence === 'once' ? 'A demanda será excluída definitivamente. As conclusões já registradas continuam no Histórico.'
     : 'A atividade e todas as próximas ocorrências serão excluídas. As conclusões já registradas continuam no Histórico. Para interromper só por um tempo, use Pausar na aba Atividades.';
@@ -720,6 +1119,39 @@ function manageItem(kind, item, where = '') {
   notice.hidden = confirmDelete.hidden = keepItem.hidden = true;
   box.append(notice, add(el('div', undefined, 'tools'), remove, confirmDelete, keepItem));
   return box;
+}
+
+// Change the deadline, the date of an open demand or the weekday of a recurring activity.
+function moveForm(kind, item, key) {
+  const table = kind === 'task' ? 'sgr_tasks' : 'sgr_pending', schedule = item.schedule || {};
+  const byWeekday = ['weekly', 'monthly_first'].includes(item.recurrence);
+  if (kind === 'task' && !byWeekday && !(item.recurrence === 'once' && openOnce.has(item.id))) return null;
+  const input = el(byWeekday ? 'select' : 'input');
+  if (byWeekday) ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'].forEach((name, value) => {
+    const option = el('option', name); option.value = value; input.append(option);
+  });
+  else { input.type = 'date'; input.required = true; }
+  input.value = byWeekday ? schedule.weekday : (kind === 'pending' ? item.due_date : schedule.anchor) || '';
+  keep(input, key + '/when');
+  const save = el('button', byWeekday ? 'Salvar dia' : 'Salvar data');
+  save.type = 'submit';
+  const form = add(el('form', undefined, 'tools'), add(el('label', byWeekday ? 'Dia da semana' : kind === 'pending' ? 'Prazo' : 'Data', 'field'), input), save);
+  form.onsubmit = event => {
+    event.preventDefault();
+    run(async () => {
+      if (!input.value) throw Error('Escolha a data.');
+      const body = kind === 'pending' ? {due_date: input.value}
+        : {schedule: byWeekday ? {...schedule, weekday: Number(input.value), changed_on: today()}
+          : {...schedule, original: schedule.original || schedule.anchor, anchor: input.value}};
+      const rows = await db(table, '?id=eq.' + item.id, 'PATCH', body, 'return=representation');
+      if (!rows?.length) throw Error('Não foi possível salvar. Atualize a página e tente novamente.');
+      forget(key + '/');
+      openPanels.delete(key);
+      await load();
+      msg(byWeekday ? 'Dia da semana atualizado.' : 'Data atualizada para ' + displayDate(input.value) + '.');
+    }, save);
+  };
+  return form;
 }
 
 function byDeadline(a, b) {
@@ -891,7 +1323,7 @@ function activities(v) {
   v.append(list);
 }
 
-async function renderHistory(v){let start=iso(new Date(dateObj(day).getTime()-29*86400000));let rows=await db('sgr_daily','?day=gte.'+start+'&day=lte.'+day+'&completed=eq.true&order=day.desc');if(tab!=='Histórico')return;v.append(section('Histórico · últimos 30 dias',el('p',rows.length+' conclusões registradas'),...rows.map(r=>el('p',r.day+' · '+r.title))))}
+async function renderHistory(v){historyView(v)}
 async function notifications(v) {
   v.append(section('Avisos por e-mail', el('p', 'Carregando preferências…')));
   const [preferences, status, deliveries] = await Promise.all([
@@ -961,6 +1393,7 @@ function render() {
   try { if (focusId && typeof active.selectionStart === 'number') caret = [active.selectionStart, active.selectionEnd]; } catch (e) {}
   document.body.classList.toggle('agenda-open', tab === 'Agenda');
   nav();
+  drawHero();
   const v = $('view');
   v.replaceChildren();
   if (tab === 'Rotina') routine(v);
@@ -1003,6 +1436,6 @@ if(recovery||access||token_hash||get('error')||get('error_code')||get('code')){
   }catch{saveSession(null);msg('Não foi possível validar o link. Solicite um novo em Esqueci minha senha.')}
   return;
 }
-let s=JSON.parse(sessionStorage.getItem('sgr-session')||'null');if(s){saveSession(s);await refresh();await start()}}catch(e){saveSession(null);$('auth').hidden=false;$('app').hidden=true;$('logout').hidden=true;msg('Entre novamente para acessar sua rotina.')}})();
+const s=storedSession();if(s){session=s;$('auth').hidden=true;await run(resume)}}catch(e){leave();msg('Entre novamente para acessar sua rotina.')}})();
 </script></body></html>
 

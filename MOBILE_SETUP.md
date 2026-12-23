@@ -11,7 +11,8 @@ para instalar pelo menu. A instalação não exige publicação nas lojas.
 - **iPhone/iPad:** abrir no Safari, usar **Compartilhar → Adicionar à Tela de Início**
   e confirmar. Ativar **Abrir como App da Web**, caso essa opção apareça.
 - No aplicativo instalado, entrar com a mesma conta do SGR. O navegador e o
-  aplicativo podem usar sessões diferentes. A política existente de sessão foi mantida.
+  aplicativo podem usar sessões diferentes. Com **Manter conectado** marcado, a sessão fica
+  no aparelho; desmarcado (padrão), termina ao fechar a aba ou o aplicativo.
 
 ## Conexão e dados
 
@@ -43,3 +44,13 @@ A instalação física deve ser conferida em um Android/Chrome e um iPhone/Safar
 Referências: [Google Chrome](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=pt-BR),
 [Apple](https://support.apple.com/guide/iphone/iphea86e5236/ios),
 [critérios de instalação](https://web.dev/articles/install-criteria).
+
+## Sequência, cofrinho e anotações
+
+- O dia conta na sequência com 3 tarefas feitas (`DAILY_GOAL`) ou com todas, se houver menos de 3.
+  Fins de semana, feriados nacionais, folgas marcadas e dias sem tarefas não quebram a sequência.
+- Sequência, pontos e conquistas são calculados a partir de `sgr_daily`; não há tabela nova.
+- Cofrinho (em centavos) e folgas ficam em `user_metadata.sgr`, no perfil da própria conta do Supabase Auth.
+  Manter esse conteúdo pequeno, porque ele também vai no token de acesso.
+- A página "Sempre à vista" do bloco usa `sgr_notes` com a data reservada `2000-01-01`.
+- Ao alterar `jogo.css` ou `pwa.css`, aumentar o `?v=` em `index.html`.

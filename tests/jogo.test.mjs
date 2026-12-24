@@ -23,7 +23,8 @@ function app(t, tasks, done = []) {
     day = today(); session = {user:{id:'u'}}; tasks = window.__tasks;
     for (const [d, id, at] of window.__done) doneLogs.set(d + '/' + id, {title:'Tarefa ' + id, at:(at || d) + 'T15:00:00Z'});
     show('app'); render();
-    window.__app = {gameStats, missedTasks, holiday, cents, changeMoney, settleGoal, isDone, historyView, calendarEvents,
+    window.__app = {gameStats, missedTasks, holiday, cents, changeMoney, settleGoal, isDone, historyView, calendarEvents, habitStreak, toggle, weekStats,
+      setHabits(list) { habits = list; habitIds = new Set(list.map(x => x.id)); },
       get meta() { return meta; }, set meta(v) { meta = v; }};`);
   return {w, doc:w.document, api:w.__app};
 }
@@ -84,4 +85,29 @@ test('savings use cents, Brazilian numbers and mark the month when the goal is m
   api.changeMoney(m, 9999); assert.deepEqual(plain(m.won), []);
   api.changeMoney(m, 1); assert.deepEqual(plain(m.won), ['2026-12']);
   assert.equal(m.total, 10000);
+});
+
+test('habits have their own streak and never touch the professional one', async t => {
+  const habit = {...task('h', 'unscheduled', {habit:true, days:[1, 3, 5]})};
+  const a = app(t, [], [['2026-12-16', 'h'], ['2026-12-18', 'h'], ['2026-12-21', 'h']]);
+  a.api.setHabits([habit]);
+  assert.equal(a.api.habitStreak(habit).current, 3, 'days outside the plan do not break it');
+  assert.equal(a.api.gameStats().streak, 0);
+  assert.equal(a.api.gameStats().points, 30, 'but they give points');
+  a.api.toggle(habit, '2026-12-23', true);
+  assert.equal(a.api.habitStreak(habit).current, 4);
+  await settle();
+  assert.equal(a.w.__writes[0][3].task_key, 'h');
+  const daily = {...habit, schedule:{habit:true, days:[0, 1, 2, 3, 4, 5, 6]}};
+  assert.equal(a.api.habitStreak(daily).current, 1, 'a missed planned day breaks it');
+  assert.equal(a.api.weekStats('2026-12-23').habitDone, 2);
+});
+
+test('weekly summary counts misses, but not today, holidays or days off', t => {
+  const a = app(t, three, [...full('2026-12-21'), ['2026-12-22', 'a']]);
+  const r = a.api.weekStats('2026-12-23');
+  assert.deepEqual([r.done, r.due, r.percent, r.lit, r.perfect], [4, 6, 67, 1, 1]);
+  assert.deepEqual(plain([...r.missed]), [['Tarefa b', 1], ['Tarefa c', 1]]);
+  a.api.meta = {off:['2026-12-22']};
+  assert.equal(a.api.weekStats('2026-12-23').percent, 100);
 });

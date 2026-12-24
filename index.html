@@ -1,10 +1,10 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SGR | Minha rotina</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Brasa | Minha rotina</title>
 <meta name="theme-color" content="#1b4be0">
-<meta name="application-name" content="SGR">
+<meta name="application-name" content="Brasa">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="SGR">
+<meta name="apple-mobile-web-app-title" content="Brasa">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="Organize suas tarefas, horários e pendências com o SGR — Sistema de Gerenciamento da Rotina.">
+<meta name="description" content="Organize suas tarefas, horários e pendências com o Brasa.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icons/sgr.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
@@ -67,26 +67,26 @@ details>.item-row:first-of-type{margin-top:10px;border-top:0}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="./pwa.css?v=2">
-<link rel="stylesheet" href="./jogo.css?v=1"></head><body><header><div><strong>SGR</strong><br><small class="brand-sub">Sistema de gerenciamento da rotina</small></div><div class="header-actions"><span id="level" hidden></span><button id="installApp" class="install-button" type="button" aria-haspopup="dialog" aria-controls="installDialog" hidden>Instalar SGR</button><button id="logout" class="secondary" hidden>Sair</button></div><nav id="nav" aria-label="Seções do SGR" hidden></nav></header>
+<link rel="stylesheet" href="./jogo.css?v=2"></head><body><header><div><strong>Brasa</strong><br><small class="brand-sub">Sua rotina acesa</small></div><div class="header-actions"><span id="level" hidden></span><button id="installApp" class="install-button" type="button" aria-haspopup="dialog" aria-controls="installDialog" hidden>Instalar Brasa</button><button id="logout" class="secondary" hidden>Sair</button></div><nav id="nav" aria-label="Seções do Brasa" hidden></nav></header>
 <div id="hero" hidden><div class="stage">
  <div class="say"><h2 id="streak"></h2><p id="streakHint"></p><ul id="week" aria-label="Sua semana"></ul></div>
  <svg id="fire" viewBox="0 0 400 370" aria-hidden="true"><circle cx="200" cy="370" r="190" fill="#ffffff14"/><circle cx="200" cy="370" r="130" fill="#ffffff14"/><g id="sparks" fill="#ffd03d"><circle class="spark" cx="120" cy="190" r="6"/><circle class="spark" cx="285" cy="170" r="6"/><circle class="spark" cx="150" cy="110" r="6"/><circle class="spark" cx="262" cy="100" r="6"/></g><g id="flame"><g class="lick"><path fill="#ff6b1a" d="M200 336c-66 0-108-42-108-101 0-46 27-73 45-103 10 13 14 26 14 41 26-29 41-77 31-133 58 27 87 73 91 121 10-9 15-20 16-33 21 27 29 63 24 98-8 70-52 110-113 110z"/><path fill="#e64f0a" opacity=".55" d="M200 336c61 0 105-40 113-110 5-35-3-71-24-98-1 13-6 24-16 33-4-48-33-94-91-121 48 50 78 110 74 172-4 60-32 104-56 124z"/><path fill="#ffa21f" d="M200 336c-46 0-76-29-76-72 0-33 20-52 34-76 8 10 11 19 11 29 19-18 32-46 31-81 42 32 76 78 76 127 0 45-31 73-76 73z"/><path fill="#ffd03d" d="M200 336c-32 0-54-20-54-50 0-36 34-46 50-84 28 26 58 50 58 86 0 30-22 48-54 48z"/><g fill="none" stroke="#14204a" stroke-width="7" stroke-linecap="round"><path data-face="low" d="M166 272h17M217 272h17M191 296h18"/><path data-face="lit" d="M175 266v9M225 266v9M181 293q19 17 38 0"/><path data-face="full" d="M166 270q9-13 18 0M216 270q9-13 18 0"/><path data-face="full" fill="#14204a" d="M178 289h44q-4 25-22 25t-22-25z"/></g></g></g><rect x="92" y="322" width="216" height="32" rx="16" fill="#8a4a26" transform="rotate(7 200 338)"/><rect x="92" y="322" width="216" height="32" rx="16" fill="#b0642f" transform="rotate(-7 200 338)"/><circle cx="107" cy="350" r="10" fill="#e9b27a"/><circle cx="293" cy="351" r="10" fill="#cf9460"/></svg>
 </div></div>
-<main><p id="notice" role="status"></p><p id="installFeedback" class="pwa-message" role="status" hidden></p><p id="connectionStatus" class="pwa-message connection-status" role="status" hidden>Você está sem conexão. Reconecte-se para carregar ou salvar alterações.</p><section id="retry" hidden><h1>Sem conexão com o SGR</h1><p>Você continua conectado à sua conta. Confira a internet e tente de novo.</p><button type="button" id="retryNow">Tentar de novo</button></section><section id="auth"><h1>Minha central de trabalho</h1><p>Entre para acessar sua rotina privada e sincronizada.</p><form id="login"><label>E-mail<input type="email" id="email" required autocomplete="email"></label><label>Senha<input type="password" id="password" minlength="8" required autocomplete="current-password"></label><label class="keep"><input type="checkbox" id="keep"><span>Manter conectado<small>Não use em computador compartilhado.</small></span></label><div class="tools"><button type="submit">Entrar</button><button type="button" id="signup" class="secondary">Criar conta</button><button type="button" id="forgot" class="secondary">Esqueci minha senha</button></div></form><form id="verifyRecovery" hidden><h2>Confirme o código recebido</h2><p class="muted">Abra o e-mail de recuperação mais recente. Se ele tiver um botão ou link, clique para definir a nova senha. Se tiver um código, digite-o abaixo.</p><label>Código de recuperação<input id="recoveryCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" required maxlength="10"></label><div class="tools"><button type="submit">Validar código</button><button type="button" id="backLogin" class="secondary">Voltar</button></div></form><form id="reset" hidden><h2>Definir nova senha</h2><label>Nova senha<input type="password" id="newpass" minlength="8" required autocomplete="new-password"></label><label>Confirmar nova senha<input type="password" id="newpass2" minlength="8" required autocomplete="new-password"></label><button type="submit">Salvar nova senha</button></form><p class="muted">Use seu e-mail habitual para carregar a rotina cadastrada. Não insira informações de pacientes.</p></section><div id="app" hidden><div class="line"><div><h1>Minha rotina profissional</h1><span id="sync" class="muted">Sincronização em nuvem</span></div><input id="day" type="date" aria-label="Data da rotina"><button id="today" class="secondary">Hoje</button></div><div id="view"></div></div></main>
+<main><p id="notice" role="status"></p><p id="installFeedback" class="pwa-message" role="status" hidden></p><p id="connectionStatus" class="pwa-message connection-status" role="status" hidden>Você está sem conexão. Reconecte-se para carregar ou salvar alterações.</p><section id="retry" hidden><h1>Sem conexão com o Brasa</h1><p>Você continua conectado à sua conta. Confira a internet e tente de novo.</p><button type="button" id="retryNow">Tentar de novo</button></section><section id="auth"><h1>Minha central de trabalho</h1><p>Entre para acessar sua rotina privada e sincronizada.</p><form id="login"><label>E-mail<input type="email" id="email" required autocomplete="email"></label><label>Senha<input type="password" id="password" minlength="8" required autocomplete="current-password"></label><label class="keep"><input type="checkbox" id="keep"><span>Manter conectado<small>Não use em computador compartilhado.</small></span></label><div class="tools"><button type="submit">Entrar</button><button type="button" id="signup" class="secondary">Criar conta</button><button type="button" id="forgot" class="secondary">Esqueci minha senha</button></div></form><form id="verifyRecovery" hidden><h2>Confirme o código recebido</h2><p class="muted">Abra o e-mail de recuperação mais recente. Se ele tiver um botão ou link, clique para definir a nova senha. Se tiver um código, digite-o abaixo.</p><label>Código de recuperação<input id="recoveryCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" required maxlength="10"></label><div class="tools"><button type="submit">Validar código</button><button type="button" id="backLogin" class="secondary">Voltar</button></div></form><form id="reset" hidden><h2>Definir nova senha</h2><label>Nova senha<input type="password" id="newpass" minlength="8" required autocomplete="new-password"></label><label>Confirmar nova senha<input type="password" id="newpass2" minlength="8" required autocomplete="new-password"></label><button type="submit">Salvar nova senha</button></form><p class="muted">Use seu e-mail habitual para carregar a rotina cadastrada. Não insira informações de pacientes.</p></section><div id="app" hidden><div class="line"><div><h1>Minha rotina</h1><span id="sync" class="muted">Sincronização em nuvem</span></div><input id="day" type="date" aria-label="Data da rotina"><button id="today" class="secondary">Hoje</button></div><div id="view"></div></div></main>
 <dialog id="installDialog" class="install-dialog" aria-labelledby="installTitle" aria-describedby="installDescription">
-  <div class="install-heading"><img src="./icons/icon-192.png" width="56" height="56" alt=""><h2 id="installTitle">SGR no seu celular</h2></div>
-  <p id="installDescription">Adicione o SGR à tela inicial para abrir sua rotina pelo ícone do aplicativo.</p>
+  <div class="install-heading"><img src="./icons/icon-192.png" width="56" height="56" alt=""><h2 id="installTitle">Brasa no seu celular</h2></div>
+  <p id="installDescription">Adicione o Brasa à tela inicial para abrir sua rotina pelo ícone do aplicativo.</p>
   <p id="installError" role="status" hidden></p>
   <div id="installAndroid">
     <h3>No Android</h3>
-    <ol><li>Abra o link do SGR no <strong>Chrome</strong>.</li><li>No menu <strong>⋮</strong>, escolha <strong>Instalar e criar atalho → Instalar</strong>. Em algumas versões, aparece <strong>Adicionar à tela inicial</strong> ou <strong>Instalar aplicativo</strong>.</li><li>Confirme a instalação e abra o ícone <strong>SGR</strong>.</li></ol>
+    <ol><li>Abra o link do Brasa no <strong>Chrome</strong>.</li><li>No menu <strong>⋮</strong>, escolha <strong>Instalar e criar atalho → Instalar</strong>. Em algumas versões, aparece <strong>Adicionar à tela inicial</strong> ou <strong>Instalar aplicativo</strong>.</li><li>Confirme a instalação e abra o ícone <strong>Brasa</strong>.</li></ol>
   </div>
   <div id="installIOS">
     <h3>No iPhone ou iPad</h3>
-    <ol><li>Abra o link do SGR no <strong>Safari</strong>.</li><li>Toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.</li><li>Se aparecer <strong>Abrir como App da Web</strong>, ative essa opção. Toque em <strong>Adicionar</strong>.</li></ol>
+    <ol><li>Abra o link do Brasa no <strong>Safari</strong>.</li><li>Toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.</li><li>Se aparecer <strong>Abrir como App da Web</strong>, ative essa opção. Toque em <strong>Adicionar</strong>.</li></ol>
   </div>
   <div id="installDesktop"><h3>No computador</h3><p>No Chrome ou Edge, use a opção de instalar o aplicativo no menu do navegador ou na barra de endereço.</p></div>
-  <p class="install-note">A instalação é gratuita. Use sua conta do SGR para acessar as tarefas. É necessário estar conectado à internet para carregar e salvar a rotina.</p>
+  <p class="install-note">A instalação é gratuita. Use sua conta do Brasa para acessar as tarefas. É necessário estar conectado à internet para carregar e salvar a rotina.</p>
   <p class="muted">Se abriu pelo WhatsApp ou por outro aplicativo, use a opção de abrir no navegador do celular.</p>
   <div class="tools"><button id="installNow" type="button" hidden>Instalar agora</button><button id="closeInstall" type="button" class="secondary" autofocus>Fechar</button></div>
 </dialog>
@@ -122,7 +122,7 @@ function show(screen){
   $('nav').hidden=$('logout').hidden=screen!=='app';
   if(screen!=='app')$('hero').hidden=$('level').hidden=true;
 }
-async function req(path,method='GET',body,auth=true,prefer){let headers={apikey:KEY,'Content-Type':'application/json'};if(auth&&session)headers.Authorization='Bearer '+session.access_token;if(prefer)headers.Prefer=prefer;let r,raw;try{r=await fetch(URLBASE+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout?.(20000)});raw=await r.text()}catch(e){throw Error('Sem conexão com o SGR. Confira a internet e tente de novo.')}let data=null;try{data=raw?JSON.parse(raw):null}catch(e){if(r.ok)throw Error('Resposta inesperada do servidor. Tente de novo.')}if(!r.ok){let m=data?.msg||data?.message||data?.error_description||'Erro '+r.status;throw Object.assign(Error(m==='Invalid login credentials'?'E-mail ou senha incorretos. Use Esqueci minha senha para redefinir.':m),{status:r.status})}return data}
+async function req(path,method='GET',body,auth=true,prefer){let headers={apikey:KEY,'Content-Type':'application/json'};if(auth&&session)headers.Authorization='Bearer '+session.access_token;if(prefer)headers.Prefer=prefer;let r,raw;try{r=await fetch(URLBASE+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout?.(20000)});raw=await r.text()}catch(e){throw Error('Sem conexão com o Brasa. Confira a internet e tente de novo.')}let data=null;try{data=raw?JSON.parse(raw):null}catch(e){if(r.ok)throw Error('Resposta inesperada do servidor. Tente de novo.')}if(!r.ok){let m=data?.msg||data?.message||data?.error_description||'Erro '+r.status;throw Object.assign(Error(m==='Invalid login credentials'?'E-mail ou senha incorretos. Use Esqueci minha senha para redefinir.':m),{status:r.status})}return data}
 async function refresh(){
   // Another tab may already have renewed the shared session.
   if(keepSession){try{const other=JSON.parse(localStorage.getItem('sgr-session')||'null');if(other?.refresh_token)session=other}catch(e){}}
@@ -167,7 +167,7 @@ $('reset').onsubmit=e=>{e.preventDefault();run(async()=>{let p=$('newpass').valu
 // Clear everything that belongs to the account and go back to the login form.
 function leave(){
   saveSession(null);keepSession=false;
-  tasks=[];pending=[];note=fixedNote='';meta={};showMoney=false;doneLogs.clear();doneLoaded=false;marking.clear();calendarScroll=null;
+  tasks=[];habits=[];habitIds.clear();shareMoney=false;pending=[];note=fixedNote='';meta={};showMoney=false;doneLogs.clear();doneLoaded=false;marking.clear();calendarScroll=null;
   drafts.clear();openPanels.clear();document.body.classList.remove('agenda-open');$('view').replaceChildren();show('auth');
 }
 // Only this device is disconnected; other devices keep their own session.
@@ -194,7 +194,9 @@ async function load() {
     db('sgr_open_once', '?select=id')
   ]);
   if (turn !== loadCount) return;
-  tasks = out[0]; pending = out[2];
+  habits = out[0].filter(t => t.schedule?.habit);
+  habitIds = new Set(habits.map(t => t.id));
+  tasks = out[0].filter(t => !t.schedule?.habit); pending = out[2];
   openOnce = new Set(out[4].map(row => row.id));
   note = out[3].find(row => row.day === wanted)?.notes || '';
   fixedNote = out[3].find(row => row.day === FIXED_NOTE)?.notes || '';
@@ -262,6 +264,7 @@ function gameStats() {
   for (const [key, mark] of marking) if (mark.value) keys.add(key); else keys.delete(key);
   let first = now;
   for (const key of keys) {
+    if (isHabitKey(key)) continue;
     const d = key.slice(0, 10), made = marking.has(key) ? now : doneOn(doneLogs.get(key), d);
     // Up to the next day it still belongs to its date; later than that, to the day it was done.
     const credited = made > calendarAddDays(d, 1) ? made : d;
@@ -349,6 +352,9 @@ function changeMoney(m, amount) {
   const month = today().slice(0, 7);
   m.total = (m.total || 0) + amount;
   m.months = {...m.months, [month]: (m.months?.[month] || 0) + amount};
+  const week = calendarRange(today(), 'week').start;
+  m.weeks = {...m.weeks, [week]: (m.weeks?.[week] || 0) + amount};
+  for (const old of Object.keys(m.weeks).sort().slice(0, -8)) delete m.weeks[old];
   for (const old of Object.keys(m.months).sort().slice(0, -12)) delete m.months[old];
   settleGoal(m);
 }
@@ -411,7 +417,7 @@ function moneyBox() {
     await saveMeta(m => {
       if ((m.total || 0) + amount < 0) throw Error('O valor é maior que o total guardado.');
       changeMoney(m, amount);
-      m.last = [...(m.last || []), [month, amount]].slice(-5);
+      m.last = [...(m.last || []), [month, amount, calendarRange(today(), 'week').start]].slice(-5);
       forget('money/');
     });
     msg(!before && meta.won?.includes(month) ? 'Você bateu a meta do mês!' : amount > 0 ? 'Valor guardado no cofrinho.' : 'Valor retirado do cofrinho.');
@@ -429,6 +435,7 @@ function moneyBox() {
       if (!last) throw Error('Não há lançamento para desfazer.');
       m.total -= last[1];
       m.months[last[0]] = (m.months[last[0]] || 0) - last[1];
+      if (last[2] && m.weeks?.[last[2]] !== undefined) m.weeks[last[2]] -= last[1];
       settleGoal(m);
     });
     msg('Último lançamento desfeito.');
@@ -438,6 +445,276 @@ function moneyBox() {
   edit.append(el('summary', 'Mudar meta ou total'), showMoney ? setup() : el('p', 'Toque em Mostrar valores para editar.'));
   box.append(quick, form, undo, edit, add(el('div', undefined, 'line total'), el('span', 'Total guardado'), el('strong', showMoney ? money(meta.total || 0) : 'R$ ••••')));
   return box;
+}
+
+// ---- Personal habits ----------------------------------------------------------
+// Stored as activities without a work schedule (schedule.habit), so they never enter the
+// professional checklist, its streak, the calendar or the e-mail reminders.
+let habits = [], habitIds = new Set();
+const isHabitKey = key => habitIds.has(key.slice(11));
+const weekdayNames = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+const habitDue = (t, d) => t.active && existed(t, d) && (t.schedule.days || []).includes(dateObj(d).getUTCDay());
+function habitDays(days) {
+  if (days.length === 7) return 'Todos os dias';
+  if (days.join() === '1,2,3,4,5') return 'Dias úteis';
+  return days.map(d => weekdayNames[d]).join(', ');
+}
+function habitStreak(t) {
+  const now = today(), marks = new Set();
+  for (const key of new Set([...doneLogs.keys(), ...marking.keys()])) if (key.slice(11) === t.id && isDone(t.id, key.slice(0, 10))) marks.add(key.slice(0, 10));
+  let current = 0, best = 0;
+  if (marks.size) for (let d = [...marks].sort()[0]; d <= now; d = calendarAddDays(d, 1)) {
+    if (marks.has(d)) best = Math.max(best, ++current);
+    else if (d < now && habitDue(t, d)) current = 0;
+  }
+  return {current, best};
+}
+// Show the choice at once; the queue saves every one of them.
+function toggle(t, d, value) {
+  const key = d + '/' + t.id, mark = {value};
+  marking.set(key, mark);
+  render();
+  return run(async () => {
+    try { await saveLog(t, d, value); }
+    catch (error) { if (marking.get(key) === mark) marking.delete(key); render(); throw error; }
+    if (marking.get(key) === mark) marking.delete(key);
+    if (!marking.size) await load();
+  });
+}
+function habitCheck(t, d, id) {
+  const check = el('input');
+  check.type = 'checkbox';
+  check.checked = isDone(t.id, d);
+  check.id = id;
+  check.disabled = d > today();
+  check.onchange = () => toggle(t, d, check.checked);
+  return check;
+}
+function habitFlame(streak) {
+  const flame = el('span', undefined, 'habit-flame' + (streak ? '' : ' off'));
+  flame.append($('fireIcon').content.cloneNode(true), el('strong', String(streak)));
+  flame.setAttribute('aria-label', streak === 1 ? 'Sequência de 1 dia' : 'Sequência de ' + streak + ' dias');
+  flame.setAttribute('role', 'img');
+  flame.style.setProperty('--size', Math.min(44, 24 + streak) + 'px');
+  return flame;
+}
+// Compact list on the main screen.
+function habitsToday() {
+  const list = habits.filter(t => habitDue(t, day));
+  if (!list.length) return null;
+  const box = section(day === today() ? 'Hábitos de hoje' : 'Hábitos do dia', ...list.map(t => {
+    const label = el('label', t.title, isDone(t.id, day) ? 'done' : ''), check = habitCheck(t, day, 'h-' + t.id);
+    label.replaceChildren(el('span', t.title));
+    label.htmlFor = check.id;
+    return add(el('div', undefined, 'task'), check, label, habitFlame(habitStreak(t).current));
+  }));
+  box.classList.add('habits-mini');
+  return box;
+}
+function habitForm(item) {
+  const key = item ? 'habit/' + item.id : 'habit/new', name = el('input');
+  name.required = true; name.maxLength = 80; name.placeholder = 'Ex.: Caminhar 30 minutos';
+  name.value = item?.title || '';
+  name.id = key.replace('/', '-');
+  keep(name, key + '/title');
+  const chosen = item?.schedule.days || [0, 1, 2, 3, 4, 5, 6];
+  const boxes = [1, 2, 3, 4, 5, 6, 0].map(d => {
+    const input = el('input');
+    input.type = 'checkbox'; input.checked = chosen.includes(d); input.dataset.day = d;
+    return add(el('label', undefined, 'day-chip'), input, el('span', weekdayNames[d]));
+  });
+  const save = el('button', item ? 'Salvar hábito' : 'Adicionar hábito');
+  save.type = 'submit';
+  const form = add(el('form', undefined, 'habit-form'), add(el('label', 'Hábito', 'field'), name),
+    add(el('fieldset'), el('legend', 'Em quais dias?'), ...boxes), save);
+  form.onsubmit = event => {
+    event.preventDefault();
+    run(async () => {
+      const title = name.value.trim(), days = [...form.querySelectorAll('[data-day]')].filter(x => x.checked).map(x => Number(x.dataset.day)).sort();
+      if (!title) throw Error('Informe o nome do hábito.');
+      if (!days.length) throw Error('Escolha pelo menos um dia da semana.');
+      if (item) {
+        const moved = days.join() !== item.schedule.days.join();
+        const rows = await db('sgr_tasks', '?id=eq.' + item.id, 'PATCH',
+          {title, schedule: {...item.schedule, days, ...(moved ? {changed_on: today()} : {})}}, 'return=representation');
+        if (!rows?.length) throw Error('Não foi possível salvar. Atualize a página e tente novamente.');
+      } else await createHabit(title, days);
+      forget(key + '/');
+      openPanels.delete(key);
+      await load();
+      msg(item ? 'Hábito atualizado.' : 'Hábito adicionado.');
+    }, save);
+  };
+  return form;
+}
+const createHabit = (title, days) => db('sgr_tasks', '', 'POST', {title, recurrence: 'unscheduled', schedule: {habit: true, days}});
+function habitCard(t) {
+  const s = habitStreak(t), card = el('section', undefined, 'habit'), more = keepOpen(el('details', undefined, 'more'), 'habit/' + t.id);
+  const dots = el('summary', '⋯');
+  dots.setAttribute('aria-label', 'Opções de ' + t.title);
+  more.append(dots, add(el('div', undefined, 'opts'), habitForm(t), btn('Arquivar hábito', async () => {
+    await db('sgr_tasks', '?id=eq.' + t.id, 'PATCH', {active: false});
+    openPanels.delete('habit/' + t.id);
+    await load();
+    msg('Hábito arquivado. O histórico foi mantido.');
+  })));
+  const week = el('div', undefined, 'habit-week');
+  week.append(...calendarRange(day, 'week').dates.map((d, i) => {
+    const done = isDone(t.id, d), b = el('button', undefined, (done ? 'on' : '') + (d === today() ? ' now' : '') + (habitDue(t, d) || done ? '' : ' free'));
+    b.type = 'button';
+    b.id = 'w-' + t.id + '-' + i;
+    b.disabled = d > today();
+    b.append(el('small', calendarWeekdays[i]), el('i', done ? '✓' : String(Number(d.slice(-2)))));
+    b.setAttribute('aria-pressed', done);
+    b.setAttribute('aria-label', t.title + ', ' + calendarDate(d, {weekday: 'long', day: 'numeric'}));
+    b.onclick = () => toggle(t, d, !isDone(t.id, d));
+    return b;
+  }));
+  card.append(add(el('div', undefined, 'habit-head'), habitFlame(s.current),
+    add(el('div'), el('h2', t.title), el('p', habitDays(t.schedule.days || []) + (s.best > 1 ? ' · melhor sequência: ' + s.best + ' dias' : ''), 'muted')), more), week);
+  return card;
+}
+function habitsView(v) {
+  const active = habits.filter(t => t.active), archived = habits.filter(t => !t.active);
+  const due = active.filter(t => habitDue(t, day)), n = due.filter(t => isDone(t.id, day)).length;
+  v.append(add(el('div', undefined, 'habit-top'), el('h2', 'Hábitos pessoais'),
+    el('p', !active.length ? 'Escolha um para começar. Cada hábito tem o próprio foguinho e não mistura com o trabalho.'
+      : !due.length ? 'Nenhum hábito programado para este dia.'
+      : n === due.length ? 'Tudo feito! ' + n + ' de ' + due.length + ' hábitos do dia.' : n + ' de ' + due.length + ' hábitos do dia. Toque em um dia para marcar.')));
+  const ideas = [['Treinar', [1, 3, 5]], ['Ler 10 páginas', [0, 1, 2, 3, 4, 5, 6]], ['Beber 2 litros de água', [0, 1, 2, 3, 4, 5, 6]], ['Estudar 30 minutos', [1, 2, 3, 4, 5]]]
+    .filter(([name]) => !habits.some(t => t.title === name));
+  if (active.length) v.append(add(el('div', undefined, 'habit-grid'), ...active.map(habitCard)));
+  const box = section('Novo hábito', habitForm());
+  if (ideas.length && active.length < 4) box.insertBefore(add(el('div', undefined, 'ideas'), ...ideas.map(([name, days]) =>
+    btn('+ ' + name, async () => { await createHabit(name, days); await load(); msg('Hábito adicionado. Para mudar os dias, toque em ⋯.'); }))), box.children[1]);
+  v.append(box);
+  if (archived.length) v.append(add(keepOpen(el('details', undefined, 'archived'), 'habits-archived'), el('summary', 'Arquivados (' + archived.length + ')'),
+    ...archived.map(t => add(el('div', undefined, 'item-row line'), el('span', t.title), btn('Reativar', async () => {
+      // The archived period must not count as missed days.
+      await db('sgr_tasks', '?id=eq.' + t.id, 'PATCH', {active: true, schedule: {...t.schedule, changed_on: today()}});
+      await load();
+    })))));
+}
+
+// ---- Weekly summary -----------------------------------------------------------
+function weekStats(value) {
+  const now = today(), range = calendarRange(value, 'week'), g = gameStats();
+  const r = {start: range.start, end: range.dates[6], due: 0, done: 0, lit: 0, perfect: 0, habitDue: 0, habitDone: 0, missed: new Map(), current: range.dates.includes(now), streak: g.streak};
+  for (const d of range.dates) {
+    if (d > now) break;
+    const s = g.state(d);
+    if (s.lit) r.lit++;
+    if (s.full) r.perfect++;
+    for (const t of tasks) {
+      if (!due(t, d) || (t.recurrence !== 'once' && !existed(t, d) && !isDone(t.id, d))) continue;
+      const done = isDone(t.id, d);
+      if (!done && (dayOff(d) || d === now)) continue;
+      r.due++;
+      if (done) r.done++; else r.missed.set(title(t, d), (r.missed.get(title(t, d)) || 0) + 1);
+    }
+    for (const t of habits) {
+      const done = isDone(t.id, d);
+      if (!done && (!habitDue(t, d) || d === now)) continue;
+      r.habitDue++;
+      if (done) r.habitDone++;
+    }
+  }
+  r.percent = r.due ? Math.round(100 * r.done / r.due) : null;
+  r.money = meta.weeks?.[r.start];
+  return r;
+}
+const shortDay = d => displayDate(d).slice(0, 5);
+let shareMoney = false;
+function summaryView(v) {
+  const r = weekStats(day), before = weekStats(calendarAddDays(r.start, -7));
+  const go = (label, count) => btn(label, async () => { day = count ? calendarAddDays(day, count) : today(); $('day').value = day; await load(); });
+  const next = go('Próxima', 7);
+  next.disabled = r.current || r.start > today();
+  const box = el('section', undefined, 'week-card');
+  box.append(add(el('div', undefined, 'line'), add(el('div'), el('h2', r.current ? 'Sua semana até agora' : 'Semana de ' + shortDay(r.start) + ' a ' + shortDay(r.end)),
+    ...(r.current ? [el('p', shortDay(r.start) + ' a ' + shortDay(r.end))] : [])), add(el('div', undefined, 'week-go'), go('Anterior', -7), next)));
+  if (!r.due && !r.habitDue) {
+    v.append(add(box, el('p', 'Ainda não há registros nesta semana.')));
+    return;
+  }
+  const gap = r.percent !== null && before.percent !== null ? r.percent - before.percent : null;
+  box.append(add(el('div', undefined, 'week-main'), el('strong', r.percent === null ? r.habitDone + ' de ' + r.habitDue : r.percent + '%', 'num'),
+    add(el('div'), el('p', r.percent === null ? 'hábitos feitos' : 'das missões cumpridas: ' + r.done + ' de ' + r.due),
+      ...(gap === null ? [] : [el('p', gap === 0 ? 'Igual à semana anterior.' : Math.abs(gap) + (Math.abs(gap) === 1 ? ' ponto' : ' pontos') + (gap > 0 ? ' acima' : ' abaixo') + ' da semana anterior.')]))));
+  const fact = (value, label) => add(el('li'), el('strong', value), el('span', label));
+  box.append(add(el('ul', undefined, 'facts'), fact(String(r.lit), r.lit === 1 ? 'dia aceso' : 'dias acesos'), fact(String(r.perfect), r.perfect === 1 ? 'dia perfeito' : 'dias perfeitos'),
+    ...(r.current ? [fact(String(r.streak), r.streak === 1 ? 'dia de sequência' : 'dias de sequência')] : []),
+    ...(r.habitDue ? [fact(r.habitDone + ' de ' + r.habitDue, 'hábitos feitos')] : []),
+    ...(r.money === undefined ? [] : [fact(showMoney ? money(r.money) : 'R$ ••••', r.money < 0 ? 'retirados do cofrinho' : 'no cofrinho')])));
+  const actions = el('div', undefined, 'tools');
+  actions.append(btn('Salvar imagem', () => shareSummary(r), 'primary'));
+  if (r.money > 0) {
+    const include = el('input');
+    include.type = 'checkbox'; include.id = 'share-money'; include.checked = shareMoney;
+    include.onchange = () => { shareMoney = include.checked; };
+    actions.append(add(el('label', undefined, 'keep'), include, el('span', 'Incluir o valor do cofrinho')));
+  }
+  box.append(actions, el('p', 'A imagem mostra só os números. Nomes de tarefas, pendências e anotações ficam de fora.', 'small-note'));
+  v.append(box);
+  const late = pending.filter(t => t.status !== 'done' && t.due_date && t.due_date >= r.start && t.due_date <= r.end && t.due_date < today());
+  if (r.missed.size || late.length) v.append(section('Ficou para trás', ...[...r.missed].map(([name, n]) => el('p', name + (n > 1 ? ' · ' + n + ' dias' : ''))),
+    ...late.map(t => el('p', t.title + ' · pendência de ' + shortDay(t.due_date), 'overdue'))));
+  else v.append(section('Ficou para trás', el('p', 'Nada! Tudo o que era para ser feito foi feito.', 'cheer')));
+}
+function summaryInvite() {
+  if (![5, 6, 0].includes(dateObj(today()).getUTCDay()) || day !== today()) return null;
+  const r = weekStats(day);
+  if (!r.due && !r.habitDue) return null;
+  const box = section('Resumo da semana', el('p', r.percent === null ? r.habitDone + ' de ' + r.habitDue + ' hábitos feitos.' : 'Você cumpriu ' + r.percent + '% das missões.'),
+    btn('Ver resumo', async () => { tab = 'Resumo'; await load(); scrollTo(0, 0); }));
+  box.classList.add('invite');
+  return box;
+}
+async function summaryImage(r) {
+  try { await Promise.all([document.fonts.load('800 100px "Baloo 2"'), document.fonts.load('600 40px Figtree')]); } catch (e) {}
+  const canvas = el('canvas');
+  canvas.width = 1080; canvas.height = 1350;
+  const c = canvas.getContext('2d');
+  const write = (text, x, y, size, color = '#fff', family = '"Baloo 2"', weight = 800) => {
+    c.font = weight + ' ' + size + 'px ' + family + ', sans-serif'; c.fillStyle = color; c.fillText(text, x, y);
+  };
+  c.fillStyle = '#1b4be0'; c.fillRect(0, 0, 1080, 1350);
+  c.fillStyle = '#ffffff14';
+  for (const radius of [430, 300]) { c.beginPath(); c.arc(810, 800, radius, 0, 7); c.fill(); }
+  c.save(); c.translate(810, 800); c.scale(1.6, 1.6); c.translate(-201, -336);
+  for (const path of $('flame').querySelectorAll('.lick > path')) { c.globalAlpha = Number(path.getAttribute('opacity') || 1); c.fillStyle = path.getAttribute('fill'); c.fill(new Path2D(path.getAttribute('d'))); }
+  c.globalAlpha = 1; c.strokeStyle = '#14204a'; c.lineWidth = 7; c.lineCap = 'round';
+  c.stroke(new Path2D('M175 266v9M225 266v9M181 293q19 17 38 0'));
+  c.restore();
+  write('Minha semana', 80, 170, 84);
+  write(shortDay(r.start) + ' a ' + shortDay(r.end), 80, 232, 40, '#dbe4ff', 'Figtree', 600);
+  write(r.percent === null ? String(r.habitDone) : r.percent + '%', 72, 560, 230);
+  write(r.percent === null ? 'hábitos feitos' : 'das missões', 80, 630, 46, '#fff', 'Figtree', 600);
+  if (r.percent !== null) write('cumpridas', 80, 688, 46, '#fff', 'Figtree', 600);
+  c.fillStyle = '#ffd03d'; c.fillRect(0, 800, 1080, 550);
+  const facts = [[String(r.lit), r.lit === 1 ? 'dia aceso' : 'dias acesos'],
+    r.current ? [String(r.streak), r.streak === 1 ? 'dia de sequência' : 'dias de sequência'] : [String(r.perfect), r.perfect === 1 ? 'dia perfeito' : 'dias perfeitos'],
+    ...(r.habitDue && r.percent !== null ? [[r.habitDone + ' de ' + r.habitDue, 'hábitos feitos']] : []),
+    ...(shareMoney && r.money > 0 ? [[money(r.money), 'no cofrinho']] : [])];
+  facts.forEach(([value, label], i) => {
+    const x = i % 2 ? 580 : 80, y = 940 + Math.floor(i / 2) * 180;
+    write(value, x, y, value.length > 9 ? 66 : 88, '#14204a');
+    write(label, x, y + 48, 36, '#14204a', 'Figtree', 600);
+  });
+  write('Brasa', 80, 1300, 52, '#14204a');
+  return new Promise((done, fail) => canvas.toBlob(blob => blob ? done(blob) : fail(Error('Não foi possível criar a imagem.')), 'image/png'));
+}
+async function shareSummary(r) {
+  const file = new File([await summaryImage(r)], 'brasa-semana-' + r.start + '.png', {type: 'image/png'});
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({files: [file]})) {
+    try { await navigator.share({files: [file]}); return; }
+    catch (error) { if (error.name === 'AbortError') return; }
+  }
+  const link = el('a');
+  link.href = URL.createObjectURL(file); link.download = file.name;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  msg('Imagem salva nos seus downloads.');
 }
 
 // ---- Recurring activities that were missed ------------------------------------
@@ -488,7 +765,7 @@ function historyView(v) {
     const repeating = [...byTask.values()].filter(x => x.name).sort((a, b) => percent(a) - percent(b) || a.name.localeCompare(b.name, 'pt-BR'));
     if (repeating.length) v.append(section('Por atividade recorrente', ...bars(repeating)));
   }
-  const rows = [...doneLogs].filter(([key]) => key.slice(0, 10) >= start && key.slice(0, 10) <= end).sort((a, b) => b[0].localeCompare(a[0]));
+  const rows = [...doneLogs].filter(([key]) => !isHabitKey(key) && key.slice(0, 10) >= start && key.slice(0, 10) <= end).sort((a, b) => b[0].localeCompare(a[0]));
   v.append(section('Conclusões registradas (' + rows.length + ')', ...rows.map(([key, row]) => {
     const d = key.slice(0, 10), made = doneOn(row, d), late = Math.round((dateObj(made) - dateObj(d)) / 86400000);
     return add(el('p', displayDate(d) + ' · ' + row.title), ...(late > 0 ? [el('span', ' Feita em ' + displayDate(made) + ', ' + late + (late === 1 ? ' dia depois' : ' dias depois'), 'late-tag')] : []));
@@ -551,7 +828,7 @@ function taskTimeEditor(t, where = '') {
     if (!updated?.length) throw Error('Não foi possível salvar. Atualize a página e tente novamente.');
   }, !['once', 'unscheduled'].includes(t.recurrence), 'time/task/' + t.id + where);
 }
-function nav(){let n=$('nav');n.replaceChildren();for(let t of ['Rotina','Agenda','Pendências','Atividades','Histórico','Avisos']){const b=btn(t,async()=>{const before=tab;tab=t;try{await load()}catch(e){tab=before;throw e}},'');if(t===tab)b.setAttribute('aria-current','page');n.append(b)}}
+function nav(){let n=$('nav');n.replaceChildren();for(let t of ['Rotina','Hábitos','Agenda','Resumo','Pendências','Atividades','Histórico','Avisos']){const b=btn(t,async()=>{const before=tab;tab=t;try{await load()}catch(e){tab=before;throw e}},'');if(t===tab)b.setAttribute('aria-current','page');n.append(b)}const now=n.querySelector('[aria-current]');if(now)n.scrollLeft=now.offsetLeft-n.offsetLeft-60}
 function taskRow(t, where = '/rotina', ...extras) {
   const d = day, name = title(t, d), done = isDone(t.id, d);
   const check = el('input'), label = el('label', undefined, done ? 'done' : '');
@@ -559,18 +836,7 @@ function taskRow(t, where = '/rotina', ...extras) {
   check.checked = done;
   check.id = label.htmlFor = 't-' + t.id;
   label.append(el('span', name), el('small', t.schedule?.time || 'Sem horário'));
-  check.onchange = () => {
-    // Show the choice at once; the queue saves every one of them.
-    const key = d + '/' + t.id, mark = {value: check.checked};
-    marking.set(key, mark);
-    render();
-    run(async () => {
-      try { await saveLog(t, d, mark.value); }
-      catch (error) { if (marking.get(key) === mark) marking.delete(key); render(); throw error; }
-      if (marking.get(key) === mark) marking.delete(key);
-      if (!marking.size) await load();
-    });
-  };
+  check.onchange = () => toggle(t, d, check.checked);
   const more = keepOpen(el('details', undefined, 'more'), 'more/' + t.id + where);
   const dots = el('summary', '⋯');
   dots.setAttribute('aria-label', 'Opções de ' + name);
@@ -727,7 +993,7 @@ function routine(v) {
   left.append(box);
   missedSection(left);
   trackingSections(left);
-  right.append(moneyBox());
+  right.append(...[summaryInvite(), habitsToday()].filter(Boolean), moneyBox());
   const overdue = pending.filter(t => t.status !== 'done' && !(t.status === 'waiting' && (t.followup_date || t.due_date) <= day) && t.due_date && t.due_date <= day);
   if (overdue.length) right.append(section('Pendências com prazo', ...overdue.map(t => el('p', t.title + ' · ' + (t.due_date === day ? 'vence ' + (day === today() ? 'hoje' : 'nesta data') : 'venceu em ' + displayDate(t.due_date)) + (t.due_time ? ' · ' + t.due_time : ''), t.due_date < day ? 'overdue' : ''))));
   left.insertBefore(notepad(), box.nextSibling);
@@ -1102,10 +1368,10 @@ function manageItem(kind, item, where = '') {
     try {
       rows = await db(table, '?id=eq.' + item.id, 'DELETE', undefined, 'return=representation');
     } catch (error) {
-      if (/permission denied/i.test(error.message)) throw Error('A exclusão ainda não está liberada no banco de dados do SGR (Supabase).');
+      if (/permission denied/i.test(error.message)) throw Error('A exclusão ainda não está liberada no banco de dados do Brasa (Supabase).');
       throw error;
     }
-    if (!rows?.length) throw Error('Não foi possível excluir. Atualize a página e tente novamente. Se continuar, a exclusão precisa ser liberada no banco de dados do SGR (Supabase).');
+    if (!rows?.length) throw Error('Não foi possível excluir. Atualize a página e tente novamente. Se continuar, a exclusão precisa ser liberada no banco de dados do Brasa (Supabase).');
     forget(key + '/');
     openPanels.delete(key);
     await load();
@@ -1349,8 +1615,8 @@ async function notifications(v) {
   }, 'primary');
   save.disabled = !ready && !enabled;
   const details = section('Avisos por e-mail',
-    el('p', 'Receba um lembrete próximo ao horário de início de cada atividade, mesmo com o SGR fechado.'),
-    el('p', 'Destino: ' + (status.email || 'E-mail da sua conta do SGR')),
+    el('p', 'Receba um lembrete próximo ao horário de início de cada atividade, mesmo com o Brasa fechado.'),
+    el('p', 'Destino: ' + (status.email || 'E-mail da sua conta do Brasa')),
     el('p', 'Horário de Brasília. Inclui tarefas da rotina e pendências com data e horário. Atividades concluídas, pausadas ou sem horário definido não geram aviso.', 'muted'));
   if (!status.configured) details.append(el('p', 'A conexão com o serviço de e-mail ainda está pendente. Os lembretes ainda não estão sendo enviados.', 'overdue'));
   else if (!status.email_confirmed) details.append(el('p', 'Confirme o e-mail da sua conta para habilitar os lembretes.', 'overdue'));
@@ -1358,7 +1624,7 @@ async function notifications(v) {
   if (status.provider === 'gmail') {
     details.append(el('p', 'Envio gratuito: até 100 avisos por dia, compartilhados entre todos os usuários.', 'muted'));
     if (status.remaining_quota === 0) details.append(el('p', 'A cota gratuita de hoje foi atingida. Os envios voltam quando o Google renovar a cota; atividades antigas não serão enviadas em lote.', 'overdue'));
-    else if (!status.worker_online) details.append(el('p', 'A verificação automática está sem atualização recente. O responsável pelo SGR precisa conferir a conexão do remetente.', 'overdue'));
+    else if (!status.worker_online) details.append(el('p', 'A verificação automática está sem atualização recente. O responsável pelo Brasa precisa conferir a conexão do remetente.', 'overdue'));
   }
   details.append(add(el('label', undefined, 'tools'), toggle, el('span', 'Receber lembretes por e-mail')), save);
   const test = btn('Enviar e-mail de teste', async () => {
@@ -1397,6 +1663,8 @@ function render() {
   const v = $('view');
   v.replaceChildren();
   if (tab === 'Rotina') routine(v);
+  else if (tab === 'Hábitos') habitsView(v);
+  else if (tab === 'Resumo') summaryView(v);
   else if (tab === 'Agenda') agenda(v);
   else if (tab === 'Pendências') pendingView(v);
   else if (tab === 'Atividades') activities(v);

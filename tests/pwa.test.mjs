@@ -68,7 +68,7 @@ test('native install prompt waits for a click, runs once and waits for actual in
   a.w.dispatchEvent(new a.w.Event('appinstalled'));
   assert.ok(a.get('installApp').hidden);
   assert.equal(a.get('installDialog').open, false);
-  assert.match(a.get('installFeedback').textContent, /SGR instalado/);
+  assert.match(a.get('installFeedback').textContent, /Brasa instalado/);
 });
 
 test('dismissed or failed prompts leave manual instructions usable', async t => {
@@ -146,7 +146,7 @@ function serviceWorker() {
   const listeners = {};
   const added = [], removed = [], fetched = [], matched = [];
   let fail = false, claimed = 0;
-  const cacheName = 'sgr-pwa:/SGR/:offline-v1';
+  const cacheName = 'sgr-pwa:/SGR/:offline-v2';
   const offline = new Response('Static offline help');
   const cache = {
     add:async request => added.push(request.url),

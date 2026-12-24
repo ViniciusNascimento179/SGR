@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "SGR — Sistema de Gerenciamento da Rotina",
-  "short_name": "SGR",
-  "description": "Sua rotina, tarefas, horários e pendências em um só lugar.",
+  "name": "Brasa — Sua rotina acesa",
+  "short_name": "Brasa",
+  "description": "Rotina, hábitos, horários e cofrinho em um só lugar.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./",

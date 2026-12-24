@@ -1,11 +1,11 @@
-# SGR no Android e no iPhone
+# Brasa (antigo SGR) no Android e no iPhone
 
 O SGR pode ser instalado pelo endereço https://viniciusnascimento179.github.io/SGR/.
-O botão **Instalar SGR**, disponível antes e depois do login, abre a instalação
+O botão **Instalar Brasa**, disponível antes e depois do login, abre a instalação
 quando o navegador disponibiliza essa opção. Caso contrário, mostra os passos
 para instalar pelo menu. A instalação não exige publicação nas lojas.
 
-- **Android:** abrir no Chrome e tocar em **Instalar SGR**. Pelo menu do Chrome,
+- **Android:** abrir no Chrome e tocar em **Instalar Brasa**. Pelo menu do Chrome,
   usar **Instalar e criar atalho → Instalar**. Algumas versões usam
   **Adicionar à tela inicial** ou **Instalar aplicativo**.
 - **iPhone/iPad:** abrir no Safari, usar **Compartilhar → Adicionar à Tela de Início**
@@ -54,3 +54,7 @@ Referências: [Google Chrome](https://support.google.com/chrome/answer/9658361?c
   Manter esse conteúdo pequeno, porque ele também vai no token de acesso.
 - A página "Sempre à vista" do bloco usa `sgr_notes` com a data reservada `2000-01-01`.
 - Ao alterar `jogo.css` ou `pwa.css`, aumentar o `?v=` em `index.html`.
+- O endereço, o repositório e os nomes internos continuam `SGR`/`sgr_`, para não quebrar atalhos, sessões e lembretes.
+- Hábitos ficam em `sgr_tasks` com `recurrence = 'unscheduled'` e `schedule.habit = true`; `schedule.days` usa 0 = domingo.
+  Eles não entram na rotina profissional, na agenda nem nos lembretes. Arquivar usa `active = false`.
+- O resumo semanal é calculado na hora. A imagem é criada no navegador e não inclui nomes de tarefas.

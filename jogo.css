@@ -108,3 +108,24 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 .cal-detail{border-radius:26px}
 @media(max-width:760px){.cal-month-cell{min-height:104px}.cal-month-date .cal-off{font-size:0;padding:0;width:14px;height:5px;background:var(--sun)}.cal-flame svg{width:16px;height:21px}.cal-day-pick strong{font-size:20px;width:36px;line-height:36px}.cal-day-pick .cal-off{font-size:10px;padding:1px 3px}}
 @media(max-width:560px){body>header{gap:10px}.header-actions{flex-wrap:nowrap}.header-actions button{padding:8px 12px}#level{font-size:15px;white-space:nowrap}#level span{display:none}}
+/* Hábitos */
+.habit-top h2{font-size:30px;margin:8px 0 4px}.habit-top p{margin:0 0 16px}
+.habit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start;margin-bottom:16px}.habit-grid section{margin:0}
+.habit-head{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center}.habit-head h2{margin:0;font-size:21px;overflow-wrap:anywhere}.habit-head p{margin:2px 0 0;font-size:15px}.habit-head .more[open]{grid-column:1/-1}
+.habit-flame{display:grid;justify-items:center;align-content:end;line-height:1}.habit-flame svg{width:var(--size,24px);height:auto}.habit-flame strong{font:800 18px/1.1 "Baloo 2",sans-serif}.habit-flame.off svg{filter:grayscale(1);opacity:.45}
+.habit-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.habit-week button{background:none;color:var(--ink);padding:4px 0;display:grid;justify-items:center;gap:4px;font-weight:600}.habit-week small{color:var(--soft);font-size:13px}
+.habit-week i{font-style:normal;display:grid;place-items:center;width:100%;max-width:42px;aspect-ratio:1;border-radius:50%;background:var(--tint);border:2px solid light-dark(#b6c3ec,#5367ad)}
+.habit-week .free i{border-style:dashed;background:none;color:var(--soft)}.habit-week .on i{background:var(--fire);border-color:var(--fire);color:#14204a;font-weight:800}.habit-week .now i{box-shadow:0 0 0 3px var(--sun)}.habit-week button:disabled{opacity:.5}
+.habit-form{display:grid;gap:12px;justify-items:start}.habit-form .field{width:100%}.habit-form .field input{width:100%}.habit-form fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}.habit-form legend{padding:0;margin-bottom:6px}
+.day-chip{cursor:pointer}.day-chip input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.day-chip span{display:grid;place-items:center;min-width:46px;height:44px;border-radius:12px;background:var(--tint);font-weight:600}.day-chip input:checked+span{background:var(--act);color:var(--onact)}.day-chip input:focus-visible+span{outline:3px solid var(--fire);outline-offset:2px}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.habits-mini .task:last-child{border-bottom:0}.habits-mini .habit-flame{--size:22px!important;grid-auto-flow:column;gap:5px;align-items:center}
+.archived{margin-top:16px}
+/* Resumo da semana */
+.week-card{background:var(--blue);color:#fff;border:0;padding:24px;--soft:#dbe4ff}.week-card h2{font-size:30px;margin:0}.week-card p{margin:4px 0}
+.week-go{display:flex;gap:8px}.week-go button{background:#ffffff24;color:#fff}.week-go button:disabled{opacity:.45}
+.week-main{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin:18px 0}.week-main .num{font-size:clamp(64px,12vw,104px);line-height:1}.week-main p{font-size:18px}
+.facts{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.facts li{background:var(--sun);color:#14204a;border-radius:16px;padding:14px}.facts strong{display:block;font:800 28px/1.1 "Baloo 2",sans-serif}.facts span{font-weight:600;font-size:15px}
+.week-card button.primary{background:#fff;color:#14204a}.week-card .keep{margin:0;align-items:center}.week-card .keep input{width:22px;height:22px;accent-color:var(--fire)}.small-note{font-size:15px;color:#dbe4ff}
+.invite{background:light-dark(#e3eaff,#1c2a63);border:0}

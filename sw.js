@@ -3,7 +3,7 @@
 // task data, login links, recovery tokens or requests to the database.
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = 'sgr-pwa:' + SCOPE.pathname + ':offline-';
-const CACHE_NAME = CACHE_PREFIX + 'v1';
+const CACHE_NAME = CACHE_PREFIX + 'v2';
 const OFFLINE_URL = new URL('offline.html', SCOPE).href;
 const INDEX_PATH = new URL('index.html', SCOPE).pathname;
 
@@ -32,7 +32,7 @@ self.addEventListener('fetch', event => {
     } catch {
       const cache = await caches.open(CACHE_NAME);
       return await cache.match(OFFLINE_URL) || new Response(
-        'SGR sem conexão. Reconecte-se à internet e tente novamente.',
+        'Brasa sem conexão. Reconecte-se à internet e tente novamente.',
         {status:503, headers:{'Content-Type':'text/plain; charset=utf-8'}}
       );
     }

@@ -65,7 +65,7 @@
     deferredPrompt = null;
     refresh();
     if (dialog.open) closeHelp();
-    feedback.textContent = 'SGR instalado. Abra pelo ícone na tela inicial ou na lista de aplicativos.';
+    feedback.textContent = 'Brasa instalado. Abra pelo ícone na tela inicial ou na lista de aplicativos.';
     feedback.hidden = false;
   });
   displayMode.addEventListener?.('change', () => {
@@ -90,7 +90,7 @@
       });
     } catch (error) {
       // Installation instructions still work when a browser disallows workers.
-      console.warn('SGR: não foi possível preparar a página sem conexão.', error);
+      console.warn('Brasa: não foi possível preparar a página sem conexão.', error);
     }
   }
   if (document.readyState === 'complete') registerWorker();
